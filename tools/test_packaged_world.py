@@ -74,6 +74,11 @@ def main():
             if w.game!='Craftopia':continue
             slot=w.fill_slot_data();assert slot['starter_kit_protocol']==1
             assert len(slot['goal_location_ids'])==2
+            if w.options.enable_challenge_checks.value:
+              expected=(10,20,42,42,49,59)[REGIONS.index(region)]
+              assert slot['slate_protocol']==1
+              assert sum(k.startswith('milestone:challenge:') for k in slot['milestone_locations'])==expected
+              assert sum(loc.item is not None and loc.item.player==player and loc.item.name=='Slate of Growth' for loc in mw.get_locations())==expected
             early=w.regional_profile['early_item_locations']
             # AP clears local_items in solo runs; every placement is local there.
             if mw.players > 1:

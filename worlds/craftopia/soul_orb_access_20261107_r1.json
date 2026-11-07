@@ -1,0 +1,3124 @@
+{
+  "schema": 1,
+  "revision": "soul_orb_access_20261107_r1",
+  "game_build": "20260825.1206",
+  "sources": {
+    "level11": "603d4c3e93545243bf8091a22d06340998598727466b3d00f99342d0d8cd5df3",
+    "sharedassets11.assets": "c693c685ea892b5da21634068ffe13977069f5255c5a4814c85ea0b6a308f201",
+    "Managed/AD__Overcraft.dll": "88db99ebe9fbf1296c74465b6f32467cdbc71711235f925532d9bcf6f2ccebea"
+  },
+  "limitations": [
+    "Cage identity verified from installed scene and referenced prefab. Individual terrain paths are not playtested.",
+    "Ice remains non-progression until a reliable fire capability is modeled. Stone cages use enemy attacks, confirmed by the user; individual enemy lure paths are not playtested.",
+    "Uncaged and water routes assume climbing, building, gliding and campfire updrafts suffice within supported regions."
+  ],
+  "orbs": [
+    {
+      "guid": -2143919419,
+      "ap_location_id": 2001,
+      "position": {
+        "x": 2375.27,
+        "y": 344.96,
+        "z": -158.31
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0225",
+      "prefab": null
+    },
+    {
+      "guid": -2140984310,
+      "ap_location_id": 2002,
+      "position": {
+        "x": -1129.83,
+        "y": 52.61538,
+        "z": -608.91
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0086",
+      "prefab": null
+    },
+    {
+      "guid": -2135725142,
+      "ap_location_id": 2004,
+      "position": {
+        "x": -2337.679,
+        "y": 144.8596,
+        "z": -1200.536
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0016",
+      "prefab": null
+    },
+    {
+      "guid": -2118644166,
+      "ap_location_id": 2005,
+      "position": {
+        "x": 1647.943,
+        "y": 295.4063,
+        "z": -139.6416
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0204",
+      "prefab": null
+    },
+    {
+      "guid": -2114532259,
+      "ap_location_id": 2006,
+      "position": {
+        "x": 2188.013,
+        "y": 294.9346,
+        "z": -48.37931
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0224",
+      "prefab": null
+    },
+    {
+      "guid": -2099892371,
+      "ap_location_id": 2009,
+      "position": {
+        "x": -768.2635,
+        "y": 136.8492,
+        "z": -262.7163
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0137",
+      "prefab": null
+    },
+    {
+      "guid": -2038900653,
+      "ap_location_id": 2013,
+      "position": {
+        "x": -393.8368,
+        "y": 1.050176,
+        "z": -898.3545
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0138",
+      "prefab": null
+    },
+    {
+      "guid": -2025451646,
+      "ap_location_id": 2014,
+      "position": {
+        "x": 2548.859,
+        "y": 26.52895,
+        "z": -1957.884
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0183",
+      "prefab": null
+    },
+    {
+      "guid": -2022022406,
+      "ap_location_id": 2015,
+      "position": {
+        "x": 8.481361,
+        "y": 3.445271,
+        "z": 461.9972
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0136",
+      "prefab": null
+    },
+    {
+      "guid": -2012511991,
+      "ap_location_id": 2016,
+      "position": {
+        "x": -168.2694,
+        "y": 42.79518,
+        "z": 293.5751
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0116",
+      "prefab": null
+    },
+    {
+      "guid": -1986431224,
+      "ap_location_id": 2020,
+      "position": {
+        "x": 2608.762,
+        "y": 77.713,
+        "z": 726.081
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/7th_biome/oc_pf_SoulOrb_Spawner_group/oc_pf_SoulOrb_Spawner",
+      "prefab": null
+    },
+    {
+      "guid": -1935405627,
+      "ap_location_id": 2023,
+      "position": {
+        "x": 0.680213,
+        "y": 170.1949,
+        "z": -344.0133
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0121",
+      "prefab": null
+    },
+    {
+      "guid": -1898940809,
+      "ap_location_id": 2027,
+      "position": {
+        "x": -1801.333,
+        "y": 2.311749,
+        "z": -678.2776
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0053",
+      "prefab": null
+    },
+    {
+      "guid": -1882850748,
+      "ap_location_id": 2028,
+      "position": {
+        "x": -2175.288,
+        "y": 219.3,
+        "z": -979.5726
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0034",
+      "prefab": null
+    },
+    {
+      "guid": -1858125150,
+      "ap_location_id": 2031,
+      "position": {
+        "x": 524.9089,
+        "y": 100.9637,
+        "z": -1023.868
+      },
+      "region": "yarden_mountain",
+      "barrier": "water",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0133/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -1786241662,
+      "ap_location_id": 2034,
+      "position": {
+        "x": 834.6959,
+        "y": 151.8254,
+        "z": -530.2765
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0100",
+      "prefab": null
+    },
+    {
+      "guid": -1785939900,
+      "ap_location_id": 2035,
+      "position": {
+        "x": -2018.591,
+        "y": 64.96,
+        "z": -1029.94
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0046",
+      "prefab": null
+    },
+    {
+      "guid": -1782135875,
+      "ap_location_id": 2036,
+      "position": {
+        "x": 862.4453,
+        "y": 38.32421,
+        "z": -1327.429
+      },
+      "region": "owatatsu",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/4th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0143/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": -1753849891,
+      "ap_location_id": 2037,
+      "position": {
+        "x": 1841.235,
+        "y": 257.9517,
+        "z": -221.3261
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0202",
+      "prefab": null
+    },
+    {
+      "guid": -1745891824,
+      "ap_location_id": 2038,
+      "position": {
+        "x": -946.2069,
+        "y": 31.8361,
+        "z": -579.6379
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0070",
+      "prefab": null
+    },
+    {
+      "guid": -1718976402,
+      "ap_location_id": 2041,
+      "position": {
+        "x": -803.7,
+        "y": 32.59,
+        "z": -432.88
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0106",
+      "prefab": null
+    },
+    {
+      "guid": -1673276376,
+      "ap_location_id": 2044,
+      "position": {
+        "x": 1621.37,
+        "y": 218.1556,
+        "z": -54.33492
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0220",
+      "prefab": null
+    },
+    {
+      "guid": -1657593283,
+      "ap_location_id": 2046,
+      "position": {
+        "x": -2261.385,
+        "y": 33.09962,
+        "z": -1709.758
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0018",
+      "prefab": null
+    },
+    {
+      "guid": -1639133272,
+      "ap_location_id": 2048,
+      "position": {
+        "x": 1593.68,
+        "y": 292.656,
+        "z": -108.5791
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0195",
+      "prefab": null
+    },
+    {
+      "guid": -1625691972,
+      "ap_location_id": 2049,
+      "position": {
+        "x": -1444.508,
+        "y": 39.09591,
+        "z": -420.5644
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0082",
+      "prefab": null
+    },
+    {
+      "guid": -1609159969,
+      "ap_location_id": 2050,
+      "position": {
+        "x": -1214.574,
+        "y": 67.87,
+        "z": -445.4362
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0062",
+      "prefab": null
+    },
+    {
+      "guid": -1606415265,
+      "ap_location_id": 2051,
+      "position": {
+        "x": 2270.59,
+        "y": 293.9531,
+        "z": -83.23424
+      },
+      "region": "brigandine",
+      "barrier": "ice",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0208/oc_pf_SoulOrb_Spawner",
+      "prefab": "IceCagePlaceholderData"
+    },
+    {
+      "guid": -1595765594,
+      "ap_location_id": 2055,
+      "position": {
+        "x": -2338.406,
+        "y": 127.9241,
+        "z": -1090.284
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0017",
+      "prefab": null
+    },
+    {
+      "guid": -1559911131,
+      "ap_location_id": 2057,
+      "position": {
+        "x": -1503.23,
+        "y": 36.51041,
+        "z": -1183.204
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0074",
+      "prefab": null
+    },
+    {
+      "guid": -1552971368,
+      "ap_location_id": 2058,
+      "position": {
+        "x": -2062.304,
+        "y": 148.9804,
+        "z": -1474.324
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0003",
+      "prefab": null
+    },
+    {
+      "guid": -1514306416,
+      "ap_location_id": 2062,
+      "position": {
+        "x": 1157.714,
+        "y": 37.505,
+        "z": -1564.336
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0180",
+      "prefab": null
+    },
+    {
+      "guid": -1506890000,
+      "ap_location_id": 2063,
+      "position": {
+        "x": 1966.732,
+        "y": 294.3936,
+        "z": -88.17242
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0223",
+      "prefab": null
+    },
+    {
+      "guid": -1499179819,
+      "ap_location_id": 2064,
+      "position": {
+        "x": -2765.556,
+        "y": 100.584,
+        "z": -1534.745
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0032",
+      "prefab": null
+    },
+    {
+      "guid": -1496544661,
+      "ap_location_id": 2065,
+      "position": {
+        "x": -1245.454,
+        "y": 65.79412,
+        "z": -539.8819
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0061",
+      "prefab": null
+    },
+    {
+      "guid": -1434823824,
+      "ap_location_id": 2068,
+      "position": {
+        "x": 748.8807,
+        "y": 40.26127,
+        "z": -2056.172
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0178",
+      "prefab": null
+    },
+    {
+      "guid": -1373195119,
+      "ap_location_id": 2070,
+      "position": {
+        "x": 2068.24,
+        "y": 375.36,
+        "z": 268.35
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0215",
+      "prefab": null
+    },
+    {
+      "guid": -1353012733,
+      "ap_location_id": 2073,
+      "position": {
+        "x": -1662.153,
+        "y": 0.9913893,
+        "z": -664.6366
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0085",
+      "prefab": null
+    },
+    {
+      "guid": -1347683875,
+      "ap_location_id": 2074,
+      "position": {
+        "x": -2409.765,
+        "y": 6.582329,
+        "z": -883.0263
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0009",
+      "prefab": null
+    },
+    {
+      "guid": -1343074499,
+      "ap_location_id": 2075,
+      "position": {
+        "x": -2326.549,
+        "y": 110.5695,
+        "z": -1027.179
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0008",
+      "prefab": null
+    },
+    {
+      "guid": -1342286979,
+      "ap_location_id": 2076,
+      "position": {
+        "x": -282.2767,
+        "y": 11.32392,
+        "z": -1553.971
+      },
+      "region": "owatatsu",
+      "barrier": "water",
+      "scene_path": "SoulOrb/4th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0151/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -1320616895,
+      "ap_location_id": 2077,
+      "position": {
+        "x": -1847.554,
+        "y": 1.198847,
+        "z": -879.5228
+      },
+      "region": "geezah",
+      "barrier": "water",
+      "scene_path": "SoulOrb/2nd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0051/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -1315473270,
+      "ap_location_id": 2078,
+      "position": {
+        "x": -2073.97,
+        "y": 174.61,
+        "z": -1543.21
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0007",
+      "prefab": null
+    },
+    {
+      "guid": -1261674103,
+      "ap_location_id": 2083,
+      "position": {
+        "x": 2874.74,
+        "y": 2.02,
+        "z": 668.81
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0216",
+      "prefab": null
+    },
+    {
+      "guid": -1241456425,
+      "ap_location_id": 2085,
+      "position": {
+        "x": 811.0063,
+        "y": 136.4464,
+        "z": -677.6981
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0134",
+      "prefab": null
+    },
+    {
+      "guid": -1239849211,
+      "ap_location_id": 2086,
+      "position": {
+        "x": -1175.584,
+        "y": 79.97119,
+        "z": -205.0501
+      },
+      "region": "yarden_mountain",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0104/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": -1238063659,
+      "ap_location_id": 2087,
+      "position": {
+        "x": -1491.852,
+        "y": 17.25044,
+        "z": -803.4778
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0056",
+      "prefab": null
+    },
+    {
+      "guid": -1201074653,
+      "ap_location_id": 2091,
+      "position": {
+        "x": 1461.799,
+        "y": 293.4259,
+        "z": -546.4077
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0191",
+      "prefab": null
+    },
+    {
+      "guid": -1193503401,
+      "ap_location_id": 2092,
+      "position": {
+        "x": 735.83,
+        "y": 216.8087,
+        "z": -579.69
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0099",
+      "prefab": null
+    },
+    {
+      "guid": -1161660528,
+      "ap_location_id": 2096,
+      "position": {
+        "x": -2149.352,
+        "y": 136.5401,
+        "z": -964.2206
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0010",
+      "prefab": null
+    },
+    {
+      "guid": -1150001710,
+      "ap_location_id": 2097,
+      "position": {
+        "x": 1792.61,
+        "y": 56.08,
+        "z": -1404.84
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0190",
+      "prefab": null
+    },
+    {
+      "guid": -1131240823,
+      "ap_location_id": 2098,
+      "position": {
+        "x": 571.8932,
+        "y": 100.0966,
+        "z": -936.939
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0132",
+      "prefab": null
+    },
+    {
+      "guid": -1092272461,
+      "ap_location_id": 2100,
+      "position": {
+        "x": 967.9588,
+        "y": 143.1612,
+        "z": -1017.699
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0131",
+      "prefab": null
+    },
+    {
+      "guid": -1059793475,
+      "ap_location_id": 2102,
+      "position": {
+        "x": 512.8153,
+        "y": 1.021846,
+        "z": -1510.524
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0177",
+      "prefab": null
+    },
+    {
+      "guid": -1017678785,
+      "ap_location_id": 2105,
+      "position": {
+        "x": -719.8662,
+        "y": 28.44838,
+        "z": -1637.992
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0165",
+      "prefab": null
+    },
+    {
+      "guid": -956622831,
+      "ap_location_id": 2108,
+      "position": {
+        "x": -139.6224,
+        "y": 6.7,
+        "z": -834.0657
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0139",
+      "prefab": null
+    },
+    {
+      "guid": -955876424,
+      "ap_location_id": 2109,
+      "position": {
+        "x": 578.8173,
+        "y": 13.60066,
+        "z": -1521.816
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0153",
+      "prefab": null
+    },
+    {
+      "guid": -938759854,
+      "ap_location_id": 2111,
+      "position": {
+        "x": -1360.966,
+        "y": 28.94901,
+        "z": -946.619
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0058",
+      "prefab": null
+    },
+    {
+      "guid": -912745257,
+      "ap_location_id": 2114,
+      "position": {
+        "x": -1673.118,
+        "y": 18.0008,
+        "z": -156.3097
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0064",
+      "prefab": null
+    },
+    {
+      "guid": -910968021,
+      "ap_location_id": 2115,
+      "position": {
+        "x": 714.5292,
+        "y": 168.5315,
+        "z": 117.1612
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0112",
+      "prefab": null
+    },
+    {
+      "guid": -888028125,
+      "ap_location_id": 2117,
+      "position": {
+        "x": 616.0643,
+        "y": 154.4821,
+        "z": 184.733
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0113",
+      "prefab": null
+    },
+    {
+      "guid": -862042059,
+      "ap_location_id": 2120,
+      "position": {
+        "x": 1988.149,
+        "y": 347.4063,
+        "z": -636.1822
+      },
+      "region": "brigandine",
+      "barrier": "water",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0232/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -845647298,
+      "ap_location_id": 2122,
+      "position": {
+        "x": -2223.639,
+        "y": 160.0072,
+        "z": -1487.327
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0005",
+      "prefab": null
+    },
+    {
+      "guid": -835158791,
+      "ap_location_id": 2125,
+      "position": {
+        "x": 1644.642,
+        "y": 49.80761,
+        "z": 82.18959
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0198",
+      "prefab": null
+    },
+    {
+      "guid": -809008237,
+      "ap_location_id": 2127,
+      "position": {
+        "x": 1910.597,
+        "y": 295.0627,
+        "z": -752.943
+      },
+      "region": "brigandine",
+      "barrier": "water",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0212/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -805658307,
+      "ap_location_id": 2128,
+      "position": {
+        "x": 2013.806,
+        "y": 311.0924,
+        "z": -925.7206
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0210",
+      "prefab": null
+    },
+    {
+      "guid": -805397331,
+      "ap_location_id": 2129,
+      "position": {
+        "x": 1005.824,
+        "y": 93.79329,
+        "z": -371.1866
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0111",
+      "prefab": null
+    },
+    {
+      "guid": -755237092,
+      "ap_location_id": 2133,
+      "position": {
+        "x": 894.84,
+        "y": 118.96,
+        "z": -1934.89
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0158",
+      "prefab": null
+    },
+    {
+      "guid": -707065251,
+      "ap_location_id": 2139,
+      "position": {
+        "x": -1927.687,
+        "y": 121.1658,
+        "z": -1644.961
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0035",
+      "prefab": null
+    },
+    {
+      "guid": -700440629,
+      "ap_location_id": 2140,
+      "position": {
+        "x": -1566.03,
+        "y": 26.59,
+        "z": -375.31
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0072",
+      "prefab": null
+    },
+    {
+      "guid": -683453094,
+      "ap_location_id": 2141,
+      "position": {
+        "x": 1945.209,
+        "y": 294.8969,
+        "z": 271.2882
+      },
+      "region": "brigandine",
+      "barrier": "water",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0229/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -682936934,
+      "ap_location_id": 2142,
+      "position": {
+        "x": -2001.346,
+        "y": 132.1183,
+        "z": -1265.358
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0013",
+      "prefab": null
+    },
+    {
+      "guid": -666601315,
+      "ap_location_id": 2145,
+      "position": {
+        "x": -141.7489,
+        "y": 143.7766,
+        "z": -693.5172
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0096",
+      "prefab": null
+    },
+    {
+      "guid": -662349908,
+      "ap_location_id": 2146,
+      "position": {
+        "x": -2593.15,
+        "y": 135.771,
+        "z": -1176.646
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0001",
+      "prefab": null
+    },
+    {
+      "guid": -653742793,
+      "ap_location_id": 2148,
+      "position": {
+        "x": 2087.932,
+        "y": 348.463,
+        "z": -608.0391
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0238",
+      "prefab": null
+    },
+    {
+      "guid": -634852128,
+      "ap_location_id": 2151,
+      "position": {
+        "x": -1370.05,
+        "y": 12,
+        "z": -854.29
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0076",
+      "prefab": null
+    },
+    {
+      "guid": -623633713,
+      "ap_location_id": 2152,
+      "position": {
+        "x": 2305.068,
+        "y": 112.3952,
+        "z": -1859.105
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0182",
+      "prefab": null
+    },
+    {
+      "guid": -621493939,
+      "ap_location_id": 2153,
+      "position": {
+        "x": 735.2376,
+        "y": 63.56736,
+        "z": -2007.86
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0159",
+      "prefab": null
+    },
+    {
+      "guid": -600828324,
+      "ap_location_id": 2155,
+      "position": {
+        "x": 858.7994,
+        "y": 23.92154,
+        "z": -818.4939
+      },
+      "region": "yarden_mountain",
+      "barrier": "water",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0127/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -599274653,
+      "ap_location_id": 2156,
+      "position": {
+        "x": 1903.902,
+        "y": 290.8534,
+        "z": -122.0417
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0222",
+      "prefab": null
+    },
+    {
+      "guid": -597707934,
+      "ap_location_id": 2157,
+      "position": {
+        "x": 2139.26,
+        "y": 382.74,
+        "z": -474.14
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0236",
+      "prefab": null
+    },
+    {
+      "guid": -596446250,
+      "ap_location_id": 2158,
+      "position": {
+        "x": 392.3628,
+        "y": 5.190879,
+        "z": -1915.362
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0164",
+      "prefab": null
+    },
+    {
+      "guid": -587195149,
+      "ap_location_id": 2159,
+      "position": {
+        "x": -1218.379,
+        "y": 19.24525,
+        "z": -698.3073
+      },
+      "region": "millewind",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/2nd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0080/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": -584050853,
+      "ap_location_id": 2160,
+      "position": {
+        "x": 658.3545,
+        "y": 23.91927,
+        "z": -1539.863
+      },
+      "region": "owatatsu",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/4th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0176/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": -551084360,
+      "ap_location_id": 2162,
+      "position": {
+        "x": 1818.64,
+        "y": 289.0814,
+        "z": -297.3333
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0214",
+      "prefab": null
+    },
+    {
+      "guid": -544688240,
+      "ap_location_id": 2163,
+      "position": {
+        "x": -2621.432,
+        "y": 147.2152,
+        "z": -1211.807
+      },
+      "region": "geezah",
+      "barrier": "water",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0021/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -544083358,
+      "ap_location_id": 2164,
+      "position": {
+        "x": -2712.81,
+        "y": 70.00434,
+        "z": -1721.627
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0025",
+      "prefab": null
+    },
+    {
+      "guid": -541543311,
+      "ap_location_id": 2165,
+      "position": {
+        "x": 1805.06,
+        "y": 95.923,
+        "z": -1186.932
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0187",
+      "prefab": null
+    },
+    {
+      "guid": -539326798,
+      "ap_location_id": 2166,
+      "position": {
+        "x": -197.5707,
+        "y": 5.761536,
+        "z": -883.4213
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0124",
+      "prefab": null
+    },
+    {
+      "guid": -531341953,
+      "ap_location_id": 2167,
+      "position": {
+        "x": 1784.652,
+        "y": 126.3,
+        "z": 240.9391
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0197",
+      "prefab": null
+    },
+    {
+      "guid": -495184772,
+      "ap_location_id": 2170,
+      "position": {
+        "x": 313.2456,
+        "y": 5.356833,
+        "z": -2268.31
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0160",
+      "prefab": null
+    },
+    {
+      "guid": -473782915,
+      "ap_location_id": 2172,
+      "position": {
+        "x": 1662.34,
+        "y": 288.0132,
+        "z": 260.2365
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0221",
+      "prefab": null
+    },
+    {
+      "guid": -407549705,
+      "ap_location_id": 2175,
+      "position": {
+        "x": -359.0893,
+        "y": 24.01237,
+        "z": -1890.99
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0168",
+      "prefab": null
+    },
+    {
+      "guid": -371432185,
+      "ap_location_id": 2177,
+      "position": {
+        "x": 1068.77,
+        "y": 42.49648,
+        "z": -1190.148
+      },
+      "region": "owatatsu",
+      "barrier": "water",
+      "scene_path": "SoulOrb/4th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0144/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -356780239,
+      "ap_location_id": 2180,
+      "position": {
+        "x": 2128.166,
+        "y": 333.1814,
+        "z": -337.289
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0234",
+      "prefab": null
+    },
+    {
+      "guid": -344770679,
+      "ap_location_id": 2181,
+      "position": {
+        "x": 2113.09,
+        "y": 389.91,
+        "z": 241.17
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0201",
+      "prefab": null
+    },
+    {
+      "guid": -344326076,
+      "ap_location_id": 2182,
+      "position": {
+        "x": 1907.329,
+        "y": 294.1001,
+        "z": -539.5573
+      },
+      "region": "brigandine",
+      "barrier": "ice",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0207/oc_pf_SoulOrb_Spawner",
+      "prefab": "IceCagePlaceholderData"
+    },
+    {
+      "guid": -319323309,
+      "ap_location_id": 2183,
+      "position": {
+        "x": -2732.624,
+        "y": 84.99684,
+        "z": -1149.666
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0023",
+      "prefab": null
+    },
+    {
+      "guid": -309323659,
+      "ap_location_id": 2185,
+      "position": {
+        "x": -1938.162,
+        "y": 98.21255,
+        "z": -1205.119
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0048",
+      "prefab": null
+    },
+    {
+      "guid": -296851491,
+      "ap_location_id": 2186,
+      "position": {
+        "x": 259.227,
+        "y": 138.043,
+        "z": -375.859
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0122",
+      "prefab": null
+    },
+    {
+      "guid": -279910313,
+      "ap_location_id": 2187,
+      "position": {
+        "x": -2326.228,
+        "y": 120.4836,
+        "z": -1213.91
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0049",
+      "prefab": null
+    },
+    {
+      "guid": -258572625,
+      "ap_location_id": 2189,
+      "position": {
+        "x": -2077.726,
+        "y": 148.8241,
+        "z": -1285.374
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0027",
+      "prefab": null
+    },
+    {
+      "guid": -255567853,
+      "ap_location_id": 2190,
+      "position": {
+        "x": 1693.581,
+        "y": 257.5158,
+        "z": -755.5134
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0209",
+      "prefab": null
+    },
+    {
+      "guid": -251279542,
+      "ap_location_id": 2191,
+      "position": {
+        "x": 1582.342,
+        "y": 235.086,
+        "z": -582.7961
+      },
+      "region": "brigandine",
+      "barrier": "water",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0192/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -210832631,
+      "ap_location_id": 2195,
+      "position": {
+        "x": 1511.482,
+        "y": 118.6134,
+        "z": -1270.036
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0181",
+      "prefab": null
+    },
+    {
+      "guid": -209220461,
+      "ap_location_id": 2197,
+      "position": {
+        "x": 282.8617,
+        "y": 74.96069,
+        "z": 413.3847
+      },
+      "region": "yarden_mountain",
+      "barrier": "water",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0107/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": -197362365,
+      "ap_location_id": 2198,
+      "position": {
+        "x": -1167.105,
+        "y": 31.54863,
+        "z": -964.0065
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0069",
+      "prefab": null
+    },
+    {
+      "guid": -189250300,
+      "ap_location_id": 2199,
+      "position": {
+        "x": 1779.11,
+        "y": 199.4989,
+        "z": -490.9464
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0193",
+      "prefab": null
+    },
+    {
+      "guid": -186066518,
+      "ap_location_id": 2200,
+      "position": {
+        "x": 488.72,
+        "y": 77.61,
+        "z": -1574.63
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0147",
+      "prefab": null
+    },
+    {
+      "guid": -172972031,
+      "ap_location_id": 2202,
+      "position": {
+        "x": 1083.69,
+        "y": 169.942,
+        "z": -454.7687
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0135",
+      "prefab": null
+    },
+    {
+      "guid": -162653972,
+      "ap_location_id": 2203,
+      "position": {
+        "x": 622.163,
+        "y": 99.55981,
+        "z": 133.3352
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0109",
+      "prefab": null
+    },
+    {
+      "guid": -154346975,
+      "ap_location_id": 2204,
+      "position": {
+        "x": 1935.166,
+        "y": 175.485,
+        "z": -62.26503
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0230",
+      "prefab": null
+    },
+    {
+      "guid": -153567751,
+      "ap_location_id": 2205,
+      "position": {
+        "x": 357.2487,
+        "y": 59.93081,
+        "z": -1578.516
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0146",
+      "prefab": null
+    },
+    {
+      "guid": -138431987,
+      "ap_location_id": 2207,
+      "position": {
+        "x": 1101.893,
+        "y": 17.13606,
+        "z": -1278.853
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0174",
+      "prefab": null
+    },
+    {
+      "guid": -130387363,
+      "ap_location_id": 2208,
+      "position": {
+        "x": -2270.07,
+        "y": 169.99,
+        "z": -1409.73
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0006",
+      "prefab": null
+    },
+    {
+      "guid": -113604019,
+      "ap_location_id": 2211,
+      "position": {
+        "x": -2768.94,
+        "y": 139.9,
+        "z": -1342.27
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0024",
+      "prefab": null
+    },
+    {
+      "guid": -88875197,
+      "ap_location_id": 2212,
+      "position": {
+        "x": 1722.996,
+        "y": 240.3148,
+        "z": -368.254
+      },
+      "region": "brigandine",
+      "barrier": "ice",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0213/oc_pf_SoulOrb_Spawner",
+      "prefab": "IceCagePlaceholderData"
+    },
+    {
+      "guid": -48084746,
+      "ap_location_id": 2214,
+      "position": {
+        "x": -1337.092,
+        "y": 24.48159,
+        "z": -227.3499
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0067",
+      "prefab": null
+    },
+    {
+      "guid": -33693328,
+      "ap_location_id": 2215,
+      "position": {
+        "x": 824.9686,
+        "y": 278.2183,
+        "z": -886.8481
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0126",
+      "prefab": null
+    },
+    {
+      "guid": -14625745,
+      "ap_location_id": 2216,
+      "position": {
+        "x": 1543.096,
+        "y": 25.32832,
+        "z": -1497.126
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0188",
+      "prefab": null
+    },
+    {
+      "guid": 22880515,
+      "ap_location_id": 2218,
+      "position": {
+        "x": -2246.95,
+        "y": 129.6,
+        "z": -1317.1
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0031",
+      "prefab": null
+    },
+    {
+      "guid": 27168056,
+      "ap_location_id": 2219,
+      "position": {
+        "x": -2761.762,
+        "y": 78.46025,
+        "z": -1259.993
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0038",
+      "prefab": null
+    },
+    {
+      "guid": 30795988,
+      "ap_location_id": 2221,
+      "position": {
+        "x": -1277.166,
+        "y": 19.12246,
+        "z": -956.8391
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0081",
+      "prefab": null
+    },
+    {
+      "guid": 50143872,
+      "ap_location_id": 2225,
+      "position": {
+        "x": 102.0471,
+        "y": 153.359,
+        "z": -892.574
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0123",
+      "prefab": null
+    },
+    {
+      "guid": 56477743,
+      "ap_location_id": 2226,
+      "position": {
+        "x": -80.45792,
+        "y": 148.4322,
+        "z": -878.0785
+      },
+      "region": "yarden_mountain",
+      "barrier": "water",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0097/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 80771123,
+      "ap_location_id": 2227,
+      "position": {
+        "x": -1338.765,
+        "y": 115.0716,
+        "z": -449.0652
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0063",
+      "prefab": null
+    },
+    {
+      "guid": 103732881,
+      "ap_location_id": 2228,
+      "position": {
+        "x": -1574.513,
+        "y": 17.92836,
+        "z": -245.3065
+      },
+      "region": "millewind",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/2nd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0065/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 118560337,
+      "ap_location_id": 2229,
+      "position": {
+        "x": 1794.86,
+        "y": 79.35,
+        "z": -1100.98
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0184",
+      "prefab": null
+    },
+    {
+      "guid": 142911533,
+      "ap_location_id": 2231,
+      "position": {
+        "x": -1910.704,
+        "y": 55.60962,
+        "z": -1215.126
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0029/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 154407827,
+      "ap_location_id": 2232,
+      "position": {
+        "x": 1098.337,
+        "y": 17.567,
+        "z": -1281.541
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0172",
+      "prefab": null
+    },
+    {
+      "guid": 164629273,
+      "ap_location_id": 2233,
+      "position": {
+        "x": 1986.42,
+        "y": 209.5197,
+        "z": 423.7941
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0203",
+      "prefab": null
+    },
+    {
+      "guid": 168372989,
+      "ap_location_id": 2235,
+      "position": {
+        "x": -2031.906,
+        "y": 136.7295,
+        "z": -1472.381
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0028/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 179452629,
+      "ap_location_id": 2236,
+      "position": {
+        "x": -279.6938,
+        "y": 6.229424,
+        "z": -1994.249
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0150",
+      "prefab": null
+    },
+    {
+      "guid": 231707430,
+      "ap_location_id": 2240,
+      "position": {
+        "x": 548.7851,
+        "y": 9.494502,
+        "z": -1912.957
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0169",
+      "prefab": null
+    },
+    {
+      "guid": 233309235,
+      "ap_location_id": 2241,
+      "position": {
+        "x": -2756.5,
+        "y": 142.5699,
+        "z": -1332.951
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0045/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 239139417,
+      "ap_location_id": 2242,
+      "position": {
+        "x": -2294.06,
+        "y": 96.33737,
+        "z": -954.52
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0014",
+      "prefab": null
+    },
+    {
+      "guid": 239453015,
+      "ap_location_id": 2243,
+      "position": {
+        "x": -598.2914,
+        "y": 153.1694,
+        "z": -799.8112
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0094",
+      "prefab": null
+    },
+    {
+      "guid": 275719628,
+      "ap_location_id": 2245,
+      "position": {
+        "x": 2067.225,
+        "y": 406.8945,
+        "z": -496.9463
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0231",
+      "prefab": null
+    },
+    {
+      "guid": 277791624,
+      "ap_location_id": 2247,
+      "position": {
+        "x": 2509.914,
+        "y": 231.4465,
+        "z": 403.1834
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0217",
+      "prefab": null
+    },
+    {
+      "guid": 416418440,
+      "ap_location_id": 2252,
+      "position": {
+        "x": -1515.804,
+        "y": 40.02686,
+        "z": -856.0211
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0071",
+      "prefab": null
+    },
+    {
+      "guid": 419635281,
+      "ap_location_id": 2254,
+      "position": {
+        "x": -1256.364,
+        "y": 47.58193,
+        "z": -295.8516
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0087",
+      "prefab": null
+    },
+    {
+      "guid": 439721362,
+      "ap_location_id": 2255,
+      "position": {
+        "x": 649.1758,
+        "y": 74.62282,
+        "z": 47.9924
+      },
+      "region": "yarden_mountain",
+      "barrier": "water",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0130/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 454527612,
+      "ap_location_id": 2257,
+      "position": {
+        "x": -394.73,
+        "y": 76.51,
+        "z": 14.68
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0118",
+      "prefab": null
+    },
+    {
+      "guid": 462300227,
+      "ap_location_id": 2258,
+      "position": {
+        "x": 38.66716,
+        "y": 133.4889,
+        "z": -1084.39
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0098",
+      "prefab": null
+    },
+    {
+      "guid": 490600527,
+      "ap_location_id": 2260,
+      "position": {
+        "x": -1186.764,
+        "y": 9.529194,
+        "z": -1134.394
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0060",
+      "prefab": null
+    },
+    {
+      "guid": 492903745,
+      "ap_location_id": 2261,
+      "position": {
+        "x": -212.6036,
+        "y": 16.74056,
+        "z": -1944.28
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0163",
+      "prefab": null
+    },
+    {
+      "guid": 498732487,
+      "ap_location_id": 2263,
+      "position": {
+        "x": 10.75745,
+        "y": 9.710789,
+        "z": -2273.862
+      },
+      "region": "owatatsu",
+      "barrier": "water",
+      "scene_path": "SoulOrb/4th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0155/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 501190879,
+      "ap_location_id": 2264,
+      "position": {
+        "x": -2343.57,
+        "y": 200.0338,
+        "z": -1549.8
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0036",
+      "prefab": null
+    },
+    {
+      "guid": 503820659,
+      "ap_location_id": 2265,
+      "position": {
+        "x": -1348.469,
+        "y": 44.19348,
+        "z": -264.2816
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0066",
+      "prefab": null
+    },
+    {
+      "guid": 510106118,
+      "ap_location_id": 2267,
+      "position": {
+        "x": -1512.291,
+        "y": 24.80514,
+        "z": -743.6406
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0079",
+      "prefab": null
+    },
+    {
+      "guid": 521374369,
+      "ap_location_id": 2269,
+      "position": {
+        "x": -2229.12,
+        "y": 167.9423,
+        "z": -1617.68
+      },
+      "region": "geezah",
+      "barrier": "water",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0004/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 533599736,
+      "ap_location_id": 2272,
+      "position": {
+        "x": -193.6897,
+        "y": 5.327614,
+        "z": -2217.746
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0162",
+      "prefab": null
+    },
+    {
+      "guid": 570886667,
+      "ap_location_id": 2276,
+      "position": {
+        "x": -2821.36,
+        "y": 3.630726,
+        "z": -1723.828
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0030",
+      "prefab": null
+    },
+    {
+      "guid": 603985318,
+      "ap_location_id": 2281,
+      "position": {
+        "x": 2062.96,
+        "y": 294.7181,
+        "z": -912.2999
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0206",
+      "prefab": null
+    },
+    {
+      "guid": 607552319,
+      "ap_location_id": 2282,
+      "position": {
+        "x": 1098.641,
+        "y": 18.47646,
+        "z": -1278.739
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0173",
+      "prefab": null
+    },
+    {
+      "guid": 672444542,
+      "ap_location_id": 2287,
+      "position": {
+        "x": -1373.78,
+        "y": 76.25,
+        "z": -468.84
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0090",
+      "prefab": null
+    },
+    {
+      "guid": 677111499,
+      "ap_location_id": 2288,
+      "position": {
+        "x": 1833.642,
+        "y": 0.111,
+        "z": 10.492
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0196",
+      "prefab": null
+    },
+    {
+      "guid": 691517367,
+      "ap_location_id": 2290,
+      "position": {
+        "x": -1360.48,
+        "y": 87.64,
+        "z": -570.83
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0073",
+      "prefab": null
+    },
+    {
+      "guid": 759203296,
+      "ap_location_id": 2293,
+      "position": {
+        "x": -1060.88,
+        "y": 19.92,
+        "z": -118.26
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0103",
+      "prefab": null
+    },
+    {
+      "guid": 769027155,
+      "ap_location_id": 2294,
+      "position": {
+        "x": -1502.129,
+        "y": 61.32319,
+        "z": -1077.429
+      },
+      "region": "millewind",
+      "barrier": "water",
+      "scene_path": "SoulOrb/2nd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0077/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 810844828,
+      "ap_location_id": 2296,
+      "position": {
+        "x": 1095.971,
+        "y": 17.8588,
+        "z": -1281.726
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0171",
+      "prefab": null
+    },
+    {
+      "guid": 816355969,
+      "ap_location_id": 2297,
+      "position": {
+        "x": -1925.55,
+        "y": 8.72,
+        "z": -884
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0011",
+      "prefab": null
+    },
+    {
+      "guid": 828404379,
+      "ap_location_id": 2299,
+      "position": {
+        "x": -1617.888,
+        "y": 18.58516,
+        "z": -851.6277
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0052",
+      "prefab": null
+    },
+    {
+      "guid": 836618883,
+      "ap_location_id": 2300,
+      "position": {
+        "x": -542.88,
+        "y": 57.66,
+        "z": -170.18
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0108",
+      "prefab": null
+    },
+    {
+      "guid": 884967484,
+      "ap_location_id": 2302,
+      "position": {
+        "x": -2113.06,
+        "y": 170.53,
+        "z": -1313.69
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0047",
+      "prefab": null
+    },
+    {
+      "guid": 888117534,
+      "ap_location_id": 2303,
+      "position": {
+        "x": -2198.9,
+        "y": 175.6,
+        "z": -1652.9
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0019",
+      "prefab": null
+    },
+    {
+      "guid": 921766497,
+      "ap_location_id": 2308,
+      "position": {
+        "x": 779.8002,
+        "y": 110.0345,
+        "z": -2033.564
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0167",
+      "prefab": null
+    },
+    {
+      "guid": 938307263,
+      "ap_location_id": 2309,
+      "position": {
+        "x": -1823.459,
+        "y": 85.31232,
+        "z": -238.0497
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0089",
+      "prefab": null
+    },
+    {
+      "guid": 938366484,
+      "ap_location_id": 2310,
+      "position": {
+        "x": -2614.101,
+        "y": 165.1479,
+        "z": -1464.476
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0037/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 953459471,
+      "ap_location_id": 2312,
+      "position": {
+        "x": -285.0269,
+        "y": 45.10089,
+        "z": 149.9274
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0117",
+      "prefab": null
+    },
+    {
+      "guid": 991400110,
+      "ap_location_id": 2315,
+      "position": {
+        "x": -922.7027,
+        "y": 70.05975,
+        "z": 243.6205
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0102",
+      "prefab": null
+    },
+    {
+      "guid": 1010983207,
+      "ap_location_id": 2316,
+      "position": {
+        "x": -1805.87,
+        "y": 96.29,
+        "z": -252.28
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0054",
+      "prefab": null
+    },
+    {
+      "guid": 1025920156,
+      "ap_location_id": 2318,
+      "position": {
+        "x": -956.51,
+        "y": 103.33,
+        "z": -1110
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0091",
+      "prefab": null
+    },
+    {
+      "guid": 1043355462,
+      "ap_location_id": 2319,
+      "position": {
+        "x": 560.7563,
+        "y": 205.0785,
+        "z": -689.5328
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0125",
+      "prefab": null
+    },
+    {
+      "guid": 1083051533,
+      "ap_location_id": 2322,
+      "position": {
+        "x": 413.9932,
+        "y": 90.29784,
+        "z": -1474.55
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0145",
+      "prefab": null
+    },
+    {
+      "guid": 1101802616,
+      "ap_location_id": 2323,
+      "position": {
+        "x": 902.8427,
+        "y": 218.5119,
+        "z": -1909.204
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0157",
+      "prefab": null
+    },
+    {
+      "guid": 1110620659,
+      "ap_location_id": 2324,
+      "position": {
+        "x": -681.192,
+        "y": 252.26,
+        "z": -546.0219
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0105",
+      "prefab": null
+    },
+    {
+      "guid": 1134690276,
+      "ap_location_id": 2327,
+      "position": {
+        "x": 2281.164,
+        "y": 408.5707,
+        "z": -255.7809
+      },
+      "region": "brigandine",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0218/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 1142019551,
+      "ap_location_id": 2328,
+      "position": {
+        "x": 2032.897,
+        "y": 324.2278,
+        "z": -752.0721
+      },
+      "region": "brigandine",
+      "barrier": "water",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0239/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 1194660068,
+      "ap_location_id": 2331,
+      "position": {
+        "x": -2043.452,
+        "y": 119.9889,
+        "z": -1200.42
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0012",
+      "prefab": null
+    },
+    {
+      "guid": 1207062975,
+      "ap_location_id": 2333,
+      "position": {
+        "x": -1465.43,
+        "y": 30.34,
+        "z": -843.46
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0084",
+      "prefab": null
+    },
+    {
+      "guid": 1210342708,
+      "ap_location_id": 2334,
+      "position": {
+        "x": -194.0562,
+        "y": 2.399591,
+        "z": 539.655
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0101",
+      "prefab": null
+    },
+    {
+      "guid": 1264307716,
+      "ap_location_id": 2344,
+      "position": {
+        "x": -2497.292,
+        "y": 178.8936,
+        "z": -1692.91
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0033",
+      "prefab": null
+    },
+    {
+      "guid": 1268428828,
+      "ap_location_id": 2346,
+      "position": {
+        "x": 781.2018,
+        "y": 192.4089,
+        "z": -2061.364
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0156",
+      "prefab": null
+    },
+    {
+      "guid": 1297753781,
+      "ap_location_id": 2348,
+      "position": {
+        "x": 1902.27,
+        "y": 47.01963,
+        "z": -19.86745
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0199",
+      "prefab": null
+    },
+    {
+      "guid": 1360759752,
+      "ap_location_id": 2352,
+      "position": {
+        "x": -2374.643,
+        "y": 70.18247,
+        "z": -1836.261
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0026",
+      "prefab": null
+    },
+    {
+      "guid": 1375038878,
+      "ap_location_id": 2355,
+      "position": {
+        "x": -1739.639,
+        "y": 16.32327,
+        "z": -1125.024
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0015/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 1391294908,
+      "ap_location_id": 2357,
+      "position": {
+        "x": -2301.02,
+        "y": 260.42,
+        "z": -1606.21
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0022",
+      "prefab": null
+    },
+    {
+      "guid": 1396590919,
+      "ap_location_id": 2358,
+      "position": {
+        "x": -1164.75,
+        "y": 63.32903,
+        "z": -529.1006
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0068",
+      "prefab": null
+    },
+    {
+      "guid": 1429791698,
+      "ap_location_id": 2360,
+      "position": {
+        "x": 31.05029,
+        "y": 124.3911,
+        "z": -76.18055
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0120",
+      "prefab": null
+    },
+    {
+      "guid": 1436986366,
+      "ap_location_id": 2361,
+      "position": {
+        "x": -2740.759,
+        "y": 74.9924,
+        "z": -1413.462
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0040",
+      "prefab": null
+    },
+    {
+      "guid": 1454333234,
+      "ap_location_id": 2363,
+      "position": {
+        "x": -1857.57,
+        "y": 0.42,
+        "z": -1525.76
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0039",
+      "prefab": null
+    },
+    {
+      "guid": 1459923790,
+      "ap_location_id": 2365,
+      "position": {
+        "x": -1396.68,
+        "y": 54.63,
+        "z": -333.67
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0088",
+      "prefab": null
+    },
+    {
+      "guid": 1474584585,
+      "ap_location_id": 2366,
+      "position": {
+        "x": 1920.455,
+        "y": 83.37163,
+        "z": 22.81575
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0200",
+      "prefab": null
+    },
+    {
+      "guid": 1476349579,
+      "ap_location_id": 2367,
+      "position": {
+        "x": -2352.704,
+        "y": 28.38852,
+        "z": -1897.121
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0041",
+      "prefab": null
+    },
+    {
+      "guid": 1476758008,
+      "ap_location_id": 2368,
+      "position": {
+        "x": -2052.209,
+        "y": 119.1328,
+        "z": -1663.515
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0020/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 1507385991,
+      "ap_location_id": 2370,
+      "position": {
+        "x": -2608.24,
+        "y": 194.06,
+        "z": -1378.88
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0042",
+      "prefab": null
+    },
+    {
+      "guid": 1508458628,
+      "ap_location_id": 2371,
+      "position": {
+        "x": 571.9608,
+        "y": 297.9614,
+        "z": -761.299
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0128",
+      "prefab": null
+    },
+    {
+      "guid": 1513881874,
+      "ap_location_id": 2372,
+      "position": {
+        "x": -2528.256,
+        "y": 231.7788,
+        "z": -1673.771
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0044",
+      "prefab": null
+    },
+    {
+      "guid": 1520953605,
+      "ap_location_id": 2373,
+      "position": {
+        "x": -2510.225,
+        "y": 176.421,
+        "z": -1340.363
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0043",
+      "prefab": null
+    },
+    {
+      "guid": 1531752375,
+      "ap_location_id": 2374,
+      "position": {
+        "x": 500.2667,
+        "y": 74.64091,
+        "z": 125.8991
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0115",
+      "prefab": null
+    },
+    {
+      "guid": 1585661056,
+      "ap_location_id": 2376,
+      "position": {
+        "x": 1556.19,
+        "y": 92.05,
+        "z": -1392.27
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0186",
+      "prefab": null
+    },
+    {
+      "guid": 1587735447,
+      "ap_location_id": 2377,
+      "position": {
+        "x": -2574.603,
+        "y": 218.5334,
+        "z": -1605.352
+      },
+      "region": "geezah",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/1st_biome/Gimmick/oc_pf_SoulOrb_Spawner_0002/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 1599241572,
+      "ap_location_id": 2378,
+      "position": {
+        "x": 2274.258,
+        "y": 409.5631,
+        "z": -474.2817
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0226",
+      "prefab": null
+    },
+    {
+      "guid": 1602063913,
+      "ap_location_id": 2379,
+      "position": {
+        "x": -685.1542,
+        "y": 6.065204,
+        "z": -1108.888
+      },
+      "region": "yarden_mountain",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0093/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 1620468209,
+      "ap_location_id": 2383,
+      "position": {
+        "x": 971.4285,
+        "y": 121.3826,
+        "z": -1472.767
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0142",
+      "prefab": null
+    },
+    {
+      "guid": 1622691899,
+      "ap_location_id": 2384,
+      "position": {
+        "x": 1822.842,
+        "y": 299.4415,
+        "z": -828.8464
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0211",
+      "prefab": null
+    },
+    {
+      "guid": 1626495614,
+      "ap_location_id": 2385,
+      "position": {
+        "x": 453.14,
+        "y": 78.96,
+        "z": -1682.81
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0149",
+      "prefab": null
+    },
+    {
+      "guid": 1631673813,
+      "ap_location_id": 2386,
+      "position": {
+        "x": 2094.542,
+        "y": 75.409,
+        "z": -1305.238
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0189",
+      "prefab": null
+    },
+    {
+      "guid": 1632248201,
+      "ap_location_id": 2387,
+      "position": {
+        "x": -859.5856,
+        "y": 201.8243,
+        "z": -1185.211
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0092",
+      "prefab": null
+    },
+    {
+      "guid": 1662774378,
+      "ap_location_id": 2388,
+      "position": {
+        "x": 382.559,
+        "y": 22.15438,
+        "z": -2093.25
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0154",
+      "prefab": null
+    },
+    {
+      "guid": 1669265608,
+      "ap_location_id": 2390,
+      "position": {
+        "x": 1102.178,
+        "y": 17.90832,
+        "z": -1277.139
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0175",
+      "prefab": null
+    },
+    {
+      "guid": 1678548444,
+      "ap_location_id": 2392,
+      "position": {
+        "x": -713.0814,
+        "y": 27.62777,
+        "z": -1521.722
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0152",
+      "prefab": null
+    },
+    {
+      "guid": 1681377324,
+      "ap_location_id": 2393,
+      "position": {
+        "x": 1627.654,
+        "y": 122.6944,
+        "z": -1383.69
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0185",
+      "prefab": null
+    },
+    {
+      "guid": 1694479975,
+      "ap_location_id": 2394,
+      "position": {
+        "x": 2109.85,
+        "y": 286.051,
+        "z": -302.612
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0237",
+      "prefab": null
+    },
+    {
+      "guid": 1696290344,
+      "ap_location_id": 2395,
+      "position": {
+        "x": 556.8839,
+        "y": 28.04652,
+        "z": 205.5101
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0114",
+      "prefab": null
+    },
+    {
+      "guid": 1707725832,
+      "ap_location_id": 2397,
+      "position": {
+        "x": 2020.714,
+        "y": 331.726,
+        "z": -558.9846
+      },
+      "region": "brigandine",
+      "barrier": "ice",
+      "scene_path": "SoulOrb/5th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0233/oc_pf_SoulOrb_Spawner",
+      "prefab": "IceCagePlaceholderData"
+    },
+    {
+      "guid": 1728654045,
+      "ap_location_id": 2399,
+      "position": {
+        "x": 1848.662,
+        "y": 187.8085,
+        "z": -168.6463
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0194",
+      "prefab": null
+    },
+    {
+      "guid": 1755150764,
+      "ap_location_id": 2402,
+      "position": {
+        "x": -541.74,
+        "y": 83,
+        "z": 82.64
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0119",
+      "prefab": null
+    },
+    {
+      "guid": 1760010664,
+      "ap_location_id": 2403,
+      "position": {
+        "x": -2235.31,
+        "y": 316.57,
+        "z": -1661.13
+      },
+      "region": "geezah",
+      "barrier": "none",
+      "scene_path": "SoulOrb/1st_biome/oc_pf_SoulOrb_Spawner_0050",
+      "prefab": null
+    },
+    {
+      "guid": 1765670492,
+      "ap_location_id": 2404,
+      "position": {
+        "x": 1668.453,
+        "y": 232.2158,
+        "z": -422.1045
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0227",
+      "prefab": null
+    },
+    {
+      "guid": 1766068979,
+      "ap_location_id": 2405,
+      "position": {
+        "x": 467.4971,
+        "y": 29.1988,
+        "z": -1752.496
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0170",
+      "prefab": null
+    },
+    {
+      "guid": 1771115153,
+      "ap_location_id": 2406,
+      "position": {
+        "x": 1690.14,
+        "y": 212.99,
+        "z": -707.42
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0228",
+      "prefab": null
+    },
+    {
+      "guid": 1805636196,
+      "ap_location_id": 2407,
+      "position": {
+        "x": 1571.863,
+        "y": 269.7249,
+        "z": -229.7414
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0219",
+      "prefab": null
+    },
+    {
+      "guid": 1812086289,
+      "ap_location_id": 2409,
+      "position": {
+        "x": -1406.977,
+        "y": 29.91901,
+        "z": -1035.401
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0057",
+      "prefab": null
+    },
+    {
+      "guid": 1816273651,
+      "ap_location_id": 2410,
+      "position": {
+        "x": -1224.68,
+        "y": 28.06,
+        "z": -1149.04
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0075",
+      "prefab": null
+    },
+    {
+      "guid": 1827412009,
+      "ap_location_id": 2412,
+      "position": {
+        "x": 4.598536,
+        "y": 15.901,
+        "z": -1207.808
+      },
+      "region": "yarden_mountain",
+      "barrier": "water",
+      "scene_path": "SoulOrb/3rd_biome/Gimmick/oc_pf_SoulOrb_Spawner_0095/oc_pf_SoulOrb_Spawner",
+      "prefab": "FireCagePlaceholderData"
+    },
+    {
+      "guid": 1832164315,
+      "ap_location_id": 2413,
+      "position": {
+        "x": 1018.86,
+        "y": 80.5,
+        "z": -455.1
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0129",
+      "prefab": null
+    },
+    {
+      "guid": 1857420540,
+      "ap_location_id": 2415,
+      "position": {
+        "x": 2150.778,
+        "y": 344.9799,
+        "z": -215.0608
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0240",
+      "prefab": null
+    },
+    {
+      "guid": 1869638844,
+      "ap_location_id": 2416,
+      "position": {
+        "x": 748.2687,
+        "y": 40.06379,
+        "z": -2057.626
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0179",
+      "prefab": null
+    },
+    {
+      "guid": 1874242847,
+      "ap_location_id": 2417,
+      "position": {
+        "x": -1364.648,
+        "y": 87.35054,
+        "z": -383.37
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0055",
+      "prefab": null
+    },
+    {
+      "guid": 1885239633,
+      "ap_location_id": 2418,
+      "position": {
+        "x": 1223.305,
+        "y": 18.22495,
+        "z": -1888.532
+      },
+      "region": "owatatsu",
+      "barrier": "stone",
+      "scene_path": "SoulOrb/4th_biome/Gimmick/oc_pf_SoulOrb_Spawner_0166/oc_pf_SoulOrb_Spawner",
+      "prefab": "StoneCagePlaceholderData"
+    },
+    {
+      "guid": 1900884586,
+      "ap_location_id": 2419,
+      "position": {
+        "x": 119.86,
+        "y": 36.38,
+        "z": -1183.35
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0140",
+      "prefab": null
+    },
+    {
+      "guid": 1912253734,
+      "ap_location_id": 2421,
+      "position": {
+        "x": 1740.417,
+        "y": 256.8645,
+        "z": -621.5146
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0205",
+      "prefab": null
+    },
+    {
+      "guid": 1912734369,
+      "ap_location_id": 2422,
+      "position": {
+        "x": 941.944,
+        "y": 240.51,
+        "z": -1493.063
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0141",
+      "prefab": null
+    },
+    {
+      "guid": 1961888831,
+      "ap_location_id": 2424,
+      "position": {
+        "x": 2038.974,
+        "y": 341.326,
+        "z": -474.651
+      },
+      "region": "brigandine",
+      "barrier": "none",
+      "scene_path": "SoulOrb/5th_biome/oc_pf_SoulOrb_Spawner_0235",
+      "prefab": null
+    },
+    {
+      "guid": 2036122148,
+      "ap_location_id": 2430,
+      "position": {
+        "x": 682.1815,
+        "y": 106.0161,
+        "z": 12.00874
+      },
+      "region": "yarden_mountain",
+      "barrier": "none",
+      "scene_path": "SoulOrb/3rd_biome/oc_pf_SoulOrb_Spawner_0110",
+      "prefab": null
+    },
+    {
+      "guid": 2084572214,
+      "ap_location_id": 2434,
+      "position": {
+        "x": -1552.246,
+        "y": 10.46649,
+        "z": -789.7521
+      },
+      "region": "millewind",
+      "barrier": "none",
+      "scene_path": "SoulOrb/2nd_biome/oc_pf_SoulOrb_Spawner_0078",
+      "prefab": null
+    },
+    {
+      "guid": 2114205760,
+      "ap_location_id": 2436,
+      "position": {
+        "x": -223.8903,
+        "y": 77.6606,
+        "z": -2242.081
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0161",
+      "prefab": null
+    },
+    {
+      "guid": 2123182171,
+      "ap_location_id": 2438,
+      "position": {
+        "x": 447.89,
+        "y": 35,
+        "z": -1695.95
+      },
+      "region": "owatatsu",
+      "barrier": "none",
+      "scene_path": "SoulOrb/4th_biome/oc_pf_SoulOrb_Spawner_0148",
+      "prefab": null
+    }
+  ]
+}

@@ -18,7 +18,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT_FILES = ('connection_host.py', 'craftopia_bridge.py', 'delivery_state.py',
-                'currency_delivery.py', 'soul_orb_delivery.py', 'milestone_delivery.py', 'item_notices.py', 'orb_map.py')
+                'currency_delivery.py', 'slate_delivery.py', 'soul_orb_delivery.py', 'milestone_delivery.py', 'item_notices.py', 'orb_map.py', 'challenge_map.py')
 EXCLUDE = {'site-packages', '__pycache__', 'test', 'tests', 'idlelib', 'tkinter', 'turtledemo', 'ensurepip', 'venv'}
 CUSTOM = {'sitecustomize.py', 'usercustomize.py'}
 

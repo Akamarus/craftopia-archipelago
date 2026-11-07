@@ -1,0 +1,1805 @@
+{
+  "catalog_id": "milestones_20261107_r5",
+  "schema": 1,
+  "frozen_ids": true,
+  "provenance": {
+    "assembly_sha256": "88db99ebe9fbf1296c74465b6f32467cdbc71711235f925532d9bcf6f2ccebea",
+    "capture_sha256": "e1b5fd040199140b284526880322cc6b2b9ea69608371dadc5ce4df7f22ec092",
+    "category_capture_sha256": "fb3ce8a787c2d3f5ac85babc6c176a50c8f33eff114d5c048db12400b6ce2b8c",
+    "additional_category_capture_sha256": "aa8d5caa551d3f67646317dfcdb4ea292f86a1cf1f08ab5ad42a3446578fd6a8",
+    "yarden_capture_sha256": "bb2a049808c861f3cd9fd5acffecf611b97748af5fe4a436ea9593fbdf4db7da",
+    "valley_identity_evidence_sha256": "6d087bf75fd355a97f7045010cf2cd00a14f58a105be1ff54dac02a2137cec23",
+    "valley_tower_orb_evidence_sha256": "ee3edce87db3f4b768a2e2b88609a68c5a6f9d3a58e7435c8ed39e579d679f74"
+  },
+  "locations": [
+    {
+      "family": "dungeon",
+      "source_id": 1,
+      "stage": 0,
+      "ap_location_id": 4100,
+      "ap_location_name": "Geezah Plateau: Ruin of Beginning",
+      "region": "geezah",
+      "evidence": "First clear list [] -> [1], 2026-10-16T17:42:14Z; user identified dungeon."
+    },
+    {
+      "family": "tower",
+      "source_id": 1519884039,
+      "stage": 1,
+      "ap_location_id": 3000,
+      "ap_location_name": "Geezah Plateau: Tower Repair Stage 1",
+      "region": "geezah",
+      "definition_id": 3806,
+      "position": {
+        "x": -2179.257,
+        "y": 137.47,
+        "z": -989.8522
+      },
+      "costs": [
+        {
+          "item_id": 698,
+          "count": 50
+        },
+        {
+          "item_id": 752,
+          "count": 10
+        },
+        {
+          "item_id": 746,
+          "count": 50
+        }
+      ],
+      "evidence": "F9 authored definition and loaded tower; live completion verified for Millewind stage 1 only."
+    },
+    {
+      "family": "tower",
+      "source_id": 1519884039,
+      "stage": 2,
+      "ap_location_id": 3001,
+      "ap_location_name": "Geezah Plateau: Tower Repair Stage 2",
+      "region": "geezah",
+      "definition_id": 3806,
+      "position": {
+        "x": -2179.257,
+        "y": 137.47,
+        "z": -989.8522
+      },
+      "costs": [
+        {
+          "item_id": 3400,
+          "count": 10
+        },
+        {
+          "item_id": 758,
+          "count": 10
+        },
+        {
+          "item_id": 683,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 authored definition and loaded tower; live completion verified for Millewind stage 1 only."
+    },
+    {
+      "family": "tower",
+      "source_id": 1519884039,
+      "stage": 3,
+      "ap_location_id": 3002,
+      "ap_location_name": "Geezah Plateau: Tower Repair Stage 3",
+      "region": "geezah",
+      "definition_id": 3806,
+      "position": {
+        "x": -2179.257,
+        "y": 137.47,
+        "z": -989.8522
+      },
+      "costs": [
+        {
+          "item_id": 699,
+          "count": 20
+        },
+        {
+          "item_id": 5123,
+          "count": 5
+        }
+      ],
+      "evidence": "F9 authored definition and loaded tower; live completion verified for Millewind stage 1 only."
+    },
+    {
+      "family": "tower",
+      "source_id": -1329457748,
+      "stage": 1,
+      "ap_location_id": 3010,
+      "ap_location_name": "Millewind Hill: Tower Repair Stage 1",
+      "region": "millewind",
+      "definition_id": 3807,
+      "position": {
+        "x": -1336.44,
+        "y": 102.5048,
+        "z": -494.6945
+      },
+      "costs": [
+        {
+          "item_id": 2457,
+          "count": 20
+        },
+        {
+          "item_id": 2458,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 authored definition and loaded tower; live completion verified for Millewind stage 1 only."
+    },
+    {
+      "family": "tower",
+      "source_id": -1329457748,
+      "stage": 2,
+      "ap_location_id": 3011,
+      "ap_location_name": "Millewind Hill: Tower Repair Stage 2",
+      "region": "millewind",
+      "definition_id": 3807,
+      "position": {
+        "x": -1336.44,
+        "y": 102.5048,
+        "z": -494.6945
+      },
+      "costs": [
+        {
+          "item_id": 2100,
+          "count": 20
+        },
+        {
+          "item_id": 2452,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 authored definition and loaded tower; live completion verified for Millewind stage 1 only."
+    },
+    {
+      "family": "tower",
+      "source_id": -1329457748,
+      "stage": 3,
+      "ap_location_id": 3012,
+      "ap_location_name": "Millewind Hill: Tower Repair Stage 3",
+      "region": "millewind",
+      "definition_id": 3807,
+      "position": {
+        "x": -1336.44,
+        "y": 102.5048,
+        "z": -494.6945
+      },
+      "costs": [
+        {
+          "item_id": 2451,
+          "count": 20
+        },
+        {
+          "item_id": 3468,
+          "count": 20
+        },
+        {
+          "item_id": 3469,
+          "count": 20
+        },
+        {
+          "item_id": 3470,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 authored definition and loaded tower; live completion verified for Millewind stage 1 only."
+    },
+    {
+      "family": "age",
+      "source_id": 0,
+      "stage": 1,
+      "ap_location_id": 4000,
+      "ap_location_name": "Age Evolution: Agricultural Age",
+      "region": "geezah",
+      "evidence": "User age progression and zero-based worldLevel; live 1 -> 2 captured 2026-10-16."
+    },
+    {
+      "family": "age",
+      "source_id": 0,
+      "stage": 2,
+      "ap_location_id": 4001,
+      "ap_location_name": "Age Evolution: Frontier Age",
+      "region": "geezah",
+      "evidence": "User age progression and zero-based worldLevel; live 1 -> 2 captured 2026-10-16."
+    },
+    {
+      "family": "category",
+      "source_id": 2,
+      "stage": 0,
+      "ap_location_id": 4202,
+      "ap_location_name": "Category: Gather Trees",
+      "region": "geezah",
+      "members": [
+        50,
+        51,
+        52,
+        53,
+        514
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 3,
+      "stage": 0,
+      "ap_location_id": 4203,
+      "ap_location_name": "Category: Gather Rocks",
+      "region": "geezah",
+      "members": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 4,
+      "stage": 0,
+      "ap_location_id": 4204,
+      "ap_location_name": "Category: Glider",
+      "region": "geezah",
+      "members": [
+        10,
+        59,
+        63,
+        67,
+        79
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 5,
+      "stage": 0,
+      "ap_location_id": 4205,
+      "ap_location_name": "Category: Combat",
+      "region": "geezah",
+      "members": [
+        7,
+        60,
+        565,
+        566
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 7,
+      "stage": 0,
+      "ap_location_id": 4207,
+      "ap_location_name": "Category: Market",
+      "region": "geezah",
+      "members": [
+        16,
+        36,
+        516
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 8,
+      "stage": 0,
+      "ap_location_id": 4208,
+      "ap_location_name": "Category: Building",
+      "region": "geezah",
+      "members": [
+        95,
+        96,
+        97,
+        98
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 14,
+      "stage": 0,
+      "ap_location_id": 4214,
+      "ap_location_name": "Category: Rookie Farmer",
+      "region": "geezah",
+      "members": [
+        15,
+        105,
+        106,
+        107
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 152,
+      "stage": 0,
+      "ap_location_id": 4352,
+      "ap_location_name": "Category: Basic Item Crafting",
+      "region": "geezah",
+      "members": [
+        30,
+        58,
+        563,
+        564
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 154,
+      "stage": 0,
+      "ap_location_id": 4354,
+      "ap_location_name": "Category: Workshop",
+      "region": "geezah",
+      "members": [
+        70,
+        72,
+        78
+      ],
+      "evidence": "Active mission membership captured 2026-10-16; native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 28,
+      "stage": 0,
+      "ap_location_id": 4228,
+      "ap_location_name": "Category: Basic Cooking 101",
+      "region": "geezah",
+      "members": [
+        529,
+        530
+      ],
+      "source_title": "\u6599\u7406\u306e\u57fa\u672c_\u57fa\u790e\u7de8",
+      "evidence": "Active mission membership and authored category title captured 2026-10-16T18:18:40Z (9364a392874f467b9334b501b2962ae0); native successful reward claim required."
+    },
+    {
+      "family": "category",
+      "source_id": 141,
+      "stage": 0,
+      "ap_location_id": 4341,
+      "ap_location_name": "Category: Mission Tutorial",
+      "region": "geezah",
+      "members": [
+        512,
+        513
+      ],
+      "source_title": "\u30df\u30c3\u30b7\u30e7\u30f3\u306e\u78ba\u8a8d",
+      "evidence": "Active mission membership and authored category title captured 2026-10-16T18:18:40Z (9364a392874f467b9334b501b2962ae0); native successful reward claim required."
+    },
+    {
+      "family": "dungeon",
+      "source_id": 2,
+      "stage": 0,
+      "ap_location_id": 4101,
+      "ap_location_name": "Millewind Hill: Old Garden of Undead",
+      "region": "millewind",
+      "evidence": "Installed resources.assets localization800_DungeonName/2 at byte 303488240; sharedassets6 path 40808 Story/Reaper20; workbook sheet1 Q025 row31 confirms Millewind. See docs/research/millewind-20261017. Repeat dungeon 202 is excluded."
+    },
+    {
+      "family": "tower",
+      "source_id": 1309797564,
+      "stage": 1,
+      "ap_location_id": 3030,
+      "ap_location_name": "Yarden Meadow: Ruin Tower Repair Stage 1",
+      "region": "yarden_ruin",
+      "definition_id": 3809,
+      "position": {
+        "x": 458.353,
+        "y": 126.75,
+        "z": 44.56429
+      },
+      "costs": [
+        {
+          "item_id": 713,
+          "count": 30
+        },
+        {
+          "item_id": 2455,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 0312114d9ed4418f839ef6e7d2b126d9, 2026-10-16: loaded tower identity, position and costs; live Yarden repair transition pending."
+    },
+    {
+      "family": "tower",
+      "source_id": 1309797564,
+      "stage": 2,
+      "ap_location_id": 3031,
+      "ap_location_name": "Yarden Meadow: Ruin Tower Repair Stage 2",
+      "region": "yarden_ruin",
+      "definition_id": 3809,
+      "position": {
+        "x": 458.353,
+        "y": 126.75,
+        "z": 44.56429
+      },
+      "costs": [
+        {
+          "item_id": 3373,
+          "count": 10
+        },
+        {
+          "item_id": 769,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 0312114d9ed4418f839ef6e7d2b126d9, 2026-10-16: loaded tower identity, position and costs; live Yarden repair transition pending."
+    },
+    {
+      "family": "tower",
+      "source_id": 1309797564,
+      "stage": 3,
+      "ap_location_id": 3032,
+      "ap_location_name": "Yarden Meadow: Ruin Tower Repair Stage 3",
+      "region": "yarden_ruin",
+      "definition_id": 3809,
+      "position": {
+        "x": 458.353,
+        "y": 126.75,
+        "z": 44.56429
+      },
+      "costs": [
+        {
+          "item_id": 764,
+          "count": 20
+        },
+        {
+          "item_id": 3466,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 0312114d9ed4418f839ef6e7d2b126d9, 2026-10-16: loaded tower identity, position and costs; live Yarden repair transition pending."
+    },
+    {
+      "family": "tower",
+      "source_id": -793448649,
+      "stage": 1,
+      "ap_location_id": 3020,
+      "ap_location_name": "Yarden Meadow: Mountain Tower Repair Stage 1",
+      "region": "yarden_mountain",
+      "definition_id": 3808,
+      "position": {
+        "x": -215.2045,
+        "y": 182.21,
+        "z": -708.4329
+      },
+      "costs": [
+        {
+          "item_id": 701,
+          "count": 50
+        },
+        {
+          "item_id": 749,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 0312114d9ed4418f839ef6e7d2b126d9, 2026-10-16: loaded tower identity, position and costs; live Yarden repair transition pending."
+    },
+    {
+      "family": "tower",
+      "source_id": -793448649,
+      "stage": 2,
+      "ap_location_id": 3021,
+      "ap_location_name": "Yarden Meadow: Mountain Tower Repair Stage 2",
+      "region": "yarden_mountain",
+      "definition_id": 3808,
+      "position": {
+        "x": -215.2045,
+        "y": 182.21,
+        "z": -708.4329
+      },
+      "costs": [
+        {
+          "item_id": 680,
+          "count": 10
+        },
+        {
+          "item_id": 692,
+          "count": 10
+        },
+        {
+          "item_id": 695,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 0312114d9ed4418f839ef6e7d2b126d9, 2026-10-16: loaded tower identity, position and costs; live Yarden repair transition pending."
+    },
+    {
+      "family": "tower",
+      "source_id": -793448649,
+      "stage": 3,
+      "ap_location_id": 3022,
+      "ap_location_name": "Yarden Meadow: Mountain Tower Repair Stage 3",
+      "region": "yarden_mountain",
+      "definition_id": 3808,
+      "position": {
+        "x": -215.2045,
+        "y": 182.21,
+        "z": -708.4329
+      },
+      "costs": [
+        {
+          "item_id": 2453,
+          "count": 20
+        },
+        {
+          "item_id": 763,
+          "count": 20
+        },
+        {
+          "item_id": 2460,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 0312114d9ed4418f839ef6e7d2b126d9, 2026-10-16: loaded tower identity, position and costs; live Yarden repair transition pending."
+    },
+    {
+      "family": "dungeon",
+      "source_id": 3,
+      "stage": 0,
+      "ap_location_id": 4102,
+      "ap_location_name": "Yarden Meadow: Ruin of Hunters",
+      "region": "yarden_mountain",
+      "evidence": "Installed Story definition and entrance; user workbook tower binding. docs/research/yarden-20261021. Repeat source 203 excluded; live completion pending."
+    },
+    {
+      "family": "dungeon",
+      "source_id": 4,
+      "stage": 0,
+      "ap_location_id": 4103,
+      "ap_location_name": "Yarden Meadow: Old Garden of Storms",
+      "region": "yarden_ruin",
+      "evidence": "Installed Story definition and entrance; user workbook tower binding. docs/research/yarden-20261021. Repeat source 204 excluded; live completion pending."
+    },
+    {
+      "family": "age",
+      "source_id": 0,
+      "stage": 3,
+      "ap_location_id": 4002,
+      "ap_location_name": "Age Evolution: World Age 4",
+      "region": "yarden_mountain",
+      "evidence": "Audited raw2 -> raw3 transition. Displayed Age4; Hills materials and2500gold."
+    },
+    {
+      "family": "tower",
+      "source_id": -27423557,
+      "stage": 1,
+      "ap_location_id": 3040,
+      "ap_location_name": "Owatatsu Archipelago: Tower Repair Stage 1",
+      "region": "owatatsu",
+      "definition_id": 3810,
+      "position": {
+        "x": 920.6932,
+        "y": 170.2,
+        "z": -1502.136
+      },
+      "costs": [
+        {
+          "item_id": 714,
+          "count": 20
+        },
+        {
+          "item_id": 3402,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 5ebf44fff52e4347844ea8c1c2226d33, 2026-10-22: loaded tower identity, position and costs; live repair transition pending. docs/research/valley-20261022."
+    },
+    {
+      "family": "tower",
+      "source_id": -27423557,
+      "stage": 2,
+      "ap_location_id": 3041,
+      "ap_location_name": "Owatatsu Archipelago: Tower Repair Stage 2",
+      "region": "owatatsu",
+      "definition_id": 3810,
+      "position": {
+        "x": 920.6932,
+        "y": 170.2,
+        "z": -1502.136
+      },
+      "costs": [
+        {
+          "item_id": 723,
+          "count": 5
+        },
+        {
+          "item_id": 735,
+          "count": 5
+        }
+      ],
+      "evidence": "F9 5ebf44fff52e4347844ea8c1c2226d33, 2026-10-22: loaded tower identity, position and costs; live repair transition pending. docs/research/valley-20261022."
+    },
+    {
+      "family": "tower",
+      "source_id": -27423557,
+      "stage": 3,
+      "ap_location_id": 3042,
+      "ap_location_name": "Owatatsu Archipelago: Tower Repair Stage 3",
+      "region": "owatatsu",
+      "definition_id": 3810,
+      "position": {
+        "x": 920.6932,
+        "y": 170.2,
+        "z": -1502.136
+      },
+      "costs": [
+        {
+          "item_id": 3463,
+          "count": 20
+        },
+        {
+          "item_id": 3464,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 5ebf44fff52e4347844ea8c1c2226d33, 2026-10-22: loaded tower identity, position and costs; live repair transition pending. docs/research/valley-20261022."
+    },
+    {
+      "family": "tower",
+      "source_id": 1283766509,
+      "stage": 1,
+      "ap_location_id": 3050,
+      "ap_location_name": "Brigandine Valley: Tower Repair Stage 1",
+      "region": "brigandine",
+      "definition_id": 3811,
+      "position": {
+        "x": 1550.402,
+        "y": 278.1348,
+        "z": -216.7521
+      },
+      "costs": [
+        {
+          "item_id": 723,
+          "count": 10
+        },
+        {
+          "item_id": 735,
+          "count": 10
+        }
+      ],
+      "evidence": "F9 5ebf44fff52e4347844ea8c1c2226d33, 2026-10-22: loaded tower identity, position and costs; live repair transition pending. docs/research/valley-20261022."
+    },
+    {
+      "family": "tower",
+      "source_id": 1283766509,
+      "stage": 2,
+      "ap_location_id": 3051,
+      "ap_location_name": "Brigandine Valley: Tower Repair Stage 2",
+      "region": "brigandine",
+      "definition_id": 3811,
+      "position": {
+        "x": 1550.402,
+        "y": 278.1348,
+        "z": -216.7521
+      },
+      "costs": [
+        {
+          "item_id": 3464,
+          "count": 20
+        },
+        {
+          "item_id": 3465,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 5ebf44fff52e4347844ea8c1c2226d33, 2026-10-22: loaded tower identity, position and costs; live repair transition pending. docs/research/valley-20261022."
+    },
+    {
+      "family": "tower",
+      "source_id": 1283766509,
+      "stage": 3,
+      "ap_location_id": 3052,
+      "ap_location_name": "Brigandine Valley: Tower Repair Stage 3",
+      "region": "brigandine",
+      "definition_id": 3811,
+      "position": {
+        "x": 1550.402,
+        "y": 278.1348,
+        "z": -216.7521
+      },
+      "costs": [
+        {
+          "item_id": 5305,
+          "count": 20
+        },
+        {
+          "item_id": 2459,
+          "count": 20
+        }
+      ],
+      "evidence": "F9 5ebf44fff52e4347844ea8c1c2226d33, 2026-10-22: loaded tower identity, position and costs; live repair transition pending. docs/research/valley-20261022."
+    },
+    {
+      "family": "dungeon",
+      "source_id": 5,
+      "stage": 0,
+      "ap_location_id": 4104,
+      "ap_location_name": "Owatatsu Archipelago: Labyrinth of Torrent",
+      "region": "owatatsu",
+      "evidence": "Installed Story definition and active entrance; user workbook tower binding. docs/research/valley-20261022. Repeat source 205 excluded; live completion pending."
+    },
+    {
+      "family": "dungeon",
+      "source_id": 6,
+      "stage": 0,
+      "ap_location_id": 4105,
+      "ap_location_name": "Brigandine Valley: Old Garden of Massacre",
+      "region": "brigandine",
+      "evidence": "Installed Story definition and active entrance; user workbook tower binding. docs/research/valley-20261022. Repeat source 206 excluded; live completion pending."
+    },
+    {
+      "family": "age",
+      "source_id": 0,
+      "stage": 4,
+      "ap_location_id": 4003,
+      "ap_location_name": "Age Evolution: World Age 5",
+      "region": "owatatsu",
+      "evidence": "Audited raw3 -> raw4 transition. Displayed Age5; Meadow materials and20000gold."
+    },
+    {
+      "family": "challenge",
+      "source_id": 1,
+      "stage": 0,
+      "ap_location_id": 5001,
+      "ap_location_name": "Geezah - Pop Balloons Challenge 1",
+      "region": "geezah",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -2243.92041015625,
+        "y": 186.33737182617188,
+        "z": -1726.111328125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0001_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 2,
+      "stage": 0,
+      "ap_location_id": 5002,
+      "ap_location_name": "Geezah - Pop Balloons Challenge 2",
+      "region": "geezah",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -2812.8359375,
+        "y": 31.555110931396484,
+        "z": -1758.77978515625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0002_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 3,
+      "stage": 0,
+      "ap_location_id": 5003,
+      "ap_location_name": "Geezah - Pop Balloons Challenge 3",
+      "region": "geezah",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -2814.54736328125,
+        "y": 140.95034790039062,
+        "z": -1407.06103515625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0003_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 4,
+      "stage": 0,
+      "ap_location_id": 5004,
+      "ap_location_name": "Geezah - Gliding Challenge 4",
+      "region": "geezah",
+      "kind": "Glider",
+      "position": {
+        "x": -2724.873046875,
+        "y": 147.1307373046875,
+        "z": -1206.2969970703125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0004_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 5,
+      "stage": 0,
+      "ap_location_id": 5005,
+      "ap_location_name": "Geezah - Gliding Challenge 5",
+      "region": "geezah",
+      "kind": "Glider",
+      "position": {
+        "x": -1868.3580322265625,
+        "y": 121.93836975097656,
+        "z": -1379.7523193359375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 45.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0005_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 6,
+      "stage": 0,
+      "ap_location_id": 5006,
+      "ap_location_name": "Geezah - Collect Crystals Challenge 6",
+      "region": "geezah",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -2291.12939453125,
+        "y": 73.24150848388672,
+        "z": -1857.4288330078125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0006_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 7,
+      "stage": 0,
+      "ap_location_id": 5007,
+      "ap_location_name": "Geezah - Collect Crystals Challenge 7",
+      "region": "geezah",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -2086.25732421875,
+        "y": 9.345291137695312,
+        "z": -1760.3687744140625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0007_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 8,
+      "stage": 0,
+      "ap_location_id": 5008,
+      "ap_location_name": "Geezah - Defeat Enemies Challenge 8",
+      "region": "geezah",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -1946.2606201171875,
+        "y": 120.88706970214844,
+        "z": -1665.6810302734375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0008_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 9,
+      "stage": 0,
+      "ap_location_id": 5009,
+      "ap_location_name": "Geezah - Defeat Enemies Challenge 9",
+      "region": "geezah",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -2550.874267578125,
+        "y": 212.45045471191406,
+        "z": -1592.39111328125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0009_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 10,
+      "stage": 0,
+      "ap_location_id": 5010,
+      "ap_location_name": "Geezah - Defeat Enemies Challenge 10",
+      "region": "geezah",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -2083.067626953125,
+        "y": 163.0,
+        "z": -1396.0023193359375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0010_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 11,
+      "stage": 0,
+      "ap_location_id": 5011,
+      "ap_location_name": "Millewind - Pop Balloons Challenge 11",
+      "region": "millewind",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -1754.6829833984375,
+        "y": 29.004112243652344,
+        "z": -986.4803466796875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 20.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0011_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 12,
+      "stage": 0,
+      "ap_location_id": 5012,
+      "ap_location_name": "Millewind - Pop Balloons Challenge 12",
+      "region": "millewind",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -1337.7933349609375,
+        "y": 26.909564971923828,
+        "z": -750.3050537109375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0012_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 13,
+      "stage": 0,
+      "ap_location_id": 5013,
+      "ap_location_name": "Millewind - Gliding Challenge 13",
+      "region": "millewind",
+      "kind": "Glider",
+      "position": {
+        "x": -1154.9893798828125,
+        "y": 79.07438659667969,
+        "z": -453.1349792480469
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 45.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0013_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 14,
+      "stage": 0,
+      "ap_location_id": 5014,
+      "ap_location_name": "Millewind - Gliding Challenge 14",
+      "region": "millewind",
+      "kind": "Glider",
+      "position": {
+        "x": -1353.796875,
+        "y": 60.209999084472656,
+        "z": -1146.1590576171875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0014_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 15,
+      "stage": 0,
+      "ap_location_id": 5015,
+      "ap_location_name": "Millewind - Gliding Challenge 15",
+      "region": "millewind",
+      "kind": "Glider",
+      "position": {
+        "x": -1600.360107421875,
+        "y": 101.00083923339844,
+        "z": -315.10968017578125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 55.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0015_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 16,
+      "stage": 0,
+      "ap_location_id": 5016,
+      "ap_location_name": "Millewind - Collect Crystals Challenge 16",
+      "region": "millewind",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -1628.1898193359375,
+        "y": 8.870000392198563,
+        "z": -953.8187255859375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 25.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0016_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 17,
+      "stage": 0,
+      "ap_location_id": 5017,
+      "ap_location_name": "Millewind - Collect Crystals Challenge 17",
+      "region": "millewind",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -1337.760009765625,
+        "y": 110.75000089406967,
+        "z": -547.0
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 70.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0017_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 18,
+      "stage": 0,
+      "ap_location_id": 5018,
+      "ap_location_name": "Millewind - Defeat Enemies Challenge 18",
+      "region": "millewind",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -1370.0062255859375,
+        "y": 48.70615768432617,
+        "z": -281.7196044921875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0018_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 19,
+      "stage": 0,
+      "ap_location_id": 5019,
+      "ap_location_name": "Millewind - Defeat Enemies Challenge 19",
+      "region": "millewind",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -1865.93310546875,
+        "y": 85.69163513183594,
+        "z": -259.7784729003906
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 120.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0019_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 20,
+      "stage": 0,
+      "ap_location_id": 5020,
+      "ap_location_name": "Millewind - Defeat Enemies Challenge 20",
+      "region": "millewind",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -1157.84814453125,
+        "y": 46.53243637084961,
+        "z": -922.1390991210938
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0020_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 21,
+      "stage": 0,
+      "ap_location_id": 5021,
+      "ap_location_name": "Yarden - Pop Balloons Challenge 21",
+      "region": "yarden_mountain",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -914.2805786132812,
+        "y": 79.33423614501953,
+        "z": 238.92572021484375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0021_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 22,
+      "stage": 0,
+      "ap_location_id": 5022,
+      "ap_location_name": "Yarden - Pop Balloons Challenge 22",
+      "region": "yarden_mountain",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": 467.1568908691406,
+        "y": 73.37313842773438,
+        "z": 616.9700927734375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 25.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0022_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 23,
+      "stage": 0,
+      "ap_location_id": 5023,
+      "ap_location_name": "Yarden - Pop Balloons Challenge 23",
+      "region": "yarden_mountain",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -957.0342407226562,
+        "y": 76.45361328125,
+        "z": -1222.4683837890625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0023_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 24,
+      "stage": 0,
+      "ap_location_id": 5024,
+      "ap_location_name": "Yarden - Pop Balloons Challenge 24",
+      "region": "yarden_mountain",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": 294.148193359375,
+        "y": 172.9438934326172,
+        "z": -693.56982421875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0024_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 25,
+      "stage": 0,
+      "ap_location_id": 5025,
+      "ap_location_name": "Yarden - Pop Balloons Challenge 25",
+      "region": "yarden_mountain",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": 809.4793701171875,
+        "y": 179.3079833984375,
+        "z": 86.44190979003906
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 35.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0025_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 26,
+      "stage": 0,
+      "ap_location_id": 5026,
+      "ap_location_name": "Yarden - Pop Balloons Challenge 26",
+      "region": "yarden_mountain",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -601.6576538085938,
+        "y": 89.07102966308594,
+        "z": -589.9921875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0026_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 27,
+      "stage": 0,
+      "ap_location_id": 5027,
+      "ap_location_name": "Yarden - Gliding Challenge 27",
+      "region": "yarden_mountain",
+      "kind": "Glider",
+      "position": {
+        "x": -82.07467651367188,
+        "y": 148.47557067871094,
+        "z": -885.1220092773438
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 100.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0027_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 28,
+      "stage": 0,
+      "ap_location_id": 5028,
+      "ap_location_name": "Yarden - Gliding Challenge 28",
+      "region": "yarden_mountain",
+      "kind": "Glider",
+      "position": {
+        "x": 928.46435546875,
+        "y": 78.29718017578125,
+        "z": -416.1006774902344
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0028_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 29,
+      "stage": 0,
+      "ap_location_id": 5029,
+      "ap_location_name": "Yarden - Gliding Challenge 29",
+      "region": "yarden_mountain",
+      "kind": "Glider",
+      "position": {
+        "x": -563.2640991210938,
+        "y": 105.87493896484375,
+        "z": -283.4147033691406
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0029_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 30,
+      "stage": 0,
+      "ap_location_id": 5030,
+      "ap_location_name": "Yarden - Gliding Challenge 30",
+      "region": "yarden_mountain",
+      "kind": "Glider",
+      "position": {
+        "x": 683.4086303710938,
+        "y": 204.71466064453125,
+        "z": -907.3317260742188
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 45.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0030_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 31,
+      "stage": 0,
+      "ap_location_id": 5031,
+      "ap_location_name": "Yarden - Gliding Challenge 31",
+      "region": "yarden_mountain",
+      "kind": "Glider",
+      "position": {
+        "x": 672.4886474609375,
+        "y": 107.24526977539062,
+        "z": 334.9440002441406
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 75.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0031_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 33,
+      "stage": 0,
+      "ap_location_id": 5033,
+      "ap_location_name": "Yarden - Collect Crystals Challenge 33",
+      "region": "yarden_mountain",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": 437.6236267089844,
+        "y": 152.60799998044968,
+        "z": -387.066162109375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0033_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 34,
+      "stage": 0,
+      "ap_location_id": 5034,
+      "ap_location_name": "Yarden - Collect Crystals Challenge 34",
+      "region": "yarden_mountain",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -725.9599609375,
+        "y": 56.519999235868454,
+        "z": -1097.8677978515625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 55.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0034_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 35,
+      "stage": 0,
+      "ap_location_id": 5035,
+      "ap_location_name": "Yarden - Collect Crystals Challenge 35",
+      "region": "yarden_mountain",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -1110.767333984375,
+        "y": 71.30000305175781,
+        "z": -150.19595336914062
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 70.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0035_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 36,
+      "stage": 0,
+      "ap_location_id": 5036,
+      "ap_location_name": "Yarden - Collect Crystals Challenge 36",
+      "region": "yarden_mountain",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": 166.7744598388672,
+        "y": 125.90000305324793,
+        "z": -357.2017517089844
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0036_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 37,
+      "stage": 0,
+      "ap_location_id": 5037,
+      "ap_location_name": "Yarden - Collect Crystals Challenge 37",
+      "region": "yarden_mountain",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": -252.52935791015625,
+        "y": 83.0,
+        "z": -269.1303405761719
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 80.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0037_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 38,
+      "stage": 0,
+      "ap_location_id": 5038,
+      "ap_location_name": "Yarden - Defeat Enemies Challenge 38",
+      "region": "yarden_mountain",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 44.066192626953125,
+        "y": 185.53115844726562,
+        "z": -485.1217041015625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 120.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0038_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 39,
+      "stage": 0,
+      "ap_location_id": 5039,
+      "ap_location_name": "Yarden - Defeat Enemies Challenge 39",
+      "region": "yarden_mountain",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -164.61590576171875,
+        "y": 40.642860412597656,
+        "z": 212.69166564941406
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0039_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 40,
+      "stage": 0,
+      "ap_location_id": 5040,
+      "ap_location_name": "Yarden - Defeat Enemies Challenge 40",
+      "region": "yarden_mountain",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 952.8585205078125,
+        "y": 176.611328125,
+        "z": -627.826171875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0040_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 41,
+      "stage": 0,
+      "ap_location_id": 5041,
+      "ap_location_name": "Yarden - Defeat Enemies Challenge 41",
+      "region": "yarden_mountain",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -361.7369689941406,
+        "y": 1.98541259765625,
+        "z": 352.963623046875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0041_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 42,
+      "stage": 0,
+      "ap_location_id": 5042,
+      "ap_location_name": "Yarden - Defeat Enemies Challenge 42",
+      "region": "yarden_mountain",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -563.19189453125,
+        "y": 91.99015045166016,
+        "z": -754.76123046875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0042_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 43,
+      "stage": 0,
+      "ap_location_id": 5043,
+      "ap_location_name": "Yarden - Defeat Enemies Challenge 43",
+      "region": "yarden_mountain",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 669.5400390625,
+        "y": 152.18307495117188,
+        "z": -107.32150268554688
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0043_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 47,
+      "stage": 0,
+      "ap_location_id": 5047,
+      "ap_location_name": "Owatatsu - Pop Balloons Challenge 47",
+      "region": "owatatsu",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": 944.1991577148438,
+        "y": 130.45875549316406,
+        "z": -1240.421630859375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 30.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0047_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 48,
+      "stage": 0,
+      "ap_location_id": 5048,
+      "ap_location_name": "Owatatsu - Pop Balloons Challenge 48",
+      "region": "owatatsu",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": 820.2214965820312,
+        "y": 95.92250061035156,
+        "z": -2048.242919921875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0048_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 49,
+      "stage": 0,
+      "ap_location_id": 5049,
+      "ap_location_name": "Owatatsu - Pop Balloons Challenge 49",
+      "region": "owatatsu",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": -216.91810607910156,
+        "y": 114.04784393310547,
+        "z": -2269.277587890625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 40.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0049_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 50,
+      "stage": 0,
+      "ap_location_id": 5050,
+      "ap_location_name": "Owatatsu - Collect Crystals Challenge 50",
+      "region": "owatatsu",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": 1305.2547607421875,
+        "y": 1.0218477249145508,
+        "z": -1411.3912353515625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0050_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 51,
+      "stage": 0,
+      "ap_location_id": 5051,
+      "ap_location_name": "Owatatsu - Collect Crystals Challenge 51",
+      "region": "owatatsu",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": 567.4097900390625,
+        "y": 17.240806579589844,
+        "z": -1934.3626708984375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 80.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0051_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 52,
+      "stage": 0,
+      "ap_location_id": 5052,
+      "ap_location_name": "Owatatsu - Defeat Enemies Challenge 52",
+      "region": "owatatsu",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": -29.564449310302734,
+        "y": 34.12438201904297,
+        "z": -1984.921875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0052_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 53,
+      "stage": 0,
+      "ap_location_id": 5053,
+      "ap_location_name": "Owatatsu - Defeat Enemies Challenge 53",
+      "region": "owatatsu",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 2160.822509765625,
+        "y": 143.00048828125,
+        "z": -1513.5966796875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0053_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 54,
+      "stage": 0,
+      "ap_location_id": 5054,
+      "ap_location_name": "Brigandine - Break Graves Challenge 54",
+      "region": "brigandine",
+      "kind": "GraveBreak",
+      "position": {
+        "x": 1998.8399658203125,
+        "y": 324.13995361328125,
+        "z": -676.4384765625
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 180.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0054_BREAKGRAVE"
+    },
+    {
+      "family": "challenge",
+      "source_id": 55,
+      "stage": 0,
+      "ap_location_id": 5055,
+      "ap_location_name": "Brigandine - Break Graves Challenge 55",
+      "region": "brigandine",
+      "kind": "GraveBreak",
+      "position": {
+        "x": 2000.76953125,
+        "y": 262.3987121582031,
+        "z": -255.8846893310547
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 180.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0055_BREAKGRAVE"
+    },
+    {
+      "family": "challenge",
+      "source_id": 56,
+      "stage": 0,
+      "ap_location_id": 5056,
+      "ap_location_name": "Brigandine - Break Graves Challenge 56",
+      "region": "brigandine",
+      "kind": "GraveBreak",
+      "position": {
+        "x": 1790.9051513671875,
+        "y": 257.5461120605469,
+        "z": 343.5461120605469
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 90.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0056_BREAKGRAVE"
+    },
+    {
+      "family": "challenge",
+      "source_id": 57,
+      "stage": 0,
+      "ap_location_id": 5057,
+      "ap_location_name": "Brigandine - Pop Balloons Challenge 57",
+      "region": "brigandine",
+      "kind": "BurstAllBalloons",
+      "position": {
+        "x": 2087.746826171875,
+        "y": 354.00592041015625,
+        "z": -394.7381896972656
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0057_BALOON"
+    },
+    {
+      "family": "challenge",
+      "source_id": 58,
+      "stage": 0,
+      "ap_location_id": 5058,
+      "ap_location_name": "Brigandine - Gliding Challenge 58",
+      "region": "brigandine",
+      "kind": "Glider",
+      "position": {
+        "x": 2057.591064453125,
+        "y": 428.4442443847656,
+        "z": 298.2696533203125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 45.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0058_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 59,
+      "stage": 0,
+      "ap_location_id": 5059,
+      "ap_location_name": "Brigandine - Gliding Challenge 59",
+      "region": "brigandine",
+      "kind": "Glider",
+      "position": {
+        "x": 2053.920654296875,
+        "y": 378.00628662109375,
+        "z": -418.8717346191406
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 50.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0059_GLIDER"
+    },
+    {
+      "family": "challenge",
+      "source_id": 60,
+      "stage": 0,
+      "ap_location_id": 5060,
+      "ap_location_name": "Brigandine - Collect Crystals Challenge 60",
+      "region": "brigandine",
+      "kind": "CollectAllCrystals",
+      "position": {
+        "x": 1968.863525390625,
+        "y": 312.9569396972656,
+        "z": -377.44647216796875
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 25.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0060_RUN"
+    },
+    {
+      "family": "challenge",
+      "source_id": 61,
+      "stage": 0,
+      "ap_location_id": 5061,
+      "ap_location_name": "Brigandine - Defeat Enemies Challenge 61",
+      "region": "brigandine",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 2506.123291015625,
+        "y": 228.06878662109375,
+        "z": 449.5790100097656
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0061_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 62,
+      "stage": 0,
+      "ap_location_id": 5062,
+      "ap_location_name": "Brigandine - Defeat Enemies Challenge 62",
+      "region": "brigandine",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 1356.6171875,
+        "y": 257.4530944824219,
+        "z": -209.9945068359375
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 60.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0062_ENEMY"
+    },
+    {
+      "family": "challenge",
+      "source_id": 63,
+      "stage": 0,
+      "ap_location_id": 5063,
+      "ap_location_name": "Brigandine - Defeat Enemies Challenge 63",
+      "region": "brigandine",
+      "kind": "DefeatEnemy",
+      "position": {
+        "x": 2062.092041015625,
+        "y": 341.0058898925781,
+        "z": -416.8995361328125
+      },
+      "slate_item_id": 2402,
+      "slate_count": 1,
+      "time_limit": 70.0,
+      "evidence": "Installed build20260825.1206: ChallengeData_0063_ENEMY"
+    }
+  ]
+}

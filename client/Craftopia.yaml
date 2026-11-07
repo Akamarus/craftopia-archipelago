@@ -24,3 +24,7 @@ Craftopia:
 
   # Include one-time Soul Orb pickups as AP checks; respawning chests are separate.
   enable_soul_orb_checks: true
+
+  # Randomize verified map challenges and add their Slates of Growth to the item pool.
+  # Surfing and the empty crystal course are excluded pending further investigation.
+  enable_challenge_checks: true

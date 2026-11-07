@@ -19,6 +19,13 @@ class Program {
   GUI.Next=true;view.DrawToggle();view.Refresh(state);A(made[0].gameObject.Destroyed&&!made[1].gameObject.Destroyed,"hide completed only");
   OcUI_WorldMapMng.Inst=new OcUI_WorldMapMng();view.Refresh(state);A(made[1].gameObject.Destroyed&&made.Count==3,"scene replacement cleans old markers");
   state.ApplySession("other",Array.Empty<OrbMarker>());view.Refresh(state);A(made[2].gameObject.Destroyed,"profile clears old markers");
-  view.Dispose();Console.WriteLine("OrbMapViewTests passed");
+  view.Dispose();
+  var challenges=new OrbMapState(5000,5999);challenges.ApplySession("challenge",new[]{new OrbMarker(1,5001,1,2,3,"Balloons"),new OrbMarker(2,2002,1,2,3)});
+  var challengeView=new OrbMapView("Challenge","Hide completed AP challenges",128,new Color(.18f,.85f,1,1));
+  challengeView.Refresh(challenges);var last=made[made.Count-1];
+  A(last.gameObject.name=="AP Challenge 1"&&last.iconImage.color.b==1&&last.iconImage.color.r<.2f,"distinct cyan challenge marker; orb ID rejected");
+  challenges.MarkCollected("wrong",1);challengeView.Refresh(challenges);A(last.iconImage.color.b==1,"wrong session ignored");
+  challenges.MarkCollected("challenge",1);challengeView.Refresh(challenges);A(last.iconImage.color.b<.6f,"completion greys challenge");
+  challengeView.Dispose();Console.WriteLine("OrbMapViewTests passed");
  }
 }

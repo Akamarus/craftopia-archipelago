@@ -7,6 +7,8 @@ using UnityEngine.UI;
 using Oc.Maps;
 namespace CraftopiaArchipelago {
  internal sealed class OrbMapView : IDisposable {
+  readonly string label, toggleLabel; readonly Color availableColor; readonly float toggleY;
+  public OrbMapView(string label="Soul Orb",string toggleLabel="Hide collected AP soul orbs",float toggleY=96,Color? availableColor=null){this.label=label;this.toggleLabel=toggleLabel;this.toggleY=toggleY;this.availableColor=availableColor??new Color(1,.78f,.16f,1);}
   readonly Dictionary<int,OcUI_Map_Icon_FullMap> icons=new Dictionary<int,OcUI_Map_Icon_FullMap>();
   OcUI_WorldMapMng owner;OcUI_Map_Icon_FullMap prefab;RectTransform folder;
   int revision=-1;float scale=-1;bool hideCollected,active;Sprite sprite;Texture2D texture;
@@ -33,12 +35,12 @@ namespace CraftopiaArchipelago {
     MakeSprite();var keep=new HashSet<int>();
     foreach(var marker in state.Visible(hideCollected)){
      keep.Add(marker.Guid);
-     if(!icons.TryGetValue(marker.Guid,out var icon)||icon==null){icon=UnityEngine.Object.Instantiate(prefab,folder,false);icon.gameObject.name="AP Soul Orb "+marker.Guid;icons[marker.Guid]=icon;}
+     if(!icons.TryGetValue(marker.Guid,out var icon)||icon==null){icon=UnityEngine.Object.Instantiate(prefab,folder,false);icon.gameObject.name="AP "+label+" "+marker.Guid;icons[marker.Guid]=icon;}
      icon.SetIcon(sprite);icon.SetPosition(new Vector2(marker.X,marker.Z));icon.SetSize(new Vector2(18,18));
      var img=Image.GetValue(icon) as UnityEngine.UI.Image;
-     if(img!=null){img.color=marker.Completion==OrbCompletion.Available?new Color(1,.78f,.16f,1):new Color(.52f,.55f,.55f,1);img.raycastTarget=true;}
-     string status=marker.Completion==OrbCompletion.Collected?"Collected":marker.Completion==OrbCompletion.Checked?"AP check complete (not collected here)":"Uncollected";
-     icon.SetMassageTag("Soul Orb",status);icon.SetActiveIfRequired(true);
+     if(img!=null){img.color=marker.Completion==OrbCompletion.Available?availableColor:new Color(.52f,.55f,.55f,1);img.raycastTarget=true;}
+     string status=marker.Completion==OrbCompletion.Collected?(label=="Challenge"?"Completed":"Collected"):marker.Completion==OrbCompletion.Checked?(label=="Challenge"?"AP check complete":"AP check complete (not collected here)"):(label=="Challenge"?"Available":"Uncollected");
+     icon.SetMassageTag(marker.Name??label,status);icon.SetActiveIfRequired(true);
     }
     var remove=new List<int>();foreach(var pair in icons)if(!keep.Contains(pair.Key)){if(pair.Value!=null)UnityEngine.Object.Destroy(pair.Value.gameObject);remove.Add(pair.Key);}
     foreach(var id in remove)icons.Remove(id);revision=state.Revision;scale=-1;
@@ -48,7 +50,7 @@ namespace CraftopiaArchipelago {
   }
   public void DrawToggle(){
    if(!active)return;
-   bool next=GUI.Toggle(new Rect(24,96,220,30),hideCollected,"Hide collected AP soul orbs");
+   bool next=GUI.Toggle(new Rect(24,toggleY,250,30),hideCollected,toggleLabel);
    if(next!=hideCollected){hideCollected=next;revision=-1;}
   }
   void ClearIcons(){foreach(var icon in icons.Values)if(icon!=null)UnityEngine.Object.Destroy(icon.gameObject);icons.Clear();revision=-1;scale=-1;active=false;}

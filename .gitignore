@@ -44,3 +44,7 @@ saves/
 # Local research work products and agent scratch data
 /artifacts/
 /.superpowers/
+
+# Challenge reward records
+**/craftopia-slate-*.json
+**/craftopia-challenge-character-*.bound

@@ -13,7 +13,7 @@ from worlds.craftopia.Milestones import validate_slot, resolve_milestone
 class YardenTests(unittest.TestCase):
     def make(self, ending=2, seed=1, **extra):
         return setup_multiworld(World, seed=seed, options=dict(
-            logic_mode=5, mission_catalog_version=1, ending_region=ending, **extra))
+            logic_mode=5, mission_catalog_version=1, enable_challenge_checks=0, ending_region=ending, **extra))
 
     def reachable(self, w, target, missing=None, blocked=None, swords=99):
         p = dict(w.regional_profile)

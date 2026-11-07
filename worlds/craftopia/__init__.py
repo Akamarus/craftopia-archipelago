@@ -68,7 +68,7 @@ for _orb in _validate_orbs(_load_orbs()):
         raise ValueError('Soul orb location ID/name collision')
     _location_name_to_id[_orb['ap_location_name']] = _orb['ap_location_id']
 from .Milestones import load_catalog as _load_milestones, validate_catalog as _validate_milestones, key as _milestone_key
-for _row in _validate_milestones(_load_milestones('milestones_20261022_r4')):
+for _row in _validate_milestones(_load_milestones('milestones_20261107_r5')):
     if _row['ap_location_id'] in _location_name_to_id.values() or _row['ap_location_name'] in _location_name_to_id:
         raise ValueError('Milestone location ID/name collision')
     _location_name_to_id[_row['ap_location_name']] = _row['ap_location_id']
@@ -118,6 +118,9 @@ class CraftopiaWorld(World):
             if self.options.logic_mode.value == 5:
                 from .RegionalRuns import build_run_profile
                 self.regional_profile = build_run_profile(self.options.ending_region.current_key, self.item_table)
+                if self.options.enable_challenge_checks.value:
+                    from .Challenges import extend_profile
+                    extend_profile(self.regional_profile)
             else:
                 from .Regional import load_profile, build_regional_profile
                 self.regional_profile = build_regional_profile(load_profile(),self.item_table)
@@ -249,9 +252,10 @@ class CraftopiaWorld(World):
             for row in self.regional_profile['milestones']:
                 loc=CraftopiaLocation(self.player,row['ap_location_name'],row['ap_location_id'],overworld)
                 loc.check_category='milestone'
+                if row['family']=='challenge': loc.challenge_id=row['source_id']
                 overworld.locations.append(loc)
 
-        # TODO: chest, challenge, Anubis, shop
+        # TODO: chest, Anubis, shop
         # locations as their catalogs are verified. Each will set
         # loc.check_category accordingly.
 
@@ -289,6 +293,7 @@ class CraftopiaWorld(World):
         if self.opening_profile is not None:
             pool = self.opening_profile['pool']
             currency=['Soul Orb Currency'] * sum(getattr(l,'check_category',None)=='soul_orb' for l in overworld.locations)
+            currency += ['Slate of Growth'] * sum(bool(getattr(l,'challenge_id',None)) for l in overworld.locations)
             if len(pool)+len(currency) > len(locations): raise OptionError('Opening pool exceeds location count')
             skill_points = 0
             for index, name in enumerate(pool + currency + ['Skill Point'] * (len(locations) - len(pool) - len(currency))):
@@ -369,14 +374,8 @@ class CraftopiaWorld(World):
                 if loc.check_category=='milestone':
                     loc.access_rule=lambda state,mid=loc.address: milestone_model.can_complete(
                         mid,lambda name: state.count(name,self.player))
-            from worlds.generic.Rules import add_item_rule
-            for loc in network:
-                if loc.check_category == 'soul_orb':
-                    # Field membership is verified, individual traversal is not.
-                    # Optional exploration cannot hold an essential reward.
-                    add_item_rule(loc, lambda item: not item.advancement)
-                    loc.access_rule = lambda state: model.can_complete(67,
-                        lambda name: state.count(name, self.player))
+            from .OrbAccess import apply_orb_rules
+            apply_orb_rules(self, network)
             apply_early_placement_rules(self, network, profile)
             from .RegionalBalance import apply_deadline_rules
             apply_deadline_rules(self, network, profile)
@@ -475,6 +474,7 @@ class CraftopiaWorld(World):
         active_names = {loc.name for loc in self.multiworld.get_locations(self.player) if loc.address is not None}
         game_id_map = {key: name for key, name in game_id_map.items() if name in active_names}
         return {
+            **({'slate_protocol': 1} if is_regional_run and any(r['family']=='challenge' for r in self.regional_profile['milestones']) else {}),
             **({'milestone_schema':1,'milestone_catalog':self.regional_profile.get('milestone_catalog','milestones_20261016_r1'),
                 'milestone_locations':{_milestone_key(r['family'],r['source_id'],r['stage']):r['ap_location_id']
                                        for r in self.regional_profile['milestones']},
@@ -486,7 +486,7 @@ class CraftopiaWorld(World):
                 'early_item_locations':self.regional_profile['early_item_locations']}
                if is_regional_run else {}),
             **({'soul_orb_catalog':'soul_orbs_20261015_r1','soul_orb_schema':1,
-                'soul_orb_currency_protocol':1,'soul_orb_access':('regional_optional_unverified_traversal' if self.options.logic_mode.value == 5 else 'unverified_candidates'),
+                'soul_orb_currency_protocol':1,'soul_orb_access':('soul_orb_access_20261107_r1' if self.options.logic_mode.value == 5 else 'unverified_candidates'),
                 'soul_orb_locations':{str(r['guid']):r['ap_location_id'] for r in self.selected_soul_orbs()}}
                if self.options.enable_soul_orb_checks.value else {}),
             **({'equipment_catalog': self.regional_profile.get('equipment_catalog') if is_regional_run and self.regional_profile.get('profile_id', '').endswith('_20261024_r1') else ('equipment_loot_20261016_r2'

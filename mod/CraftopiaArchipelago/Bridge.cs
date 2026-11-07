@@ -110,6 +110,7 @@ namespace CraftopiaArchipelago
                     MiniJson.GetLong(msg, "epoch") != Plugin.Validator.CurrentEpoch ||
                     MiniJson.GetString(msg, "slot") != Plugin.SlotName.Value ||
                     string.IsNullOrEmpty(knownToken) || MiniJson.GetString(msg, "connection_token") != knownToken) continue;
+                if (MiniJson.GetString(msg, "cmd") == "challenge_map_snapshot") { ChallengeMapTracker.Snapshot(msg); continue; }
                 if (MiniJson.GetString(msg, "cmd") == "orb_map_snapshot") { OrbMapTracker.Snapshot(msg); continue; }
                 if (MiniJson.GetString(msg, "cmd") == "item_notice") {
                     msg.TryGetValue("silent", out var silent);
@@ -159,9 +160,19 @@ namespace CraftopiaArchipelago
             if(MiniJson.GetLong(message,"epoch")!=Interlocked.Read(ref knownEpoch) || MiniJson.GetString(message,"slot")!=Plugin.SlotName.Value) return false;
             var text=MiniJson.Stringify(message);
             if(observations==null || !observations.Append(text)) return false;
-            outbox.Enqueue(text); return true;
+            outbox.Enqueue(text);
+            if(MiniJson.GetString(message,"family")=="challenge")ChallengeMapTracker.State.MarkCollected(OrbMapTracker.Identity(message),(int)MiniJson.GetLong(message,"source_id"));
+            return true;
         }
 
+        internal void RestoreChallengeMapPending() {
+            foreach(var line in observations?.Snapshot(Interlocked.Read(ref knownEpoch),Plugin.SlotName.Value) ?? new List<string>()) {
+                var m=MiniJson.ParseObject(line);
+                if(MiniJson.GetString(m,"check_category")!="milestone" || MiniJson.GetString(m,"family")!="challenge")continue;
+                long id=MiniJson.GetLong(m,"source_id");
+                if(id>=int.MinValue&&id<=int.MaxValue)ChallengeMapTracker.State.MarkCollected(OrbMapTracker.Identity(m),(int)id);
+            }
+        }
         internal void RestoreOrbMapPending() {
             foreach(var line in observations?.Snapshot(Interlocked.Read(ref knownEpoch),Plugin.SlotName.Value) ?? new List<string>()) {
                 var m=MiniJson.ParseObject(line);
@@ -238,6 +249,8 @@ namespace CraftopiaArchipelago
                             ["equipment_protocol"] = 1L,
                             ["equipment_protocol_max"] = 3L,
                             ["currency_protocol"] = 1L,
+                            ["slate_protocol"] = 1L,
+                            ["challenge_protocol"] = 1L,
                             ["starter_kit_protocol"] = 1L,
                             ["soul_orb_protocol"] = 1L
                         };
@@ -324,6 +337,7 @@ namespace CraftopiaArchipelago
             switch (cmd)
             {
                 case "check_confirmed":
+                case "challenge_map_snapshot":
                 case "orb_map_snapshot":
                 case "activity_snapshot":
                 case "item_notice":
@@ -347,6 +361,9 @@ namespace CraftopiaArchipelago
                     break;
                 case "print":
                     Plugin.Log.LogInfo("[AP] " + MiniJson.GetString(msg, "text"));
+                    break;
+                case "grant_slate":
+                    SlateRuntime.QueueGrant(msg, ConnectionId);
                     break;
                 case "grant_currency":
                     CurrencyRuntime.QueueGrant(msg, ConnectionId);

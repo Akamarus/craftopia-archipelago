@@ -12,7 +12,7 @@ from worlds.craftopia.Progression import ProgressionModel
 class MillewindTests(unittest.TestCase):
     def make(self, seed=1, **extra):
         return setup_multiworld(World, seed=seed, options=dict(
-            logic_mode=5, mission_catalog_version=1, ending_region=1, **extra))
+            logic_mode=5, mission_catalog_version=1, enable_challenge_checks=0, ending_region=1, **extra))
 
     def reachable(self, world, capability, missing=None):
         profile = dict(world.regional_profile)

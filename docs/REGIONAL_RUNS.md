@@ -14,7 +14,7 @@ Geezah victory requires tower stage3 (3002) and Ruin of Beginning (4100). Millew
 
 The installed native dungeon name term `800_DungeonName/2`, dungeon asset40808 (Story/Reaper20), establish its Story dungeon identity; the user-completed workbook sheet1 Q025 row31 identifies it Old Garden of Undead as Millewind's main dungeon (remembered region binding; native entrance coordinates were not established). See [Millewind evidence](research/millewind-20261017/README.md). The earlier guessed dungeon source1 is not reused for new sessions; historical catalog mappings remain frozen.
 
-Millewind membership uses native field `GrassField01`, not distance to a tower. Its environmental type does not require heat protection. Region membership limits selected checks, not physical travel. Orb membership does not establish traversal difficulty, so optional orb checks can only hold non-progression rewards; advancement permissions cannot be hidden on them.
+Millewind membership uses native field `GrassField01`, not distance to a tower. Its environmental type does not require heat protection. Region membership limits selected checks, not physical travel. Orb access revision `soul_orb_access_20261107_r1` allows progression on 202 uncaged, 18 water-caged and 15 stone-caged orbs. Water cages require the modeled water-bucket capability; stone cages use enemy attacks without an AP unlock. Four ice cages remain non-progression pending a modeled fire source. Regional item deadlines apply to orbs. Terrain traversal still assumes climbing, building, gliding and campfire updrafts; cage classification does not verify every approach. See [the barrier audit](research/orbs-20261107/README.md).
 
 ## Opening progression
 
@@ -50,3 +50,28 @@ The generator output is tied to the inspected item2000 prefab, not Battery's ina
 New contracts require newly generated seeds and fresh-character/world enrollment. Existing played slots, ledgers, frozen IDs and pilot sessions must not be rewritten. Protocol2 equipment behavior remains required. The new milestone catalog preserves historical catalog validation for old sessions while correcting only new-session dungeon identity.
 
 Tests cover exact cumulative selection, category-cycle prevention, all graph nodes under full permissions, production gates, both goal conditions and100 actual AP0.6.8 fills with full reachability spheres. Model reachability is not proof of physical-game combat or harvesting sufficiency. Geezah and Millewind have reached victory in owner playtests; future expansion uses [targeted live validation](TARGETED_REGIONAL_VALIDATION.md) for new assumptions, with occasional representative full runs rather than a mandatory playthrough per region.
+
+## v1.19.0 map challenges (2026-11-07)
+
+Catalog `milestones_20261107_r5` appends 59 IDs5001–5063 (excluding32,44,45,46) and preserves the older catalogs. `enable_challenge_checks` defaults on in new regional seeds; disable it to retain the prior location counts. Each added check adds exactly one useful Slate of Growth (AP item39, game item2402), which can be placed across games. Victory remains the regional tower and dungeon pair.
+
+| Ending | Added challenges | Total with Soul Orbs |
+| --- | ---: | ---: |
+| Geezah | 10 | 129 |
+| Millewind | 20 | 181 |
+| Yarden Mountain | 42 | 257 |
+| Yarden Ruin | 42 | 261 |
+| Owatatsu | 49 | 324 |
+| Brigandine | 59 | 389 |
+
+Balloons require a usable Bow or Gun and ammunition. The gun route uses Flintlock Carbine104 (blacksmith/raw age2/iron20) and Old-model Gun Bullet188 (blacksmith/raw age2/iron1 + black powder1, output10), verified in the Yarden20261022 diagnostic. Gun permissions must reach tier3. Black powder recursively requires sulfur, saltpeter and charcoal; saltpeter uses the verified renewable feces/Equipment Care route. Geezah has no modeled gun crafting route, so its balloon route uses the Branch Bow and arrows.
+
+Gliding uses the ordinary glider; crystal collection uses normal movement; enemy challenges require tier2 in a weapon family (staff also needs usable Magic). Graves require the ordinary stone-tools/pickaxe capability. Surfing44–46 and empty crystal32 are not checks and keep their native rewards.
+
+The mod validates both definition ID and physical starter position. A successful selected clear is journaled before suppressing only its native slate; money, XP and completion animation remain vanilla. The bridge deduplicates observations; received slates use separate character-bound receipts and save verification. New capability negotiation prevents old clients from accepting challenge seeds.
+
+Selected challenges require a verified connected session. If unavailable at success, the native failure/reset path leaves the course retryable; reconnect and retry it. This is not native offline-clear reconciliation. Already journaled wins replay after reconnect. Excluded/unselected courses remain vanilla, including while disconnected. Existing seed definitions are not rewritten by installing the new mod.
+
+Automated coverage is not a live-game acceptance test. Before release, test one actual clear, unchanged XP/money, one slate delivery, full inventory, save/reload, duplicate completion, mid-course disconnect/retry and excluded-course behavior. See the implementation plan and challenge research for evidence.
+
+Challenge map tracking uses cyan markers immediately across the selected seed regions, gray after local completion or an AP-confirmed check, named tooltips, and a separate hide-completed toggle. Yellow Soul Orb markers retain their existing behavior. Only selected challenge checks are marked; excluded surfing and empty crystal courses are omitted. Marker completion is display-only and cannot submit checks.

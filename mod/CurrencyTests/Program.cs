@@ -31,6 +31,14 @@ class Program {
             Check(!SoulOrbCharacterBinding.Mark(marker,"seed:slot:epoch"),"corrupt binding not repaired automatically");
             Check(File.ReadAllText(marker)=="","marker not overwritten");
         } finally { if(File.Exists(marker)) File.Delete(marker); }
+        var slateStore=new MemoryStore();
+        Check(CurrencyDelivery.InitializeFresh(slateStore,"slate-slot",7,8,2402),"fresh slate receipt");
+        var slate=new CurrencyDelivery(slateStore,"slate-slot",7,8,2402);
+        Check(slate.Deliver(11,1,true,n=>CurrencyMutation.NoMutation)==CurrencyResult.Deferred,"full inventory defers slate");
+        Check(slate.Deliver(11,1,true,n=>CurrencyMutation.Applied)==CurrencyResult.WaitingForSave,"slate requires save");
+        Check(slate.ConfirmSaved(11,slate.MutationToken,"slate-slot",7,8,true),"slate save confirmed");
+        Check(new CurrencyDelivery(slateStore,"slate-slot",7,8,2402).Deliver(11,1,true,n=>throw new Exception("duplicate"))==CurrencyResult.Acknowledge,"slate reload no duplicate");
+        Check(new CurrencyDelivery(slateStore,"slate-slot",7,8,3840).Held,"orb cannot read slate receipts");
         int writes=0, finishes=0;
         Func<bool> persist=()=>{writes++; return true;};
         Action finish=()=>{Check(writes>0,"orb persistence precedes collection"); finishes++;};
@@ -49,6 +57,8 @@ class Program {
         Check(!CurrencySaveProof.SameSavePath(null,Path.GetFullPath("save.db")),"missing path rejected");
         string player="{\"GUID\":-123}";
         string inventoryJson="{\"inventorySaveData\":{\"importantList\":[{\"itemInBox\":[{\"item\":{\"itemId\":3840},\"count\":2}]}]}}";
+        Check(CurrencySaveProof.Create("slate-token",-123,2,player,inventoryJson.Replace("3840","2402"),2402)!=null,"saved slate proof");
+        Check(CurrencySaveProof.Create("slate-token",-123,2,player,inventoryJson,2402)==null,"orb count cannot prove slate save");
         var proof=CurrencySaveProof.Create("token",-123,2,player,inventoryJson);
         Check(proof!=null,"post-grant snapshot accepted");
         Check(proof.Matches("token",-123,(p,i)=>p==player && i==inventoryJson),"exact saved records match");

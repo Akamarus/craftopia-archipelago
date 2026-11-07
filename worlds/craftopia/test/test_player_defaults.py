@@ -15,7 +15,7 @@ class PlayerDefaultsTests(unittest.TestCase):
         self.assertEqual(data['logic_mode'], 'regional')
         self.assertEqual(data['ending_region'], 'brigandine')
         self.assertEqual(data['goal_policy'], 'regional_tower_and_dungeon')
-        self.assertEqual(len(mw.itempool), 330)
+        self.assertEqual(len(mw.itempool), 389)
         self.assertEqual(w.options.mission_catalog_version.value, 1)
         self.assertEqual(w.options.local_items.value, {'Production: cooking', 'Production: smelting'})
 
@@ -23,5 +23,5 @@ class PlayerDefaultsTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[3]
         example = yaml.safe_load((root / 'worlds/craftopia/Craftopia.yaml').read_text(encoding='utf-8'))
         self.assertEqual(set(example['Craftopia']), {'ending_region', 'starting_combat',
-            'skill_points_per_check', 'enable_soul_orb_checks'})
+            'skill_points_per_check', 'enable_soul_orb_checks', 'enable_challenge_checks'})
         self.assertEqual(example, yaml.safe_load((root / 'client/Craftopia.yaml').read_text(encoding='utf-8')))

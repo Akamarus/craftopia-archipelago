@@ -72,9 +72,9 @@ def apply_deadline_rules(world, locations, profile):
     from worlds.generic.Rules import add_item_rule
     regions = {r['ap_location_id']: r['region'] for r in profile['milestones']}
     for loc in locations:
-        # Selected mission checks are the opening tutorial set. Orb progression
-        # stays excluded by its existing independent rule.
-        region = regions.get(loc.address, 'geezah')
+        # Missions are opening tutorial checks; orb regions come from the
+        # native-field catalog, so later orbs cannot bypass local deadlines.
+        region = getattr(loc, 'craftopia_region', regions.get(loc.address, 'geezah'))
         rank = REGIONS.index(region)
         add_item_rule(loc, lambda item, rank=rank:
             item.player != world.player or not getattr(item, 'craftopia_deadline', None) or

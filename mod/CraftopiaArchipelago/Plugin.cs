@@ -13,7 +13,7 @@ namespace CraftopiaArchipelago
     {
         public const string GUID = "com.craftopia.archipelago";
         public const string NAME = "CraftopiaArchipelago";
-        public const string VERSION = "1.18.2";
+        public const string VERSION = "1.19.0";
 
         internal static ManualLogSource Log;
         internal static Bridge Bridge;
@@ -358,7 +358,7 @@ namespace CraftopiaArchipelago
         internal static bool ManagedSessionInitialized => ManagedProfileKey != null;
         private void InitializeSession(string profileKey)
         {
-            fieldGuide.SetOpen(false); orbMap.Dispose(); OrbMapTracker.State.Clear();
+            fieldGuide.SetOpen(false); orbMap.Dispose(); challengeMap.Dispose(); OrbMapTracker.State.Clear(); ChallengeMapTracker.State.Clear();
             enrollmentStatus = null; sessionSeed = null; nextCharacterRegistration = 0;
             bool managedProfile = profileKey != null;
             sessionFileKey = managedProfile ? "profile-" + profileKey : SanitizeSlot(SlotName.Value);
@@ -492,6 +492,7 @@ namespace CraftopiaArchipelago
             CancelEnrollment();
             if (!same) {
                 CurrencyRuntime.ResetSession(); StarterKitRuntime.ResetSession();
+                SlateRuntime.ResetSession();
                 MilestoneSession.Bind(null);
                 lock (pendingSessions) pendingSessions.Clear();
                 lock (pendingUnlocks) pendingUnlocks.Clear();
@@ -528,9 +529,10 @@ namespace CraftopiaArchipelago
             if (!owner) return; // duplicate instance; the owner keeps the bridge
             Connection?.Dispose();
             fieldGuide.Dispose();
-            orbMap.Dispose();
-            OrbMapTracker.State.Clear();
+            orbMap.Dispose(); challengeMap.Dispose();
+            OrbMapTracker.State.Clear(); ChallengeMapTracker.State.Clear();
             CurrencyRuntime.Suspend(); StarterKitRuntime.Suspend();
+            SlateRuntime.Suspend();
             instance = null;
             try
             {
@@ -593,9 +595,11 @@ namespace CraftopiaArchipelago
                 ProductionHooks.Install(harmony);
                 EquipmentHooks.Install(harmony);
                 CurrencySaveObserver.Install(harmony);
+                SlateSaveObserver.Install(harmony);
                 StarterKitSaveObserver.Install(harmony);
                 SoulOrbHooks.Install(harmony);
                 MilestoneHooks.Install(harmony);
+                ChallengeHooks.Install(harmony);
             }
             catch (Exception e)
             {
@@ -698,6 +702,7 @@ namespace CraftopiaArchipelago
         {
             CancelEnrollment();
             CurrencyRuntime.Suspend(); StarterKitRuntime.Suspend();
+            SlateRuntime.Suspend();
             unlockMirror?.Suspend();
             ++loadEventCounter;
             loadCompletedFlag = false;
@@ -869,6 +874,7 @@ namespace CraftopiaArchipelago
                     // Persist session binding separately from socket connectivity.
                     SetSessionBound(s.Epoch, SlotName?.Value);
                     CurrencyRuntime.ApplySession(s.CurrencySession,s.Connection);
+                    SlateRuntime.ApplySession(s.CurrencySession,s.Connection);
                     StarterKitRuntime.ApplySession(s.CurrencySession,s.Connection);
                     MilestoneSession.Bind(s.CurrencySession);
                     sessionSeed = s.CurrencySession == null ? null : MiniJson.GetString(s.CurrencySession,"seed_name");
@@ -930,7 +936,7 @@ namespace CraftopiaArchipelago
             try {
                 if (Validator.HasHistory == null || Validator.HasHistory()) return true;
                 if (managedMode && ManagedSessionInitialized && lastPlayerGuid != 0 &&
-                    (SoulOrbHooks.HasCharacterBinding(lastPlayerGuid) || CurrencyRuntime.HasEnrollmentHistory(lastPlayerGuid))) return true;
+                    (SoulOrbHooks.HasCharacterBinding(lastPlayerGuid) || CurrencyRuntime.HasEnrollmentHistory(lastPlayerGuid) || ChallengeHooks.HasCharacterBinding(lastPlayerGuid) || SlateRuntime.HasEnrollmentHistory(lastPlayerGuid))) return true;
                 // Legacy state, unresolved intents, and partial writes require review.
                 if (EnrollmentEvidenceExists(EntitlementStorePath) || EnrollmentEvidenceExists(EntitlementStorePath + ".tmp")) return true;
                 string enrollment=System.IO.Path.Combine(UserStorage.Root,
@@ -1033,6 +1039,7 @@ namespace CraftopiaArchipelago
                     return enrollmentStatus = "Enrollment recorded, but equipment approval failed. Delivery held for review.";
                 }
                 CurrencyRuntime.AttestNew(observed.Input.Guid);
+                SlateRuntime.AttestNew(observed.Input.Guid);
                     StarterKitRuntime.AttestNew(observed.Input.Guid);
                 Validator.Invalidate();
                 return enrollmentStatus = "Fresh character enrolled. World baseline and reward validation will run before delivery.";
@@ -1054,6 +1061,7 @@ namespace CraftopiaArchipelago
                     EnrollmentHasHistory(), recoveryHold || Validator.IsHeld(observed.Input.Guid,observed.Input.Epoch)))
                 {
                     CurrencyRuntime.AttestNew(observed.Input.Guid);
+                    SlateRuntime.AttestNew(observed.Input.Guid);
                     StarterKitRuntime.AttestNew(observed.Input.Guid);
                     Validator.Invalidate(); // Eligibility still requires fresh read-only validation below.
                 }
@@ -1226,6 +1234,7 @@ namespace CraftopiaArchipelago
             bool equipmentAdmitted = equipmentSession != null && equipmentSession.Admit(equipmentIdentityReady,EquipmentHooks.CurrentEquipmentAllowed);
             TryRegisterEnrolledCharacter(validationAllows && identityEligible && !recoveryHold && equipmentAdmitted);
             CurrencyRuntime.Pump(validationAllows && identityEligible && !recoveryHold && equipmentAdmitted);
+            SlateRuntime.Pump(validationAllows && identityEligible && !recoveryHold && equipmentAdmitted);
             StarterKitRuntime.Pump(validationAllows && identityEligible && !recoveryHold && equipmentAdmitted);
             MilestoneSession.Pump(validationAllows && identityEligible && !recoveryHold && equipmentAdmitted);
 
@@ -1285,6 +1294,7 @@ namespace CraftopiaArchipelago
         /// Shows connection, slot/session, permissions, goal progress, recovery holds.
         /// </summary>
         private readonly OrbMapView orbMap = new OrbMapView();
+        private readonly OrbMapView challengeMap = new OrbMapView("Challenge","Hide completed AP challenges",128,new UnityEngine.Color(.18f,.85f,1f,1f));
         private readonly FieldGuideView fieldGuide = new FieldGuideView();
         private void PollStatusKey()
         {
@@ -1298,7 +1308,7 @@ namespace CraftopiaArchipelago
         {
             if (ReferenceEquals(instance, this)) {
                 fieldGuide.KeepCursor();
-                try { orbMap.Refresh(OrbMapTracker.State); } catch(Exception e) { StatusDisplay?.Transition("orb-map-error", "AP map unavailable: " + e.GetType().Name); }
+                try { orbMap.Refresh(OrbMapTracker.State); challengeMap.Refresh(ChallengeMapTracker.State); } catch(Exception e) { StatusDisplay?.Transition("orb-map-error", "AP map unavailable: " + e.GetType().Name); }
                 StatusDisplay?.ItemNotices.Advance(UnityEngine.Time.unscaledDeltaTime,
                     !UnityEngine.Application.isFocused || fieldGuide.IsOpen);
             }
@@ -1330,7 +1340,7 @@ namespace CraftopiaArchipelago
         {
             if (!ReferenceEquals(instance, this)) return;
             try {
-                if(!fieldGuide.IsOpen) orbMap.DrawToggle();
+                if(!fieldGuide.IsOpen) {orbMap.DrawToggle(); challengeMap.DrawToggle();}
                 float scale = GuideScale();
                 fieldGuide.Draw(StatusDisplay, Permissions, SlotName?.Value ?? "Unknown",
                     Bridge != null && Bridge.IsConnected && (!managedMode || Connection?.IsConnected == true), recoveryHold,

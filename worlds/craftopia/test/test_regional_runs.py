@@ -51,7 +51,7 @@ class RegionalRunTests(unittest.TestCase):
 
     def make(self, seed=1, **extra):
         return setup_multiworld(World, seed=seed, options=dict(
-            logic_mode=5, mission_catalog_version=1, **extra))
+            logic_mode=5, mission_catalog_version=1, enable_challenge_checks=0, **extra))
 
     def test_contract_and_region_boundary(self):
         mw = self.make(); w = mw.worlds[1]; data = w.fill_slot_data()
@@ -82,7 +82,8 @@ class RegionalRunTests(unittest.TestCase):
             self.assertIn(str(mid), data['game_id_to_location'])
         for loc in mw.get_locations(1):
             if getattr(loc, 'check_category', None) == 'soul_orb':
-                self.assertFalse(loc.item_rule(w.create_item('Skill Tree: Magic')))
+                self.assertEqual(loc.item_rule(w.create_item('Skill Tree: Magic')),
+                                 loc.orb_barrier in ('none', 'water', 'stone'))
                 self.assertTrue(loc.item_rule(w.create_item('Soul Orb Currency')))
         model = w.progression_model
         self.assertFalse(model.can_complete(82, lambda _: 0))

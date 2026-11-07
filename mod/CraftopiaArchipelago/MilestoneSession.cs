@@ -14,6 +14,7 @@ namespace CraftopiaArchipelago
         internal const string CurrentCatalog="milestones_20261017_r2";
         internal const string YardenCatalog="milestones_20261022_r3";
         internal const string ValleyCatalog="milestones_20261022_r4";
+        internal const string ChallengeCatalog="milestones_20261107_r5";
         static string activeCatalog;
         internal static readonly Dictionary<string,long> Frozen=new Dictionary<string,long>();
         static readonly Dictionary<int,Dictionary<string,object>> towers=new Dictionary<int,Dictionary<string,object>>();
@@ -36,7 +37,7 @@ namespace CraftopiaArchipelago
             return null;
         }
         internal static void LoadCatalog(string catalog=Catalog) {
-            if(catalog!=Catalog && catalog!=CurrentCatalog && catalog!=YardenCatalog && catalog!=ValleyCatalog) throw new FormatException("Unsupported milestone catalog");
+            if(catalog!=Catalog && catalog!=CurrentCatalog && catalog!=YardenCatalog && catalog!=ValleyCatalog && catalog!=ChallengeCatalog) throw new FormatException("Unsupported milestone catalog");
             using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream(catalog+".json"))
             using(var reader=new StreamReader(stream)) {
                 var d=MiniJson.ParseObject(reader.ReadToEnd());
@@ -78,10 +79,10 @@ namespace CraftopiaArchipelago
         internal static void Bind(Dictionary<string,object> m) {
             eligible=false; valid=false;
             enabled=m!=null && m.ContainsKey("milestone_catalog");
-            if(!enabled) return;
+            if(!enabled) {ChallengeMapTracker.State.Clear();return;}
             try {
                 string catalog=MiniJson.GetString(m,"milestone_catalog");
-                if((catalog!=Catalog && catalog!=CurrentCatalog && catalog!=YardenCatalog && catalog!=ValleyCatalog) || !(m["milestone_schema"] is long schema) || schema!=1 ||
+                if((catalog!=Catalog && catalog!=CurrentCatalog && catalog!=YardenCatalog && catalog!=ValleyCatalog && catalog!=ChallengeCatalog) || !(m["milestone_schema"] is long schema) || schema!=1 ||
                     !(m["multiplayer_mode"] is long mode) || mode!=0 || !(m["milestone_locations"] is Dictionary<string,object> map) || map.Count==0) return;
                 LoadCatalog(catalog);
                 var next=new HashSet<string>();
@@ -96,8 +97,10 @@ namespace CraftopiaArchipelago
                     boundWorld=null;boundCharacter=0;worldHash=null;
                 }
                 seed=s;slot=sl;epoch=ep;activeCatalog=catalog;selected.Clear(); foreach(var k in next) selected.Add(k);
-                valid=MilestoneHooks.Installed;
+                valid=MilestoneHooks.Installed && (catalog!=ChallengeCatalog || ChallengeHooks.Installed);
+                if(valid)ChallengeMapTracker.Bind(m);
             } catch { valid=false; }
+            finally {if(!valid)ChallengeMapTracker.State.Clear();}
         }
         static string Hash(string value) { using(var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(value))).Replace("-",""); }
         static void Notice(string text) { try { Plugin.StatusDisplay?.Transition("milestones",text); } catch { } }
@@ -117,6 +120,8 @@ namespace CraftopiaArchipelago
                     if(rows.Length==0 && current==null)return null;
                     if(current<0 || (rows.Length==1 && rows[0].CurrentProgress<0))return null;
                     return Math.Max(current??0,rows.Length==1?rows[0].CurrentProgress:0);
+                case "challenge":
+                    return wm.InGameData.challengeClearId==null ? (int?)null : (wm.InGameData.challengeClearId.Contains(source)?1:0);
                 case "age": return wm.CurrentWorld.worldLevel;
                 case "dungeon":
                     var history=wm.InGameData.dungeonClear;
@@ -210,9 +215,10 @@ namespace CraftopiaArchipelago
         internal static bool SameWorld(object world,int character,long expectedEpoch) => Ready && ReferenceEquals(world,boundWorld) &&
             ReferenceEquals(world,Oc.Maps.OcWorldManager.Inst?.CurrentWorld) && character==boundCharacter && character==Plugin.GetCharacterGuid() && epoch==expectedEpoch;
         internal static long Epoch => epoch;
-        internal static void Complete(string family,int source,int stage) {
+        internal static void Complete(string family,int source,int stage) { TryComplete(family,source,stage); }
+        internal static bool TryComplete(string family,int source,int stage) {
             string k=Key(family,source,stage);
-            if(!Ready || !selected.Contains(k)) return;
+            if(!Ready || !selected.Contains(k)) return false;
             var message=new Dictionary<string,object>{{"cmd","check"},{"check_category","milestone"},{"family",family},
                 {"source_id",(long)source},{"stage",(long)stage},{"observation_id",k},{"seed_name",seed},{"slot",slot},
                 {"epoch",epoch},{"character_guid",boundCharacter.ToString(System.Globalization.CultureInfo.InvariantCulture)},{"world_fingerprint",worldHash}};
@@ -220,7 +226,9 @@ namespace CraftopiaArchipelago
                 eligible=false;
                 if(retry.Count<128) retry.Enqueue(message);
                 Notice("Milestone persistence failed; check held for recovery.");
+                return false;
             }
+            return true;
         }
     }
 }

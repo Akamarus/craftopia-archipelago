@@ -6,8 +6,9 @@ LEGACY_CATALOG_ID='milestones_20261016_r1'
 CATALOG_ID='milestones_20261017_r2'
 YARDEN_CATALOG_ID='milestones_20261022_r3'
 VALLEY_CATALOG_ID='milestones_20261022_r4'
-SUPPORTED_CATALOGS=(LEGACY_CATALOG_ID,CATALOG_ID,YARDEN_CATALOG_ID,VALLEY_CATALOG_ID)
-RANGES={'tower':(3000,3999),'age':(4000,4099),'dungeon':(4100,4199),'category':(4200,4999)}
+CHALLENGE_CATALOG_ID='milestones_20261107_r5'
+SUPPORTED_CATALOGS=(LEGACY_CATALOG_ID,CATALOG_ID,YARDEN_CATALOG_ID,VALLEY_CATALOG_ID,CHALLENGE_CATALOG_ID)
+RANGES={'tower':(3000,3999),'age':(4000,4099),'dungeon':(4100,4199),'category':(4200,4999),'challenge':(5000,5999)}
 
 def integer(value,low,high):
     return type(value) is int and low<=value<=high
@@ -32,7 +33,7 @@ def validate_catalog(data):
         family=row.get('family'); source=row.get('source_id'); stage=row.get('stage'); loc=row.get('ap_location_id'); name=row.get('ap_location_name')
         if family not in RANGES or not integer(source,-2147483648,2147483647) or not integer(stage,0,99):
             raise ValueError('Invalid milestone identity')
-        if (family in ('dungeon','category') and (source<0 or stage!=0) or
+        if (family in ('dungeon','category','challenge') and (source<0 or stage!=0) or
             family=='age' and (source!=0 or stage==0) or family=='tower' and stage==0):
             raise ValueError('Invalid milestone stage')
         if not integer(loc,*RANGES[family]) or not isinstance(name,str) or not name.strip() or name!=name.strip():
@@ -55,6 +56,8 @@ def validate_slot(data):
     if not isinstance(allowed,dict) or not allowed: raise ValueError('Empty milestone session')
     frozen={key(r['family'],r['source_id'],r['stage']):r['ap_location_id'] for r in validate_catalog(load_catalog(data['milestone_catalog']))}
     if any(type(v) is not int or frozen.get(k)!=v for k,v in allowed.items()): raise ValueError('Unknown milestone mapping')
+    if any(k.startswith('milestone:challenge:') for k in allowed) and (type(data.get('slate_protocol')) is not int or data['slate_protocol']!=1):
+        raise ValueError('Challenge session requires slate protocol 1')
     goals=data.get('goal_location_ids')
     if (not isinstance(goals,list) or not goals or any(type(g) is not int or g not in allowed.values() for g in goals)
         or len(goals)!=len(set(goals))): raise ValueError('Invalid milestone goal')

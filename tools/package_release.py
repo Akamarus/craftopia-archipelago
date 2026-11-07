@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from package_managed_bridge import ROOT, build, verify, validate_output
 import asyncio
 
-VERSION = '1.18.2'
+VERSION = '1.19.0'
 
 def stage_workshop(mod, workshop):
     # Pocketpair's MultiFolderLoader indexes <item>/plugins, not the item root.
@@ -22,7 +22,7 @@ def validate_payload(root):
         name = p.name.lower()
         if (name.startswith(('craftopia_mp_', 'craftopia_bridge_ledger_', 'craftopia_bridge_authority_',
                              'craftopia-archipelago-', 'craftopia-currency-', 'craftopia-orb-character-',
-                             'craftopia-milestone-', 'craftopia-observations-', 'craftopia_observations',
+                             'craftopia-slate-', 'craftopia-challenge-character-', 'craftopia-milestone-', 'craftopia-observations-', 'craftopia_observations',
                              'unityengine', 'ad__overcraft', 'bepinex.', '0harmony', 'mirror.'))
             or p.suffix.lower() in ('.cfg', '.log', '.ocs', '.multidata', '.archipelago', '.pdb')
             or '__pycache__' in p.parts):
@@ -47,7 +47,7 @@ def package(output):
     shutil.copytree(bridge, mod / 'bridge')
     subprocess.run([sys.executable, str(ROOT / 'tools/package_apworld.py'), str(payload / 'craftopia.apworld')], check=True)
     shutil.copy2(ROOT / 'worlds/craftopia/Craftopia.yaml', payload / 'Craftopia.yaml')
-    for name in ('INSTALLATION.md', 'RELEASE_v1.18.2.md', 'YARDEN_RUNS.md', 'VALLEY_RUNS.md', 'WORKSHOP.md'):
+    for name in ('INSTALLATION.md', 'RELEASE_v1.19.0.md', 'YARDEN_RUNS.md', 'VALLEY_RUNS.md', 'WORKSHOP.md'):
         shutil.copy2(ROOT / 'docs' / name, payload / name)
     for name in ('Install-Mod.ps1', 'Setup-Core.ps1', 'Setup.cmd', 'Restore Previous Setup.cmd'):
         shutil.copy2(ROOT / 'tools' / name, payload)
@@ -58,9 +58,9 @@ def package(output):
         'Windows x64, Seamless World, BepInEx 5 Mono. Experimental regional alpha.\n'
         'Close Craftopia, then double-click Install Bundled Build.cmd.\n'
         'This installs the bundled version even if an older Workshop copy is present.\n'
-        'Setup.cmd is the normal automatic Workshop/manual selection path.\n'
+        'Workshop distribution is retired; use Install Bundled Build.cmd.\n'
         'Setup finds Steam libraries and downloads a verified modern BepInEx loader.\n'
-        'If the AP Workshop item is downloaded, Setup uses it; otherwise it installs the bundled mod.\n'
+
         'Use Restore Previous Setup.cmd to undo setup without removing AP records.\n'
         'Read INSTALLATION.md. F8 > Connection sets your server/slot/password.\n'
         'The included craftopia.apworld and Craftopia.yaml are for your AP host.\n'

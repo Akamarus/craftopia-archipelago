@@ -62,8 +62,10 @@ _authority_lock_file = None
 import uuid
 from delivery_state import candidate, validate, valid_unlock, integer, text as valid_text, COMBAT
 from currency_delivery import CurrencyDeliveryMixin
+from slate_delivery import SlateDeliveryMixin
 from soul_orb_delivery import SoulOrbDeliveryMixin
 from orb_map import orb_map_payload
+from challenge_map import challenge_map_payload
 from milestone_delivery import MilestoneDeliveryMixin
 
 try:
@@ -154,7 +156,7 @@ def save_ledger(path, data):
     os.replace(tmp, path)
 
 
-class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin):
+class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin):
     def __init__(self, args):
         self.args = args
         self.ap_ws = None
@@ -288,7 +290,7 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
         return True
 
     def equipment_contract_ready(self):
-        if not self.currency_contract_ready(): return False
+        if not self.currency_contract_ready() or not self.slate_contract_ready(): return False
         if self.slot_data.get('starter_kit_protocol', 0) != 0:
             tokens = self._all_conn_tokens()
             caps = getattr(self, 'starter_capabilities', {})
@@ -456,6 +458,7 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
                         raise
                 await self.apply_starters()
                 await self.replay_unlocks()
+                await self.flush_slate()
                 await self.flush_currency()
                 await self.reconcile_orb_checks()
                 await self.reconcile_milestone_checks()
@@ -627,6 +630,9 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
             unlock = unlocks.get(index, {})
             if unlock.get('progressive') is True and unlock.get('cmd') == 'unlock_equipment':
                 return f"{unlock['category']} \u2192 Tier {unlock['tier']}"
+            if name == 'Slate of Growth':
+                delivered = any(r['receipt_id']==index and r['acknowledged'] for r in self.ledger.get('slate_receipts', []))
+                return 'Slate of Growth x1 - ' + ('delivered' if delivered else 'delivery pending')
             if name == 'Soul Orb Currency':
                 delivered = currency.get(index, {}).get('acknowledged') is True
                 return 'Soul Orb x1 - ' + ('delivered' if delivered else 'delivery pending')
@@ -657,6 +663,10 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
                         slot=self.args.slot, connection_token=recipient), token=recipient)
                     await self.send_mod(dict(orb_map_payload(self.slot_data, self.checked_locations,
                         self.ledger.get('orb_checks', [])), cmd='orb_map_snapshot', epoch=self.ledger['epoch'],
+                        seed_name=self.ledger.get('seed_name'), slot=self.args.slot,
+                        connection_token=recipient), token=recipient)
+                    await self.send_mod(dict(challenge_map_payload(self.slot_data, self.checked_locations,
+                        self.ledger.get('milestone_checks', [])), cmd='challenge_map_snapshot', epoch=self.ledger['epoch'],
                         seed_name=self.ledger.get('seed_name'), slot=self.args.slot,
                         connection_token=recipient), token=recipient)
                 except Exception:
@@ -1125,6 +1135,9 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
                 # delivered ONCE to the team â€” never multiplied by players
                 # joining or reconnecting.
                 item_name = self.item_id_to_name.get(item_id, f"#{item_id}")
+                if item_name == 'Slate of Growth':
+                    await self.receive_slate(g, msg)
+                    continue
                 if item_name == 'Soul Orb Currency':
                     await self.receive_currency(g, msg)
                     continue
@@ -1824,6 +1837,8 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
         if not hasattr(self, 'equipment_capabilities'): self.equipment_capabilities = {}
         capability = msg.get('equipment_protocol_max', msg.get('equipment_protocol'))
         self.equipment_capabilities[self_token] = capability if type(capability) is int else 0
+        if not hasattr(self, 'slate_capabilities'): self.slate_capabilities = {}
+        self.slate_capabilities[self_token] = (msg.get('slate_protocol'), msg.get('challenge_protocol'))
         if not hasattr(self, 'currency_capabilities'): self.currency_capabilities = {}
         self.currency_capabilities[self_token] = (msg.get('currency_protocol'), msg.get('soul_orb_protocol'))
         print(f"[mod] handshake validated (slot '{name}', game '{game or '?'}'"
@@ -1891,6 +1906,9 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
         if 'equipment_catalog' in self.slot_data:
             msg['equipment_catalog'] = self.slot_data['equipment_catalog']
             msg['equipment_protocol'] = self.slot_data['equipment_protocol']
+        if self.slate_ready():
+            msg['slate_protocol'] = 1
+            msg['seed_name'] = self.ledger['seed_name']
         if self.currency_ready():
             msg['currency_protocol'] = 1
             msg['seed_name'] = self.ledger['seed_name']
@@ -1902,6 +1920,7 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
                 msg[field] = self.slot_data.get(field)
         await self.send_mod(msg, token=token)
         await self.send_activity(token=self_token)
+        await self.flush_slate()
         await self.flush_currency()
         print(f"[mod] session sent: epoch={self.ledger['epoch']}, "
               f"enrolled={len(enrolled)} guid(s)", flush=True)
@@ -1944,6 +1963,8 @@ class Bridge(CurrencyDeliveryMixin, SoulOrbDeliveryMixin, MilestoneDeliveryMixin
             await self.accept_unlock_ack(msg)
         elif cmd == "bundle_ack":
             await self._on_bundle_ack(msg)
+        elif cmd == "slate_ack":
+            await self.accept_slate_ack(msg, token)
         elif cmd == "currency_ack":
             await self.accept_currency_ack(msg, token)
         elif cmd == "identity_update":

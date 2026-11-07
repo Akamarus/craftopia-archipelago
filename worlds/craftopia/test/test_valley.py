@@ -13,7 +13,7 @@ from worlds.craftopia.Progression import ProgressionModel
 class ValleyTests(unittest.TestCase):
     def make(self, seed=1, **extra):
         return setup_multiworld(World, seed=seed, options=dict(
-            logic_mode=5, mission_catalog_version=1, ending_region=5, **extra))
+            logic_mode=5, mission_catalog_version=1, enable_challenge_checks=0, ending_region=5, **extra))
 
     def test_cumulative_goal_and_identities(self):
         w = self.make(enable_soul_orb_checks=1).worlds[1]
@@ -32,7 +32,7 @@ class ValleyTests(unittest.TestCase):
         self.assertEqual(len(w.multiworld.itempool), 330)
         for loc in w.multiworld.get_locations(1):
             if getattr(loc, 'check_category', None) == 'soul_orb':
-                self.assertFalse(loc.item_rule(w.create_item('Progressive Equipment: Sword')))
+                self.assertEqual(loc.item_rule(w.create_item('Progressive Equipment: Sword')), loc.orb_barrier != 'ice')
 
     def test_dependencies(self):
         w = self.make().worlds[1]
@@ -56,7 +56,7 @@ class ValleyTests(unittest.TestCase):
 
     def test_owatatsu_boundary(self):
         mw = setup_multiworld(World, seed=1, options=dict(logic_mode=5,
-            mission_catalog_version=1, ending_region=4, enable_soul_orb_checks=1))
+            mission_catalog_version=1, enable_challenge_checks=0, ending_region=4, enable_soul_orb_checks=1))
         w = mw.worlds[1]
         self.assertEqual(w.regional_profile['goal_location_ids'], [3042, 4104])
         self.assertEqual(len(w.fill_slot_data()['soul_orb_locations']), 188)
