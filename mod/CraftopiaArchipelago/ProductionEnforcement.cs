@@ -47,11 +47,14 @@ namespace CraftopiaArchipelago
                 // Exempt only the observed item/family pair, never the whole type.
                 var generatorItem = Field(station, "<_BldgItem_InItemSlot>k__BackingField");
                 var generatorData = Field(generatorItem, "<data>k__BackingField");
-                return Field(generatorData, "id") is int id && id == 2000 &&
-                    Field(generatorData, "familyId") is int familyId && familyId == 20401
-                    ? "excluded_power" : null;
+                if (!(Field(generatorData, "id") is int id) ||
+                    !(Field(generatorData, "familyId") is int familyId)) return null;
+                if (id == 2000 && familyId == 20401) return "excluded_power";
+                // Well construction already requires its blueprint and materials.
+                return id == 332 && familyId == 20101 ? "opening" : null;
             }
-            if (type != "Oc.OcBldg_CraftingBench") return ResolveStation(type);
+            bool automatic = type == "Oc.OcBldg_Automation";
+            if (!automatic && type != "Oc.OcBldg_CraftingBench") return ResolveStation(type);
             // Runtime capture 2026-10-10: one class backs distinct stations.
             // Read the same item-data family used by the game's recipe lookup.
             // Explicit audited recipe families only; no name guessing.
@@ -59,8 +62,24 @@ namespace CraftopiaArchipelago
             var data = Field(item, "<data>k__BackingField");
             var rawFamily = Field(data, "familyId");
             if (!(rawFamily is int family)) return null;
+            if (automatic)
+            {
+                // The machine and its connector must enforce the same process.
+                switch (family)
+                {
+                    case 20021: case 20020: return "automation";
+                    case 20018: case 20029: return "automation+smelting";
+                    case 20015: case 20032: return "automation+cooking";
+                    case 20206: return "automation+equipment_care";
+                    default: return null;
+                }
+            }
             switch (family)
             {
+                case 20014: case 20030: // Skilled/Master Machine Factory
+                case 20022: case 20027: // Skilled/Master Blacksmith
+                case 20026: case 20028: // Skilled/Master Armory
+                case 20035: // Landscaping Workbench
                 case 20011: return "opening";
                 // Capture 2026-10-14: Blacksmith (item 272). Recipe benches
                 // retain vanilla costs/age checks and independent equipment gates.
@@ -73,9 +92,11 @@ namespace CraftopiaArchipelago
                 // automation is gated separately by the automation hook.
                 case 20013: return "opening";
                 case 20020: return "opening";
+                case 20024: case 20031: // Chemistry Lab Table, Skilled Potion Brewing Stand
                 case 20012: return "alchemy";
+                case 20023: case 20029: // Skilled/Master Furnace
                 case 20018: return "smelting";
-                case 20015: return "cooking";
+                case 20015: case 20032: return "cooking";
                 // F9 2026-10-16: Aging Facility item 416 uses the generic
                 // bench and family 20206. Match the existing Aging UI gate.
                 case 20206: return "equipment_care";
@@ -103,6 +124,10 @@ namespace CraftopiaArchipelago
             {
                 string group = resolveGroup();
                 if (group == "opening" || group == "excluded_power") return true;
+                const string automatic = "automation+";
+                if (group != null && group.StartsWith(automatic, StringComparison.Ordinal))
+                    group = permissions != null && permissions.IsProductionUnlocked("automation")
+                        ? group.Substring(automatic.Length) : "automation";
                 if (group != null && permissions != null && permissions.IsProductionUnlocked(group)) return true;
                 reason = group == null ? "station identity unavailable" : "requires Production: " + group;
             }

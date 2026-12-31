@@ -118,7 +118,7 @@ def build_run_profile(ending_region, item_table):
         'branch_bow': [[node('workbench'), equipment('Bow')]],
         'branch_arrow': [[node('workbench'), node('local_wildlife')]],
         'cow_headshot': [[node('branch_bow'), node('branch_arrow'), node('local_wildlife')]],
-        'copper_shield': [[node('blacksmith'), equipment('Shield', 2), node('local_wildlife')]],
+        'copper_shield': [[node('blacksmith'), equipment('Shield'), node('local_wildlife')]],
         'bread': [[node('cooking_pot'), node('farm_use'), production('cooking')]],
         'heal_skill': [[item('Skill Tree: Magic'), item('Skill Point')]],
     })

@@ -5,7 +5,11 @@ from pathlib import Path
 
 CATALOG_ID = 'progression_audit_20261016_r2'
 PRODUCTION = {20002: None, 20011: None, 20017: None, 20013: None, 20020: None,
-              20018: 'smelting', 20015: 'cooking', 20206: 'equipment_care', 20012: 'alchemy'}
+              20014: None, 20030: None, 20022: None, 20027: None, 20025: None,
+              20026: None, 20028: None, 20035: None,
+              20018: 'smelting', 20023: 'smelting', 20029: 'smelting',
+              20015: 'cooking', 20032: 'cooking', 20206: 'equipment_care',
+              20012: 'alchemy', 20024: 'alchemy', 20031: 'alchemy'}
 
 
 def load_catalog():

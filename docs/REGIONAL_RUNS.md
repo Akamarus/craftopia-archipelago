@@ -14,6 +14,8 @@ Geezah victory requires tower stage3 (3002) and Ruin of Beginning (4100). Millew
 
 The installed native dungeon name term `800_DungeonName/2`, dungeon asset40808 (Story/Reaper20), establish its Story dungeon identity; the user-completed workbook sheet1 Q025 row31 identifies it Old Garden of Undead as Millewind's main dungeon (remembered region binding; native entrance coordinates were not established). See [Millewind evidence](research/millewind-20261017/README.md). The earlier guessed dungeon source1 is not reused for new sessions; historical catalog mappings remain frozen.
 
+For new regional seeds, the generator models exploration in stages. Within Geezah it counts 11 orbs within 300 horizontal units of the playtest base (X −2183, Z −984) immediately, 19 more through 600 units with Smelting, and the remaining 21 with Smelting and Cooking. These distances are pacing assumptions. Later regions' orbs and challenges use the previous region's dungeon readiness in addition to their existing rules. No dungeon clear, new AP item, or in-game restriction is added. Early checks send immediately. A tracker may show these locations out of logic until the modeled requirements are met.
+
 Millewind membership uses native field `GrassField01`, not distance to a tower. Its environmental type does not require heat protection. Region membership limits selected checks, not physical travel. Orb access revision `soul_orb_access_20261107_r1` allows progression on 202 uncaged, 18 water-caged and 15 stone-caged orbs. Water cages require the modeled water-bucket capability; stone cages use enemy attacks without an AP unlock. Four ice cages remain non-progression pending a modeled fire source. Regional item deadlines apply to orbs. Terrain traversal still assumes climbing, building, gliding and campfire updrafts; cage classification does not verify every approach. See [the barrier audit](research/orbs-20261107/README.md).
 
 ## Opening progression
@@ -21,6 +23,10 @@ Millewind membership uses native field `GrassField01`, not distance to a tower. 
 Smelting and Cooking are randomized into 18 selected opening missions accessible without AP permissions. Exclusions must leave enough distinct eligible destinations. They are not starting grants. Four Skill Points are progression: three support the optional Geezah Tamer route and one supports healing magic. Surplus copies are filler.
 
 Tower3806 uses local Stone698, Sand752, Log746, Old Rag3400 from Straw2454, Sheep Wool758, Leather683, Copper Ore699 and Small Placeable Torch5123. Its recipes and source-age0 evolution costs come from `progression_audit_20261016_r2`. Stone/log gathering, wildlife, local sand and local age-material availability remain explicit repeatable-resource assumptions.
+
+Regional copper swords (one- and two-handed), bow, spear, katana, magic staff and shield require Tier 1 in their respective categories. Native age and ingredient requirements still apply. Combat checks retain their separate regional thresholds.
+
+Skilled and Master versions of manual stations follow their base station permissions. Chemistry Lab Table uses Alchemy and Top Grade Cooking Pot uses Cooking. Landscaping Workbench and the Well use native requirements. Automatic machines require Automation plus the corresponding Smelting, Cooking or Equipment Care permission where applicable. Assembly and furniture machines require Automation alone.
 
 Furnace construction requires raw age1, a workbench and materials; operating it requires Smelting. Copper ingots support the blacksmith and cooking pot. Farm use requires Farming, the wheat field and crafted buckets filled at water. Buckets are replenishable from stone/log recipes; cooking water consumes filled bucket839 and yields Water811, with no assumed guaranteed bucket return.
 

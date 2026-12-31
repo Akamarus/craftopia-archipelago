@@ -4,7 +4,7 @@
 
 An unofficial integration for **Craftopia — Seamless World** and [Archipelago](https://archipelago.gg/). Complete activities in Craftopia to send rewards across a shared game session, then use incoming equipment, crafting and skill unlocks to progress toward a regional goal.
 
-[**Download v1.19.0**](https://github.com/Akamarus/craftopia-archipelago/releases/tag/v1.19.0) · [Installation](docs/INSTALLATION.md) · [Project documentation](docs/README.md) · [Report an issue](https://github.com/Akamarus/craftopia-archipelago/issues)
+[**Download v1.19.1**](https://github.com/Akamarus/craftopia-archipelago/releases/tag/v1.19.1) · [Installation](docs/INSTALLATION.md) · [Project documentation](docs/README.md) · [Report an issue](https://github.com/Akamarus/craftopia-archipelago/issues)
 
 **Windows PC · Archipelago 0.6.8 · Experimental regional alpha**
 
@@ -20,7 +20,7 @@ Craftopia combines exploration, crafting, combat and automation in an open world
 
 ## Get started
 
-1. **Install the release.** Download and extract `Craftopia-Archipelago-1.19.0-Windows.zip`. Close Craftopia and run **Install Bundled Build.cmd**. The package includes its runtime; no compiler or separate Python installation is needed.
+1. **Install the release.** Download and extract `Craftopia-Archipelago-1.19.1-Windows.zip`. Close Craftopia and run **Install Bundled Build.cmd**. The package includes its runtime; no compiler or separate Python installation is needed.
 2. **Generate a room.** Give the host the included `craftopia.apworld` and your edited `Craftopia.yaml`. Use **Archipelago 0.6.8**. Choose `geezah` for a short first run; the template defaults to `brigandine`. Keep `game: Craftopia` and the `Craftopia:` section capitalized exactly.
 3. **Connect and enroll.** Start a fresh character/world, open **F8 → Connection**, enter the room details and select **Start this seed with this character**. Return with the same character when resuming the seed.
 
@@ -39,9 +39,11 @@ Back up saves and AP records before playing. **Code → Download ZIP** is the so
 | Owatatsu | 324 | Owatatsu tower + Labyrinth of Torrent |
 | Brigandine | 389 | Brigandine tower + Old Garden of Massacre |
 
-Each ending includes earlier regions. Totals reflect the supplied configuration with Soul Orb and challenge checks enabled; checks beyond the ending region are excluded. In v1.19.0, uncaged, water-caged and stone-caged Soul Orbs can hold progression; four ice-caged orbs remain non-progression pending fire-access logic. Individual terrain routes remain under review. See [regional rules](docs/REGIONAL_RUNS.md) for dependencies and assumptions.
+Each ending includes earlier regions. Totals reflect the supplied configuration with Soul Orb and challenge checks enabled; checks beyond the ending region are excluded. In v1.19.1, uncaged, water-caged and stone-caged Soul Orbs can hold progression; four ice-caged orbs remain non-progression pending fire-access logic. Individual terrain routes remain under review. See [regional rules](docs/REGIONAL_RUNS.md) for dependencies and assumptions.
 
-**v1.19.0 adds 59 map challenges**, selected by ending region: 10 / 20 / 42 / 42 / 49 / 59. Each replaces its native Slate of Growth with an AP check and adds one slate to the randomized item pool. Cyan map markers show selected challenges immediately and turn gray after completion. Surfing and the empty crystal course remain excluded. These checks require a newly generated seed and the matching mod/bridge. Native challenge completion and marker appearance still need controlled gameplay validation.
+**v1.19.1 adjusts exploration pacing.** With Soul Orbs enabled and challenges off, Millewind starts with 58 of 161 checks in logic. You can still explore and send checks early. The update also adds advanced station support and moves copper weapons and shields to Tier 1.
+
+**The 59 map challenges are optional**, selected by ending region: 10 / 20 / 42 / 42 / 49 / 59. Each replaces its native Slate of Growth with an AP check and adds one slate to the randomized item pool. Cyan map markers show selected challenges immediately and turn gray after completion. Surfing and the empty crystal course remain excluded. These checks require a newly generated seed and the matching mod/bridge. Native challenge completion and marker appearance still need controlled gameplay validation.
 
 ## How it works
 
@@ -67,7 +69,7 @@ The central engineering challenge is keeping generated reachability consistent w
 
 ## Status and scope
 
-**v1.19.0 is an experimental alpha for challenge testing**, targeting Windows, BepInEx 5 x64 Mono and Craftopia's Seamless World version. The observed game baseline is **20260825.1206**. Existing seeds retain their original rules; new starter kits require a newly generated seed.
+**v1.19.1 is an experimental alpha for challenge testing**, targeting Windows, BepInEx 5 x64 Mono and Craftopia's Seamless World version. The observed game baseline is **20260825.1206**. New placement rules require a new seed. The updated mod applies station fixes and revised copper tiers to existing regional sessions too.
 
 - **Supported play model:** single-player Craftopia connected to an Archipelago multiworld. Other players can be playing different games.
 - **In development:** native Craftopia co-op, including a shared AP slot and separate slots in one world. This is distinct from cross-game multiworld support.
@@ -75,7 +77,7 @@ The central engineering challenge is keeping generated reachability consistent w
 
 Regional logic uses vanilla Tamer capabilities; a separate Tamer mod is optional. The 48 presumed legacy equipment items remain outside active progression review.
 
-Recorded validation includes completed Geezah and Millewind playtests, a 50-player generation with 50 different games, a Craftopia item-placement audit, and AP 0.6.8 Ionium tests. These establish specific tested behavior, not every possible seed or gameplay route. See the [generation audit](docs/GENERATION_AUDIT_20261027.md), [release notes](docs/RELEASE_v1.19.0.md) and [testing guide](docs/TESTING.md).
+Recorded validation includes completed Geezah and Millewind playtests, a 50-player generation with 50 different games, a Craftopia item-placement audit, and AP 0.6.8 Ionium tests. These establish specific tested behavior, not every possible seed or gameplay route. See the [generation audit](docs/GENERATION_AUDIT_20261027.md), [release notes](docs/RELEASE_v1.19.1.md) and [testing guide](docs/TESTING.md).
 
 ## Explore the project
 
@@ -83,7 +85,7 @@ Recorded validation includes completed Geezah and Millewind playtests, a 50-play
 | --- | --- |
 | [Installation and troubleshooting](docs/INSTALLATION.md) | [Build and validation guide](docs/DEVELOPMENT.md) |
 | [Regional runs and goals](docs/REGIONAL_RUNS.md) | [Progression evidence](docs/VERIFIED_PROGRESSION_v1123.md) |
-| [Latest release notes](docs/RELEASE_v1.19.0.md) | [Generation audit](docs/GENERATION_AUDIT_20261027.md) |
+| [Latest release notes](docs/RELEASE_v1.19.1.md) | [Generation audit](docs/GENERATION_AUDIT_20261027.md) |
 | [Testing and bug reports](docs/TESTING.md) | [Roadmap](docs/ROADMAP.md) |
 
 Maintained by [Jack Burke / Akamarus](https://github.com/Akamarus) · [Portfolio](https://jackburke.dev)

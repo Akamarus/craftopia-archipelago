@@ -6,7 +6,7 @@ Start with the guide that matches what you want to do. The root [project overvie
 
 - [Install, connect, update or uninstall](INSTALLATION.md)
 - [Choose a regional run](REGIONAL_RUNS.md)
-- [Read the v1.19.0 release notes](RELEASE_v1.19.0.md)
+- [Read the v1.19.1 release notes](RELEASE_v1.19.1.md)
 - [Report a reproducible problem](TESTING.md)
 - [Move from the retired Workshop distribution](WORKSHOP.md)
 

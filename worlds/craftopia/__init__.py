@@ -377,7 +377,9 @@ class CraftopiaWorld(World):
             from .OrbAccess import apply_orb_rules
             apply_orb_rules(self, network)
             apply_early_placement_rules(self, network, profile)
-            from .RegionalBalance import apply_deadline_rules
+            from .RegionalBalance import apply_deadline_rules, apply_exploration_pacing
+            if self.options.logic_mode.value == 5:
+                apply_exploration_pacing(self, network, profile)
             apply_deadline_rules(self, network, profile)
             goals=[loc for loc in network if loc.address in profile['goal_location_ids']]
             if not goals or len(goals) != len(profile['goal_location_ids']):

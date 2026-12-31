@@ -185,6 +185,14 @@ namespace CraftopiaArchipelago
                 if (age != nativeAge) throw new FormatException("Reviewed equipment native age mismatch");
                 rule.Decision="progressive"; rule.Tier=tier; rule.Age=age;
             }
+            // Regional copper weapons and shield. Keep native age, costs and non-copper tiers.
+            foreach (int id in new[] {45, 81, 93, 117, 6251, 6404, 6445})
+            {
+                if (!result.rules.TryGetValue(id, out var copper) || copper.Decision != "progressive"
+                    || copper.Tier != 2 || copper.Age != 1 || copper.Item.Workbench != 20017)
+                    throw new FormatException("Copper equipment evidence mismatch: " + id);
+                copper.Tier = 1;
+            }
             return result;
         }
 

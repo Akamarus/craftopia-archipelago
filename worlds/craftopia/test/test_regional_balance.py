@@ -12,6 +12,12 @@ class BalanceTests(unittest.TestCase):
         return setup_multiworld(World, seed=seed, options=dict(logic_mode=5,
             mission_catalog_version=1, ending_region=ending, **options))
 
+    def test_copper_shield_uses_one_receipt(self):
+        w = self.make(0).worlds[1]
+        model = ProgressionModel(w.regional_profile, w.item_table, allow_experimental=True)
+        for copies in (0, 1):
+            self.assertEqual(model.can_complete(82, lambda n: copies if n == 'Progressive Equipment: Shield' else 99), bool(copies))
+
     def test_each_weapon_route_at_exact_threshold(self):
         for ending, tier in enumerate((2, 3, 4, 5, 6, 7)):
             w = self.make(ending).worlds[1]

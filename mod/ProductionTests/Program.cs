@@ -41,7 +41,28 @@ class Program
         Assert(objectResolver != null, "station object resolver required");
         string Station(object value) => (string)objectResolver.Invoke(null, new[] { value });
         Assert(Allow(true, p, () => Station(new Oc.OcBldg_ItemGenerator(2000, 20401))), "small generator runs without AP production unlock");
-        Assert(!Allow(true, p, () => Station(new Oc.OcBldg_ItemGenerator(332, 20101))), "well sharing generic machine type is not exempt");
+        Assert(Allow(true, p, () => Station(new Oc.OcBldg_ItemGenerator(332, 20101))), "built Well works without unavailable Water Processing");
+        Assert(Station(new Oc.OcBldg_ItemGenerator(333, 20101)) == null, "other generic generators remain denied");
+        Assert(Station(new Oc.OcBldg_ItemGenerator(332, 20401)) == null, "wrong Well family denied");
+        foreach (int family in new[] {20014,20022,20025,20026,20027,20028,20030,20035})
+            Assert(Station(new Oc.OcBldg_CraftingBench(family)) == "opening", "manual station " + family);
+        foreach (int family in new[] {20023,20029})
+            Assert(Station(new Oc.OcBldg_CraftingBench(family)) == "smelting", "advanced furnace");
+        foreach (int family in new[] {20024,20031})
+            Assert(Station(new Oc.OcBldg_CraftingBench(family)) == "alchemy", "chemistry and potions");
+        foreach (var pair in new[] {(20021,""), (20020,""), (20018,"smelting"), (20029,"smelting"),
+                                  (20015,"cooking"), (20032,"cooking"), (20206,"equipment_care")})
+        {
+            var machine = new Oc.OcBldg_Automation(pair.Item1);
+            var owned = new PermissionManager(null,null);
+            if (pair.Item2 != "") owned.UnlockProduction(pair.Item2);
+            Assert(!Allow(true,owned,()=>Station(machine)), "manual permission alone cannot automate");
+            owned.Clear();
+            owned.UnlockProduction("automation");
+            Assert(Allow(true,owned,()=>Station(machine)) == (pair.Item2 == ""), "automation respects process " + pair.Item1);
+            if (pair.Item2 != "") owned.UnlockProduction(pair.Item2);
+            Assert(Allow(true,owned,()=>Station(machine)), "authorized machine runs " + pair.Item1);
+        }
         Assert(Station(new Oc.OcBldg_ItemGenerator(9999, 20401)) == null, "same family alone cannot bypass production");
         Assert(Station(new Oc.OcBldg_ItemGenerator(2000, 9999)) == null, "generator requires matching family evidence");
         Assert(Station(new Oc.OcBldg_ItemGenerator(null, null)) == null, "missing generator data stays denied");
@@ -76,6 +97,8 @@ class Program
         p.UnlockProduction("Production: smelting");
         Assert(Allow(true, p, () => Station(new Oc.OcBldg_CraftingBench(20018))), "owned furnace allowed");
         Assert(!Allow(true, p, () => Station(new Oc.OcBldg_CraftingBench(20015))), "smelting does not unlock cooking pot");
+        Assert(Station(new Oc.OcBldg_CraftingBench(20032)) == "cooking", "Top Grade Cooking Pot");
+        Assert(Station(new Oc.OcBldg_Automation(99999)) == null, "unknown automatic family denied");
         Assert(Group("Oc.OcBldg_Automation") == "automation", "automation not free bench");
         Assert(Group("Oc.OcBldg_ItemGenerator_ThermalPowerPlant") == "excluded_power", "excluded power explicit");
         Console.WriteLine($"ProductionTests: {checks} assertions passed");
@@ -87,5 +110,6 @@ namespace Oc {
     class StationItem { public StationData data { get; } public StationItem(int value, int itemId = 0) { data = new StationData(value, itemId); } }
     class StationBase { public StationItem _BldgItem_InItemSlot { get; } public StationBase(int? family) { _BldgItem_InItemSlot = family.HasValue ? new StationItem(family.Value) : null; } }
     class OcBldg_ItemGenerator { public StationItem _BldgItem_InItemSlot { get; } public OcBldg_ItemGenerator(int? id, int? family) { _BldgItem_InItemSlot = id.HasValue && family.HasValue ? new StationItem(family.Value, id.Value) : null; } }
+    class OcBldg_Automation : StationBase { public OcBldg_Automation(int family) : base(family) { } }
     class OcBldg_CraftingBench : StationBase { public OcBldg_CraftingBench(int? family) : base(family) { } }
 }

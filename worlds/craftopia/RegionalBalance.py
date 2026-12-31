@@ -65,6 +65,34 @@ def apply_balance(profile):
     profile['combat_tiers'] = {r: COMBAT_TIERS[r] for r in REGIONS[:end+1]}
 
 
+def apply_exploration_pacing(world, locations, profile):
+    """Conservative routing for fill and trackers only. Never delay live checks."""
+    from worlds.generic.Rules import add_rule
+    from .OrbAccess import load_access_catalog
+    rows = {r['ap_location_id']: r for r in profile['milestones']}
+    dungeons = {rows[l.address]['region']: l.access_rule for l in locations
+                if l.address in rows and rows[l.address]['family'] == 'dungeon'}
+    for loc in locations:
+        if loc.check_category == 'soul_orb':
+            region = loc.craftopia_region
+            if region == 'geezah':
+                # Horizontal distance from the playtest base, not a physical barrier.
+                pos = load_access_catalog()[loc.orb_guid]['position']
+                distance_sq = (pos['x'] + 2183)**2 + (pos['z'] + 984)**2
+                if distance_sq > 300**2:
+                    add_rule(loc, lambda state: state.has('Production: smelting', world.player))
+                if distance_sq > 600**2:
+                    add_rule(loc, lambda state: state.has('Production: cooking', world.player))
+        elif hasattr(loc, 'challenge_id'):
+            region = rows[loc.address]['region']
+        else:
+            continue
+        rank = REGIONS.index(region)
+        if rank:
+            # Reuse readiness, never require an actual clear or location reward.
+            add_rule(loc, dungeons[REGIONS[rank - 1]])
+
+
 def apply_deadline_rules(world, locations, profile):
     """Each progressive copy has its own deadline, not the family's last tier."""
     if 'pool_deadlines' not in profile:

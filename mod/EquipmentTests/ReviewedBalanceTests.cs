@@ -11,6 +11,17 @@ static class ReviewedBalanceTests
         var overlay = File.ReadAllText("worlds/craftopia/equipment_reviewed_20261024_r1.json");
         var catalog = EquipmentCatalog.ParseReviewedBalance(original, overlay);
         var old = EquipmentCatalog.ParseReviewedLootR2(original);
+        foreach (int id in new[] {45,81,93,117,6251,6404,6445})
+        {
+            var item = catalog.Snapshot(id);
+            var p = new PermissionManager(null,null);
+            string category = new Dictionary<int,string> { [45]="Sword",[81]="SwordTwoHand",[93]="Bow",[117]="Shield",[6251]="Lance",[6404]="MagicStaff",[6445]="Katana" }[id];
+            Check(!EquipmentEnforcement.Allow(true,catalog,p,()=>item,()=>1,null),"locked copper " + id);
+            p.UnlockEquipmentTier(category,1);
+            Check(EquipmentEnforcement.Allow(true,catalog,p,()=>item,()=>1,null),"tier one copper " + id);
+            Check(!EquipmentEnforcement.Allow(true,catalog,p,()=>item,()=>0,null),"age preserved " + id);
+            Check(!EquipmentEnforcement.Allow(true,old,p,()=>item,()=>1,null),"legacy copper unchanged " + id);
+        }
         var root = MiniJson.ParseObject(overlay);
         var rows = (List<object>)root["items"];
         Check(rows.Count == 206, "206 eligible assignments");

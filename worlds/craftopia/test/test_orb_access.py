@@ -9,6 +9,23 @@ class OrbAccessTests(unittest.TestCase):
         return setup_multiworld(World, seed=9, options=dict(logic_mode=5, mission_catalog_version=1,
             enable_soul_orb_checks=1, ending_region=ending))
 
+    def test_opening_route_and_later_region_pacing(self):
+        mw = self.make(1)
+        w = mw.worlds[1]
+        state = CollectionState(mw)
+        orbs = [l for l in mw.get_locations(1) if getattr(l, 'check_category', None) == 'soul_orb']
+        def counts():
+            return [sum(l.craftopia_region == region and l.can_reach(state) for l in orbs)
+                    for region in ('geezah', 'millewind')]
+        self.assertEqual(counts(), [11, 0])
+        state.collect(w.create_item('Production: smelting'))
+        self.assertEqual(counts(), [30, 0])
+        state.collect(w.create_item('Production: cooking'))
+        self.assertEqual(counts(), [51, 0])
+        for _ in range(2):
+            state.collect(w.create_item('Progressive Equipment: Sword'))
+        self.assertEqual(counts(), [51, 37])
+
     def test_open_and_water_orbs_accept_progression(self):
         mw=self.make(); w=mw.worlds[1]
         for guid in (-1595765594, -1320616895):
@@ -18,7 +35,8 @@ class OrbAccessTests(unittest.TestCase):
     def test_fire_requires_bucket_capability(self):
         mw=self.make(); w=mw.worlds[1]; state=CollectionState(mw)
         loc=mw.get_location('Soul Orb -1320616895',1)
-        self.assertTrue(loc.can_reach(state))  # Empty bucket + water is an opening recipe.
+        state.collect(w.create_item('Production: smelting'))  # Mid-distance route.
+        self.assertTrue(loc.can_reach(state))
         original=w.progression_model.can_complete
         w.progression_model.can_complete=lambda mid,count: False if mid==105 else original(mid,count)
         self.assertFalse(loc.can_reach(state))
@@ -28,7 +46,9 @@ class OrbAccessTests(unittest.TestCase):
         mw=self.make(); w=mw.worlds[1]
         loc=mw.get_location('Soul Orb 142911533',1)
         self.assertTrue(loc.item_rule(w.create_item('Skill Tree: Magic')))
-        self.assertTrue(loc.can_reach(CollectionState(mw)))
+        state = CollectionState(mw)
+        state.collect(w.create_item('Production: smelting'))
+        self.assertTrue(loc.can_reach(state))
 
     def test_ice_remains_non_progression(self):
         mw=self.make(5); w=mw.worlds[1]
