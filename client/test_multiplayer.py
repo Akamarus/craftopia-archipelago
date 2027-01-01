@@ -343,7 +343,9 @@ class SharedSlot(MPBase):
             # Both got their own session with their own token.
             s1 = [m for m in ws1.sent if isinstance(m, dict) and m.get('cmd') == 'session']
             s2 = [m for m in ws2.sent if isinstance(m, dict) and m.get('cmd') == 'session']
-            self.assertEqual(len(s1), 1)
+            # The first socket also receives the post-starter session refresh.
+            self.assertEqual(len(s1), 2)
+            self.assertEqual(s1[0]['connection_token'], s1[1]['connection_token'])
             self.assertEqual(len(s2), 1)
             self.assertNotEqual(s1[0]['connection_token'], s2[0]['connection_token'])
             self.assertEqual(s1[0]['multiplayer_mode'], 1)

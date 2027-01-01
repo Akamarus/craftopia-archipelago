@@ -75,8 +75,60 @@ class MilestoneDeliveryMixin:
         locations=[r['location_id'] for r in history if r['location_id'] not in self.checked_locations]
         if locations: await self.send_ap({'cmd':'LocationChecks','locations':locations})
 
+    def era_contract_ready(self):
+        if not any(k in self.slot_data for k in ('era_protocol','era_target')) and self.slot_data.get('milestone_schema') != 2:
+            return not self.ledger.get('era_receipts')
+        try:
+            catalog.validate_slot(self.slot_data)
+        except (ValueError, KeyError, TypeError):
+            return False
+        tokens = self._all_conn_tokens()
+        return (self.multiplayer_mode == 0 and bool(tokens)
+                and len(self.ledger.get('era_receipts', [])) <= self.slot_data['era_target']
+                and all(getattr(self,'era_capabilities',{}).get(t) is True for t in tokens))
+
+    async def receive_era(self, index, packet):
+        # AP replays ReceivedItems from zero. Persist indices, never a delta.
+        if self.slot_data.get('era_protocol') != 1:
+            return
+        try:
+            catalog.validate_slot(self.slot_data)
+        except (ValueError, KeyError, TypeError):
+            return
+        previous = self.ledger.get('era_receipts', [])
+        if index in previous:
+            return
+        if self.multiplayer_mode != 0 or len(previous) >= self.slot_data.get('era_target', 0):
+            print('[AP] Ignoring unexpected Progressive Era', flush=True)
+            return
+        proposed = candidate(self.ledger)
+        proposed.setdefault('era_receipts', []).append(index)
+        if not self.commit(proposed):
+            if packet not in self.retry_item_messages:
+                self.retry_item_messages.append(packet)
+            return
+        await self.send_session()
+
+    async def confirm_era(self, msg, token):
+        guid = self.normalize_guid(self._token_guid(token))
+        target = self.slot_data.get('era_target')
+        if (not target or not self.can_deliver_unlocks() or not self._conn_validated(token)
+                or msg.get('connection_token') != (token or self.connection_token)
+                or type(msg.get('epoch')) is not int or msg['epoch'] != self.ledger['epoch']
+                or msg.get('seed_name') != self.ledger.get('seed_name') or msg.get('slot') != self.args.slot
+                or not guid or msg.get('character_guid') != guid
+                or not any(e['character_guid']==guid and e['slot']==self.args.slot for e in self.ledger['enrollments'])
+                or type(msg.get('era_level')) is not int or msg['era_level'] != target
+                or len(self.ledger.get('era_receipts', [])) != target):
+            return
+        self.era_confirmed = True
+        await self.check_goal_completion()
+        await self.send_activity(token=token)
+
     def milestone_goal_complete(self):
         try:
             catalog.validate_slot(self.slot_data)
+            if self.slot_data.get('era_protocol') and not getattr(self, 'era_confirmed', False):
+                return False
             return not self.recovery_hold and set(self.slot_data['goal_location_ids'])<=self.checked_locations
         except (ValueError,KeyError,TypeError): return False

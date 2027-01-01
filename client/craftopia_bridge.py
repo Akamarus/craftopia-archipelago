@@ -62,6 +62,7 @@ _authority_lock_file = None
 import uuid
 from delivery_state import candidate, validate, valid_unlock, integer, text as valid_text, COMBAT
 from currency_delivery import CurrencyDeliveryMixin
+from delivery_state import SUPPLY_IDS
 from slate_delivery import SlateDeliveryMixin
 from soul_orb_delivery import SoulOrbDeliveryMixin
 from orb_map import orb_map_payload
@@ -290,7 +291,12 @@ class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, Mi
         return True
 
     def equipment_contract_ready(self):
-        if not self.currency_contract_ready() or not self.slate_contract_ready(): return False
+        if 'material_protocol' in self.slot_data:
+            tokens = self._all_conn_tokens()
+            if (self.slot_data['material_protocol'] != 1 or self.multiplayer_mode != 0 or not tokens
+                    or not all(getattr(self, 'material_capabilities', {}).get(t) == 1 for t in tokens)):
+                return False
+        if not self.era_contract_ready() or not self.currency_contract_ready() or not self.slate_contract_ready(): return False
         if self.slot_data.get('starter_kit_protocol', 0) != 0:
             tokens = self._all_conn_tokens()
             caps = getattr(self, 'starter_capabilities', {})
@@ -704,6 +710,7 @@ class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, Mi
         same_goal=('milestone_catalog' in next_slot and
                    next_slot.get('milestone_catalog')==self.slot_data.get('milestone_catalog') and
                    next_slot.get('goal_location_ids')==self.slot_data.get('goal_location_ids'))
+        self.era_confirmed = False
         self.goal_announced = bool(same_goal and getattr(self,'goal_announced',False))
         self.ap_connected = True
         self.slot_data = msg.get("slot_data", {}) or {}
@@ -1135,6 +1142,25 @@ class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, Mi
                 # delivered ONCE to the team â€” never multiplied by players
                 # joining or reconnecting.
                 item_name = self.item_id_to_name.get(item_id, f"#{item_id}")
+                if item_name in SUPPLY_IDS:
+                    if self.slot_data.get('material_protocol') != 1 or self.multiplayer_mode != 0:
+                        continue
+                    history = self.ledger.get('supply_receipts', [])
+                    iid = SUPPLY_IDS[item_name]
+                    if any(r[0] == g or r[1] == iid for r in history):
+                        continue
+                    proposed = candidate(self.ledger)
+                    proposed.setdefault('supply_receipts', []).append([g, iid])
+                    if not self.commit(proposed):
+                        if msg not in self.retry_item_messages:
+                            self.retry_item_messages.append(msg)
+                        continue
+                    self.seen_non_grant.add(g)
+                    await self.send_session()
+                    continue
+                if item_name == 'Progressive Era':
+                    await self.receive_era(g, msg)
+                    continue
                 if item_name == 'Slate of Growth':
                     await self.receive_slate(g, msg)
                     continue
@@ -1833,10 +1859,14 @@ class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, Mi
             conn["guid"] = guid
         self_token = token if token is not None else self.connection_token
         if not hasattr(self, 'starter_capabilities'): self.starter_capabilities = {}
+        if not hasattr(self, 'material_capabilities'): self.material_capabilities = {}
+        self.material_capabilities[self_token] = msg.get('material_protocol')
         self.starter_capabilities[self_token] = msg.get('starter_kit_protocol')
         if not hasattr(self, 'equipment_capabilities'): self.equipment_capabilities = {}
         capability = msg.get('equipment_protocol_max', msg.get('equipment_protocol'))
         self.equipment_capabilities[self_token] = capability if type(capability) is int else 0
+        if not hasattr(self, 'era_capabilities'): self.era_capabilities = {}
+        self.era_capabilities[self_token] = type(msg.get('era_protocol')) is int and msg['era_protocol'] == 1
         if not hasattr(self, 'slate_capabilities'): self.slate_capabilities = {}
         self.slate_capabilities[self_token] = (msg.get('slate_protocol'), msg.get('challenge_protocol'))
         if not hasattr(self, 'currency_capabilities'): self.currency_capabilities = {}
@@ -1901,11 +1931,17 @@ class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, Mi
         }
         if self.slot_data.get('starter_kit_protocol') == 1:
             msg['starter_kit_protocol'] = 1
+            if self.slot_data.get('material_protocol') == 1:
+                msg['material_protocol'] = 1
+                msg['supply_items'] = [r[1] for r in self.ledger.get('supply_receipts', [])]
             msg['starter_choice'] = self.ledger.get('starter_choice')
             msg['seed_name'] = self.ledger.get('seed_name')
         if 'equipment_catalog' in self.slot_data:
             msg['equipment_catalog'] = self.slot_data['equipment_catalog']
             msg['equipment_protocol'] = self.slot_data['equipment_protocol']
+        if self.slot_data.get('era_protocol') == 1:
+            msg.update(era_protocol=1, era_target=self.slot_data['era_target'],
+                       era_level=len(self.ledger.get('era_receipts', [])))
         if self.slate_ready():
             msg['slate_protocol'] = 1
             msg['seed_name'] = self.ledger['seed_name']
@@ -1963,6 +1999,8 @@ class Bridge(SlateDeliveryMixin, CurrencyDeliveryMixin, SoulOrbDeliveryMixin, Mi
             await self.accept_unlock_ack(msg)
         elif cmd == "bundle_ack":
             await self._on_bundle_ack(msg)
+        elif cmd == "era_ack":
+            await self.confirm_era(msg, token)
         elif cmd == "slate_ack":
             await self.accept_slate_ack(msg, token)
         elif cmd == "currency_ack":

@@ -16,6 +16,40 @@ namespace CraftopiaArchipelago
         internal const string ValleyCatalog="milestones_20261022_r4";
         internal const string ChallengeCatalog="milestones_20261107_r5";
         static string activeCatalog;
+        static readonly EraProgress eras = new EraProgress();
+        static bool eraConfirmed;
+        internal static string EraStatus => enabled && valid && eras.Target>0
+            ? eras.Received+" / "+eras.Target+" received + final dungeon" : null;
+        static string EraPath(string hash) => Path.Combine(UserStorage.Root,"craftopia-archipelago-era-"+hash+".bound");
+
+        // Keep the restriction on the enrolled world through a disconnect or
+        // restart. Other saves never inherit a previous session's setting.
+        internal static bool AllowManualEvolution() {
+            var wm = Oc.Maps.OcWorldManager.Inst;
+            var world = wm?.CurrentWorld;
+            if(world==null || Oc.Network.OcNetMng.Inst.IsMultiPlay) return true;
+            if(!(Field(world,"createdDate") is long created) || !(Field(world,"worldSeed") is byte ws)) return true;
+            if(!SoulOrbCharacterBinding.RequiresSession(EraPath(WorldKey(created,ws)))) return true;
+            Plugin.StatusDisplay?.ShowBlockedAction("[AP] Receive Progressive Era to advance this world.");
+            return false;
+        }
+        static string WorldKey(long created,byte ws) =>
+            Hash(created.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+ws);
+
+        static void ApplyEras() {
+            if(eras.Target==0 || !Ready || !Plugin.Bridge.IsConnected) return;
+            var manager=Oc.Maps.OcWorldManager.Inst;
+            if(manager==null || manager.IsLoading || manager.InGameData==null ||
+                !SameWorld(manager.CurrentWorld,Plugin.GetCharacterGuid(),epoch)) return;
+            if(eras.Advance(manager.WorldLevel)) {
+                manager.AddWorldLevel(1);
+                Plugin.Log.LogInfo("[AP] Progressive Era applied. World age "+(manager.WorldLevel+1));
+            }
+            if(!eraConfirmed && eras.Complete(manager.WorldLevel)) {
+                Plugin.Bridge.SendEraConfirmation(boundCharacter,epoch,seed,slot,manager.WorldLevel);
+                eraConfirmed=true;
+            }
+        }
         internal static readonly Dictionary<string,long> Frozen=new Dictionary<string,long>();
         static readonly Dictionary<int,Dictionary<string,object>> towers=new Dictionary<int,Dictionary<string,object>>();
         static readonly HashSet<string> selected=new HashSet<string>();
@@ -77,17 +111,18 @@ namespace CraftopiaArchipelago
             return match;
         }
         internal static void Bind(Dictionary<string,object> m) {
-            eligible=false; valid=false;
+            eligible=false; valid=false; eraConfirmed=false;
             enabled=m!=null && m.ContainsKey("milestone_catalog");
             if(!enabled) {ChallengeMapTracker.State.Clear();return;}
             try {
                 string catalog=MiniJson.GetString(m,"milestone_catalog");
-                if((catalog!=Catalog && catalog!=CurrentCatalog && catalog!=YardenCatalog && catalog!=ValleyCatalog && catalog!=ChallengeCatalog) || !(m["milestone_schema"] is long schema) || schema!=1 ||
+                if((catalog!=Catalog && catalog!=CurrentCatalog && catalog!=YardenCatalog && catalog!=ValleyCatalog && catalog!=ChallengeCatalog) || !(m["milestone_schema"] is long schema) || !eras.Bind(m,schema) ||
                     !(m["multiplayer_mode"] is long mode) || mode!=0 || !(m["milestone_locations"] is Dictionary<string,object> map) || map.Count==0) return;
                 LoadCatalog(catalog);
                 var next=new HashSet<string>();
                 foreach(var pair in map) {
                     if(!(pair.Value is long id) || !Frozen.TryGetValue(pair.Key,out var frozen) || frozen!=id) return;
+                    if(eras.Target>0 && pair.Key.StartsWith("milestone:age:",StringComparison.Ordinal)) return;
                     next.Add(pair.Key);
                 }
                 string s=MiniJson.GetString(m,"seed_name"), sl=MiniJson.GetString(m,"slot");long ep=MiniJson.GetLong(m,"epoch");
@@ -183,12 +218,17 @@ namespace CraftopiaArchipelago
                 if(!ReferenceEquals(world,boundWorld) || character!=boundCharacter) {
                     var date=Field(world,"createdDate");var worldSeed=Field(world,"worldSeed");
                     if(!(date is long created) || created<=0 || !(worldSeed is byte ws)) { Notice("Milestone checks waiting for world identity.");return; }
-                    string fingerprint=Hash(created.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+ws);
+                    string fingerprint=WorldKey(created,ws);
                     string path=Path.Combine(UserStorage.Root,"craftopia-milestone-"+Hash(seed+":"+slot+":"+epoch+":"+character)+".bound");
-                    if(!SoulOrbCharacterBinding.RequiresSession(path) && !MilestoneBaseline.Accept(selected,BaselineState)) {
+                    if(!SoulOrbCharacterBinding.RequiresSession(path) &&
+                        ((eras.Target>0 && world.worldLevel!=0) || !MilestoneBaseline.Accept(selected,BaselineState))) {
                         Notice("Pilot needs a fresh character and world near the first tower; waiting for an uncompleted baseline.");return;
                     }
                     if(!SoulOrbCharacterBinding.Mark(path,fingerprint)) { Notice("Milestone checks held: this character belongs to a different test world.");return; }
+                    if(eras.Target>0 && !SoulOrbCharacterBinding.Mark(EraPath(fingerprint),Hash(seed+":"+slot+":"+epoch))) {
+                        Notice("Era delivery held: world binding could not be verified.");return;
+                    }
+                    eraConfirmed=false;
                     boundWorld=world;boundCharacter=character;worldHash=fingerprint;
                     reconciledDungeons.Clear(); nextDungeonReconcile=0;
                 }
@@ -197,6 +237,7 @@ namespace CraftopiaArchipelago
                     retry.Dequeue();
                 }
                 eligible=true;Notice(null);
+                ApplyEras();
                 // Reconcile only after the persisted enrollment/world binding above is verified.
                 if(UnityEngine.Time.realtimeSinceStartup >= nextDungeonReconcile) {
                     nextDungeonReconcile=UnityEngine.Time.realtimeSinceStartup+2f;

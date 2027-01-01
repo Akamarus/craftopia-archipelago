@@ -1,6 +1,24 @@
 using System;
 class Program {
  static void Main() {
+  var era=new CraftopiaArchipelago.EraProgress();
+  var msg=new System.Collections.Generic.Dictionary<string,object>();
+  if(!era.Bind(msg,1) || era.Advance(0) || era.Complete(0)) throw new Exception("Legacy age mode");
+  msg["era_protocol"]=1L;
+  for(long target=1;target<=5;target++) {
+   msg["era_target"]=target;
+   for(long received=0;received<=target;received++) {
+    msg["era_level"]=received;
+    if(!era.Bind(msg,2) || era.Advance(-1))throw new Exception("Era schema");
+    for(int age=0;age<=5;age++) {
+     if(era.Advance(age)!=(age<received) || era.Complete(age)!=(received==target && age==target))
+      throw new Exception("Era replay or completion error");
+    }
+   }
+  }
+  msg["era_level"]=6L;
+  if(era.Bind(msg,2) || era.Bind(msg,1) || era.Advance(0))throw new Exception("Invalid age accepted");
+  Console.WriteLine("Progressive era replay and bounds passed");
   var towerType=typeof(Program).Assembly.GetType("CraftopiaArchipelago.TowerIdentity");
   if(towerType==null)throw new Exception("Missing stable tower identity");
   var match=towerType.GetMethod("Matches");

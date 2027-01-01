@@ -11,7 +11,8 @@ sys.path.insert(0,str(ROOT/'worlds/craftopia/test'))
 from ap_runtime import load_world
 World=load_world()
 from test.general import setup_multiworld
-mw=setup_multiworld(World,seed=1,options={'goal_objective_count':2})
+mw=setup_multiworld(World,seed=1,options={'goal_objective_count':2,
+    'logic_mode':0, 'mission_catalog_version':0})
 world=mw.worlds[1]
 slot_data=world.fill_slot_data()
 sys.path.insert(0,str(ROOT/'client'))
@@ -47,6 +48,37 @@ class Integration(unittest.TestCase):
     def mod(self):
         self.b.mod_ws=Sock()
         self.assertTrue(run(self.b.try_handshake(self.b.mod_ws,{'cmd':'connect','name':'TestPlayer','game':'Craftopia','unlock_protocol':2})))
+    def test_era_session_from_generated_slot(self):
+        w = setup_multiworld(World, seed=11, options=dict(ending_region=1, randomize_eras=1, material_filler=1,
+            enable_soul_orb_checks=1, enable_challenge_checks=1)).worlds[1]
+        data = json.loads(json.dumps(w.fill_slot_data()))
+        b = self.b
+        run(b.on_ap_message({'cmd':'RoomInfo','seed_name':'era-integration'}))
+        run(b.on_connected({'slot_data':data,'checked_locations':[4101]}))
+        self.data()
+        b.mod_ws = Sock()
+        handshake = dict(cmd='connect', name='TestPlayer', game='Craftopia', unlock_protocol=2,
+            character_guid='-123', starter_kit_protocol=1, equipment_protocol_max=3, currency_protocol=1,
+            soul_orb_protocol=1, challenge_protocol=1, slate_protocol=1, era_protocol=1, material_protocol=1)
+        self.assertTrue(run(b.try_handshake(b.mod_ws, handshake)))
+        packet = dict(index=0, items=[[World.item_name_to_id['Progressive Era'],42,2,1]]*2)
+        packet['items'].append([World.item_name_to_id['Iron Ore x3'],43,2,0])
+        run(b.on_received_items(packet))
+        self.assertEqual([s for s in b.mod_ws.sent if s['cmd']=='session'][-1]['supply_items'],[700])
+        self.assertFalse(b.check_goal_complete())
+        self.assertEqual([s for s in b.mod_ws.sent if s['cmd']=='session'][-1]['era_level'],2)
+        fresh = self.new()
+        run(fresh.on_ap_message({'cmd':'RoomInfo','seed_name':'era-integration'}))
+        run(fresh.on_connected({'slot_data':data,'checked_locations':[4101]}))
+        self.data(fresh)
+        fresh.mod_ws = Sock()
+        self.assertTrue(run(fresh.try_handshake(fresh.mod_ws,handshake)))
+        run(fresh.on_received_items(packet))
+        self.assertEqual([s for s in fresh.mod_ws.sent if s['cmd']=='session'][-1]['era_level'],2)
+        self.assertEqual(fresh.ledger['era_receipts'],[0,1])
+        self.assertEqual(fresh.ledger['supply_receipts'],[[2,700]])
+        self.assertFalse(fresh.check_goal_complete())
+
     def test_ap_first(self):
         self.ap();self.mod()
         self.assertTrue(any(m['cmd']=='session' for m in self.b.mod_ws.sent))

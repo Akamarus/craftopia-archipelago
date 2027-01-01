@@ -1,4 +1,17 @@
-# Regional runs: Geezah, Millewind and experimental Yarden
+# Regional runs through Brigandine Valley
+
+| Ending | Dungeon readiness age | Maximum weapon, shield, head and body tier | Progressive Era copies if enabled |
+|---|---:|---:|---:|
+| Geezah | 2 | 2 | 1 |
+| Millewind | 3 | 3 | 2 |
+| Yarden Mountain | 4 | 4 | 3 |
+| Yarden Ruin | 5 | 5 | 4 |
+| Owatatsu | 5 | 5 | 4 |
+| Brigandine | 6 | 6 | 5 |
+
+The tier is a ceiling on AP permissions. Recipes, materials, blueprints and drops still determine what can be obtained. A starter cannot exceed the ceiling. Guns start at Tier 3 and auxiliary equipment stays at Tier 1. Armor is optional. Yarden Ruin and Owatatsu share the gold tier. Brigandine adds platinum. Tier 7 is reserved for future expansion.
+
+Standard runs retain native evolution costs, the existing age checks and tower plus dungeon victory. Age targets in standard runs describe generation logic. They do not cap manual evolution. Randomized runs use the receipt count and dungeon victory instead. Use a fresh seed with matching components.
 
 Yarden Mountain and Ruin endpoints are implemented for targeted testing. See
 [Yarden runs](YARDEN_RUNS.md) for check boundaries, material assumptions and required
@@ -7,6 +20,8 @@ game settings. Existing Geezah/Millewind contracts described below remain unchan
 Use `logic_mode: regional`, `ending_region: geezah` or `millewind`, and the instance mission catalog. These are experimental capability models for new seeds. The historical `geezah_pilot` remains separate with its original dungeon-only goal and original milestone catalog.
 
 Current profiles are `regional_geezah_20261017_r6` and `regional_millewind_20261017_r1`, using `milestones_20261017_r2`. Geezah selects 52 missions and 16 milestones (68 checks), optionally adding its 51 native-field soul orbs. Millewind includes every Geezah mission/milestone plus tower stages3010–3012, age4001 and dungeon4101 (73 checks before optional orbs). Millewind optionally includes88 native-field orbs across both regions, for161 total checks. Categories28 (members529/530) and141 (512/513) are included in both. Category141 is excluded as a source for mission513, preventing its own reward tutorial from proving itself. No additional unverified missions are selected.
+
+With `randomize_eras: true`, milestone schema 2 removes age checks and uses the regional receipt target. The bridge stores AP indices, sends the cumulative count on login and receipt, and waits for the bound world to confirm the target before declaring victory alongside server confirmation of the dungeon. Manual evolution is blocked before payment on bound worlds. Never switch back to a vanilla save to test delivery. The toggle defaults off. The following tower goals apply to the default mode.
 
 Geezah victory requires tower stage3 (3002) and Ruin of Beginning (4100). Millewind victory requires Millewind tower stage3 (3012) and Old Garden of Undead (4101, native dungeon source2). Geezah completion alone never grants Millewind victory. The bridge requires actual server-confirmed goal locations. Legacy objective/age/boss goal switches add no extra requirements in regional mode.
 

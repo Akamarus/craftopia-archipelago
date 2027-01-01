@@ -49,6 +49,13 @@ namespace CraftopiaArchipelago
                 {"epoch",epoch},{"seed_name",seed},{"slot",slot},{"connection_token",knownToken},{"local_enrollment_verified",true}
             }));
         }
+        internal void SendEraConfirmation(int guid,long epoch,string seed,string slot,int level) {
+            if(!IsConnected || epoch!=Interlocked.Read(ref knownEpoch) || string.IsNullOrEmpty(knownToken)) return;
+            outbox.Enqueue(MiniJson.Stringify(new Dictionary<string,object> {
+                {"cmd","era_ack"},{"character_guid",guid.ToString(System.Globalization.CultureInfo.InvariantCulture)},
+                {"epoch",epoch},{"seed_name",seed},{"slot",slot},{"connection_token",knownToken},{"era_level",level}
+            }));
+        }
         internal void SendMilestoneEnrollment(int guid,long epoch,string seed,string slot) {
             if(!IsConnected || epoch!=Interlocked.Read(ref knownEpoch) || string.IsNullOrEmpty(knownToken))return;
             outbox.Enqueue(MiniJson.Stringify(new Dictionary<string,object> {
@@ -249,9 +256,11 @@ namespace CraftopiaArchipelago
                             ["equipment_protocol"] = 1L,
                             ["equipment_protocol_max"] = 3L,
                             ["currency_protocol"] = 1L,
+                            ["era_protocol"] = 1L,
                             ["slate_protocol"] = 1L,
                             ["challenge_protocol"] = 1L,
                             ["starter_kit_protocol"] = 1L,
+                            ["material_protocol"] = 1L,
                             ["soul_orb_protocol"] = 1L
                         };
                         // Include character GUID if a character is loaded.

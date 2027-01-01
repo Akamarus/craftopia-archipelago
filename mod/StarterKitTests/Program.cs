@@ -21,6 +21,7 @@ class Program {
  var p="{\"GUID\":123}"; var inv="{\"inventorySaveData\":{\"equipmentList\":[{\"itemInBox\":[{\"item\":{\"itemId\":92},\"count\":1}]}]}}";
  Check(CurrencySaveProof.Create("t",123,1,p,inv,92,"equipmentList")!=null,"weapon save proof");
  Check(CurrencySaveProof.Create("t",123,1,p,inv)==null,"currency proof still requires currency");
+ Check(CurrencySaveProof.Create("m",123,1,p,inv.Replace("equipmentList","materialList").Replace("92","699"),699,"materialList")!=null,"material save proof");
  Console.WriteLine("Starter kit transaction checks passed"); RuntimeTests.Run();
  }
 }

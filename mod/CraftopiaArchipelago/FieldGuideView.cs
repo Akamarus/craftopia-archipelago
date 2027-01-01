@@ -167,6 +167,8 @@ namespace CraftopiaArchipelago
                     "Character validation|" + Safe(string.IsNullOrWhiteSpace(enrollment) ? "Waiting for session" : enrollment),
                     "Mod version|" + Plugin.VERSION
                 };
+                if(MilestoneSession.EraStatus != null)
+                    rows.Insert(4,"Progressive Era|" + MilestoneSession.EraStatus);
                 DrawRows(viewport, rows, "Your current Archipelago session", true);
             }
             GUI.DrawTexture(new Rect(x + 1, y + h - 37, w - 2, 1), edge);

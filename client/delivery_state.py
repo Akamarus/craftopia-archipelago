@@ -3,6 +3,9 @@ import copy
 
 COMBAT = ('Sword', 'Bow', 'Shield', 'Lance', 'SwordTwoHand', 'Katana', 'MagicStaff')
 
+SUPPLY_IDS = {'Copper Ore x3':699, 'Iron Ore x3':700, 'Silver Ore x3':701,
+              'Gold Ore x3':702, 'Platinum Ore x3':703, 'Leather x3':683, 'Log x3':746, 'Bone x3':695}
+
 def integer(value, minimum=0, maximum=2**63-1):
     return type(value) is int and minimum <= value <= maximum
 
@@ -57,6 +60,16 @@ def validate(ledger):
             r.get('key')!=f"milestone:{r['family']}:{r['source_id']}:{r['stage']}" or r['key'] in seen_milestones):
             raise ValueError('invalid milestone history')
         seen_milestones.add(r['key'])
+    supplies = ledger.get('supply_receipts', [])
+    if (not isinstance(supplies, list) or len(supplies) > len(SUPPLY_IDS)
+            or any(not isinstance(r, list) or len(r) != 2 or not integer(r[0])
+                   or not integer(r[1]) or r[1] not in SUPPLY_IDS.values() for r in supplies)
+            or any(len({r[k] for r in supplies}) != len(supplies) for k in (0, 1))):
+        raise ValueError('invalid supply history')
+    eras = ledger.get('era_receipts', [])
+    if (not isinstance(eras, list) or len(eras) > 5 or not all(integer(i) for i in eras)
+            or len(set(eras)) != len(eras)):
+        raise ValueError('invalid era history')
     currency = ledger.get('currency_receipts', [])
     orbs=ledger.get('orb_checks',[])
     if not isinstance(orbs,list): raise ValueError('invalid orb checks')

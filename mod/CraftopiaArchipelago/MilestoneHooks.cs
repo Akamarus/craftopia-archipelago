@@ -11,6 +11,9 @@ namespace CraftopiaArchipelago
         internal sealed class Snapshot { internal string Family; internal int Source,Before,Character; internal object World; internal long Epoch; }
         internal static void Install(Harmony harmony) {
             MilestoneSession.LoadCatalog();
+            // TryEvoWorldLevel consumes materials before calling EvoAndCloseUI.
+            harmony.Patch(AccessTools.Method(typeof(Oc.OcUI_AgeEvolution),"TryEvoWorldLevel",Type.EmptyTypes),
+                prefix:new HarmonyMethod(typeof(MilestoneSession),nameof(MilestoneSession.AllowManualEvolution)));
             Patch(harmony,typeof(Oc.OcBldg_WorldHeritage),"TryProgressConstruction",Type.EmptyTypes,nameof(TowerBefore),nameof(TowerAfter));
             Patch(harmony,typeof(Oc.OcUI_AgeEvolution),"EvoAndCloseUI",Type.EmptyTypes,nameof(AgeBefore),nameof(AgeAfter));
             Patch(harmony,typeof(Oc.Dungeon.OcDungeonManager),"AddDungeonClear",new[]{typeof(int)},nameof(DungeonBefore),nameof(DungeonAfter));

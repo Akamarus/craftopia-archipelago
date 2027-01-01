@@ -54,6 +54,11 @@ def load_mission_data() -> List[dict]:
     return data.get("missions", [])
 
 
+# Append-only IDs. Each regional supply appears at most once.
+SUPPLIES = ('Copper Ore x3', 'Iron Ore x3', 'Silver Ore x3', 'Gold Ore x3',
+            'Platinum Ore x3', 'Leather x3', 'Log x3', 'Bone x3')
+
+
 def build_item_table() -> Dict[str, CraftopiaItemDef]:
     """Build the item table.
 
@@ -162,6 +167,9 @@ def build_item_table() -> Dict[str, CraftopiaItemDef]:
     items['Soul Orb Currency'] = CraftopiaItemDef('Soul Orb Currency', 37, 'useful', 999)
     items['Progressive Equipment: AssistEquip'] = CraftopiaItemDef('Progressive Equipment: AssistEquip', 38, 'useful', 1)
     items['Slate of Growth'] = CraftopiaItemDef('Slate of Growth', 39, 'useful', 999)
+    items['Progressive Era'] = CraftopiaItemDef('Progressive Era', 40, 'progression', 5)
+    for number, name in enumerate(SUPPLIES, 41):
+        items[name] = CraftopiaItemDef(name, number, 'filler', 1)
     return items
 
 

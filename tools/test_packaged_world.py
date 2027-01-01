@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--runs',type=int,default=1)
     parser.add_argument('--mixed',action='store_true')
     parser.add_argument('--players',type=int,default=2,help='Player count for mixed-game cases')
+    parser.add_argument('--materials',action='store_true')
+    parser.add_argument('--randomize-eras',action='store_true')
     args=parser.parse_args()
     if args.players < 2:parser.error('--players must be at least 2')
     archive=args.apworld.resolve();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
@@ -47,6 +49,8 @@ def main():
        for run in range(args.runs):
         label=f'{region}-{mode}-{run}';folder=out/label;players=folder/'players';players.mkdir(parents=True,exist_ok=True)
         data=json.loads(json.dumps(template));data['name']='Akamarus';data['Craftopia']['ending_region']=region
+        data['Craftopia']['randomize_eras']=args.randomize_eras
+        data['Craftopia']['material_filler']=args.materials
         data['Craftopia']['starting_combat']=('player_choice','random_category','all_basic')[run%3]
         (players/('Z.yaml' if mode=='craftopia_second' else 'A.yaml')).write_text(yaml.safe_dump(data,sort_keys=False),encoding='utf-8')
         if mode!='solo':
@@ -73,7 +77,26 @@ def main():
           for player,w in mw.worlds.items():
             if w.game!='Craftopia':continue
             slot=w.fill_slot_data();assert slot['starter_kit_protocol']==1
-            assert len(slot['goal_location_ids'])==2
+            cap=(2,3,4,5,5,6)[REGIONS.index(region)]
+            from worlds.craftopia.Data import SUPPLIES
+            actual=[i[3] for i in placements if i[2]==player and i[3] in SUPPLIES]
+            assert sorted(actual)==(sorted(SUPPLIES[:cap-1]+SUPPLIES[5:]) if args.materials else [])
+            assert sum(i[2:]==(player,'Skill Point') for i in placements)>=4
+            schedules=slot['equipment_tier_steps']
+            for category in ('Sword','Bow','Shield','Body','MagicStaff','Lance','SwordTwoHand','Katana','Gun','Head','AssistEquip'):
+              first=3 if category=='Gun' else 2 if category in ('MagicStaff','Lance','SwordTwoHand','Katana','Head') else 1
+              steps=[1] if category=='AssistEquip' else list(range(first,cap+1))
+              assert schedules.get(category,[])==steps,(region,category,schedules)
+              assert sum(i[2:]==(player,'Progressive Equipment: '+category) for i in placements)==len(steps)
+            assert not any(i[2:]==(player,'Progressive Equipment: VacuumGun') for i in placements)
+            if args.randomize_eras:
+              rank=REGIONS.index(region)
+              expected=(1,2,3,4,4,5)[rank]
+              assert slot['goal_location_ids']==[4100+rank] and slot['era_target']==expected
+              assert sum(i[2:]==(player,'Progressive Era') for i in placements)==expected
+              assert not any(k.startswith('milestone:age:') for k in slot['milestone_locations'])
+            else:
+              assert len(slot['goal_location_ids'])==2
             if w.options.enable_challenge_checks.value:
               expected=(10,20,42,42,49,59)[REGIONS.index(region)]
               assert slot['slate_protocol']==1

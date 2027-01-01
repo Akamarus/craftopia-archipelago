@@ -23,5 +23,5 @@ class PlayerDefaultsTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[3]
         example = yaml.safe_load((root / 'worlds/craftopia/Craftopia.yaml').read_text(encoding='utf-8'))
         self.assertEqual(set(example['Craftopia']), {'ending_region', 'starting_combat',
-            'skill_points_per_check', 'enable_soul_orb_checks', 'enable_challenge_checks'})
+            'skill_points_per_check', 'enable_soul_orb_checks', 'enable_challenge_checks', 'randomize_eras', 'material_filler'})
         self.assertEqual(example, yaml.safe_load((root / 'client/Craftopia.yaml').read_text(encoding='utf-8')))

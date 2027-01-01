@@ -169,8 +169,20 @@ class LogicMode(Choice):
     default = 5
 
 
+class MaterialFiller(Toggle):
+    """Replace surplus skill points with ore and common crafting materials."""
+    display_name = "Material Filler"
+
+
+class RandomizeEras(Toggle):
+    """Receive Progressive Era items instead of paying for age advances.
+    Victory requires the final era and regional dungeon. Towers still give checks.
+    """
+    display_name = "Randomize Eras"
+
+
 class EndingRegion(Choice):
-    """Regional runs end after the selected region's tower and main dungeon.
+    """Regional runs end after the selected dungeon and either the tower or randomized era target.
     Geezah through Brigandine Valley endings are available.
     Later-region combat and completion behavior still need targeted live validation.
     Only used with regional progression logic.
@@ -202,6 +214,8 @@ class CraftopiaOptions(PerGameCommonOptions):
     mission_catalog_version: MissionCatalogVersion
     logic_mode: LogicMode
     ending_region: EndingRegion
+    randomize_eras: RandomizeEras
+    material_filler: MaterialFiller
     enable_age_checks: EnableAgeChecks
     enable_soul_orb_checks: EnableSoulOrbChecks
     enable_chest_checks: EnableChestChecks

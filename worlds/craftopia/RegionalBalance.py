@@ -4,7 +4,7 @@ from pathlib import Path
 from Options import OptionError
 
 REGIONS = ('geezah', 'millewind', 'yarden_mountain', 'yarden_ruin', 'owatatsu', 'brigandine')
-COMBAT_TIERS = dict(zip(REGIONS, (2, 3, 4, 5, 6, 7)))
+COMBAT_TIERS = dict(zip(REGIONS, (2, 3, 4, 5, 5, 6)))
 WEAPONS = ('Sword', 'Bow', 'Lance', 'SwordTwoHand', 'Gun', 'Katana', 'MagicStaff')
 
 
@@ -13,6 +13,16 @@ def apply_balance(profile):
     end = REGIONS.index(profile['region'])
     selected = [r for r in entries if r['deadline'] in REGIONS
                 and REGIONS.index(r['deadline']) <= end]
+    # Rebuild equipment deadlines from real tier steps. Multiple tiers can
+    # arrive together, and equal consecutive caps add no duplicate copies.
+    steps = profile['equipment_tier_steps']
+    prefix = 'Progressive Equipment: '
+    selected = [r for r in selected if not r['item'].startswith(prefix)]
+    for category, tiers in steps.items():
+        for tier in tiers:
+            deadline = next((r for r in REGIONS[:end+1] if COMBAT_TIERS[r] >= tier), None)
+            if deadline:
+                selected.append(dict(item=prefix + category, deadline=deadline))
     profile['pool'] = [r['item'] for r in selected]
     profile['pool_deadlines'] = [r['deadline'] for r in selected]
     profile['starting_items'] = [r['item'] for r in entries if r['deadline'] == 'Starting inventory']
@@ -22,7 +32,6 @@ def apply_balance(profile):
     profile['pool'].append('Progressive Equipment: AssistEquip')
     profile['pool_deadlines'].append('geezah')
     nodes = profile['nodes']
-    steps = profile['equipment_tier_steps']
     steps['AssistEquip'] = [1]
 
     def routes(tier):
@@ -46,11 +55,7 @@ def apply_balance(profile):
     for region in REGIONS[:end+1]:
         tier = COMBAT_TIERS[region]
         name = 'combat_' + region
-        # Preserve native opening construction/material access. Higher thresholds
-        # are conservative AP permissions, not a claim of guaranteed loot or
-        # that platinum/adamantite can already be crafted in these regions.
-        age = dict(geezah=1, millewind=2, yarden_mountain=3,
-                   yarden_ruin=3, owatatsu=4, brigandine=4)[region]
+        age = tier - 1
         nodes[name] = [[{'node': 'age_' + str(age)}, {'node': 'blacksmith'}] + r
                        for r in routes(tier)]
         nodes['dungeon_' + region] = [[{'node': name}]]
@@ -62,6 +67,11 @@ def apply_balance(profile):
         nodes['dungeon_yarden'] = [[{'node': 'dungeon_yarden_ruin' if end >= 3 else 'dungeon_yarden_mountain'}]]
     if end >= 4:
         nodes['dungeon_valley'] = [[{'node': 'dungeon_brigandine' if end >= 5 else 'dungeon_owatatsu'}]]
+    # Only advertise attainable steps. This also clamps starter bonuses.
+    profile['equipment_tier_steps'] = {
+        category: [t for t in tiers if t <= COMBAT_TIERS[profile['region']]]
+        for category, tiers in steps.items() if tiers[0] <= COMBAT_TIERS[profile['region']]
+    }
     profile['combat_tiers'] = {r: COMBAT_TIERS[r] for r in REGIONS[:end+1]}
 
 

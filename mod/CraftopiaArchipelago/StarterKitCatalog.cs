@@ -6,6 +6,20 @@ namespace CraftopiaArchipelago {
   public StarterKitItem(int id,int amount,string name){ItemId=id;Amount=amount;Name=name;}
  }
  public static class StarterKitCatalog {
+  public static readonly int[] Materials={699,700,701,702,703,683,746,695};
+  public static bool IsMaterial(int id)=>Array.IndexOf(Materials,id)>=0;
+  public static StarterKitItem[] Supplies(Dictionary<string,object> session){
+   if(!session.TryGetValue("material_protocol",out var version)||!(version is long v)||v!=1||
+      !session.TryGetValue("supply_items",out var raw)||!(raw is List<object> ids)||ids.Count>Materials.Length)
+    return Array.Empty<StarterKitItem>();
+   var result=new List<StarterKitItem>();var seen=new HashSet<int>();
+   foreach(var entry in ids){
+    if(!(entry is long id)||id<0||id>int.MaxValue||!IsMaterial((int)id)||!seen.Add((int)id))
+     return Array.Empty<StarterKitItem>();
+    result.Add(new StarterKitItem((int)id,3,"crafting materials"));
+   }
+   return result.ToArray();
+  }
   public const long SkillPointReceipt=9000000000000000L;
   public static StarterKitItem[] Items(string choice) {
    switch(choice){

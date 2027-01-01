@@ -104,7 +104,7 @@ namespace CraftopiaArchipelago
                 var c=__state as Capture;
                 if(__exception==null && c!=null && ReferenceEquals(c,capture) && ReferenceEquals(c.Owner,current) && c.Owner.IdentityMatches())
                 {
-                    c.Owner.proof=CurrencySaveProof.Create(c.Owner.token,c.Owner.guid,c.Owner.count,c.Player,c.Inventory,c.Owner.itemId,"equipmentList");
+                    c.Owner.proof=CurrencySaveProof.Create(c.Owner.token,c.Owner.guid,c.Owner.count,c.Player,c.Inventory,c.Owner.itemId,StarterKitCatalog.IsMaterial(c.Owner.itemId)?"materialList":"equipmentList");
                     Report(c.Owner.proof!=null ? "post-delivery snapshot captured" : "snapshot missing or invalid");
                 }
             } catch { }

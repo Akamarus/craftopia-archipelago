@@ -19,13 +19,15 @@ class BalanceTests(unittest.TestCase):
             self.assertEqual(model.can_complete(82, lambda n: copies if n == 'Progressive Equipment: Shield' else 99), bool(copies))
 
     def test_each_weapon_route_at_exact_threshold(self):
-        for ending, tier in enumerate((2, 3, 4, 5, 6, 7)):
+        for ending, tier in enumerate((2, 3, 4, 5, 5, 6)):
             w = self.make(ending).worlds[1]
             profile = dict(w.regional_profile)
             goal = str(profile['goal_location_ids'][1])
             profile['missions'] = {'0': profile['milestone_rules'][goal]}
             model = ProgressionModel(profile, w.item_table, allow_experimental=True)
             for category in ('Sword', 'Bow', 'Lance', 'SwordTwoHand', 'Gun', 'Katana', 'MagicStaff'):
+                if category not in profile['equipment_tier_steps']:
+                    continue
                 steps = profile['equipment_tier_steps'][category]
                 required = next(i+1 for i,t in enumerate(steps) if t >= tier)
                 def count(name, copies=required):
@@ -50,9 +52,9 @@ class BalanceTests(unittest.TestCase):
     def test_progressive_copies_have_distinct_deadlines(self):
         mw=self.make();w=mw.worlds[1]
         copies=[i for i in mw.itempool if i.name=='Progressive Equipment: Sword']
-        self.assertEqual(len(copies),7)
+        self.assertEqual(len(copies),6)
         self.assertEqual([i.craftopia_deadline for i in copies],
-            ['geezah','geezah','millewind','yarden_mountain','yarden_ruin','owatatsu','brigandine'])
+            ['geezah','geezah','millewind','yarden_mountain','yarden_ruin','brigandine'])
         final=mw.get_location('Brigandine Valley: Tower Repair Stage 3',1)
         self.assertFalse(final.item_rule(copies[0]))
         self.assertTrue(final.item_rule(copies[-1]))

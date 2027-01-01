@@ -10,10 +10,17 @@ game: Craftopia
 
 # All settings below apply to Craftopia. Keep this heading unchanged.
 Craftopia:
-  # End after this region's tower AND main dungeon; earlier regions are included.
+  # Choose the final dungeon. Earlier regions are included.
   # Choices: geezah, millewind, yarden_mountain, yarden_ruin, owatatsu, brigandine.
   # Geezah is the shortest run; Brigandine includes all currently supported regions.
   ending_region: brigandine
+
+  # Receive era upgrades as items and win with the target era plus dungeon.
+  # False keeps normal age costs and requires the final tower plus dungeon.
+  randomize_eras: false
+
+  # Replace up to eight surplus skill points with stacks of three ores or materials.
+  material_filler: false
 
   # Starting weapon class: player_choice (pick in game), random_category, or all_basic.
   # New seeds grant the matching starter kit; Staff includes Magic access and a skill point.

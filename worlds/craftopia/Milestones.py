@@ -48,9 +48,18 @@ def validate_catalog(data):
         ids.add(loc);names.add(name);keys.add(k)
     return rows
 
+def valid_schema(data):
+    schema = data.get('milestone_schema')
+    if type(schema) is not int:
+        return False
+    if schema == 1:
+        return 'era_protocol' not in data and 'era_target' not in data and data.get('goal_policy') != 'regional_era_and_dungeon'
+    return schema == 2 and integer(data.get('era_protocol'), 1, 1)
+
+
 def validate_slot(data):
     if (not isinstance(data,dict) or data.get('milestone_catalog') not in SUPPORTED_CATALOGS or
-        type(data.get('milestone_schema')) is not int or data['milestone_schema']!=1):
+        not valid_schema(data)):
         raise ValueError('Unsupported milestone session')
     allowed=data.get('milestone_locations')
     if not isinstance(allowed,dict) or not allowed: raise ValueError('Empty milestone session')
@@ -61,11 +70,19 @@ def validate_slot(data):
     goals=data.get('goal_location_ids')
     if (not isinstance(goals,list) or not goals or any(type(g) is not int or g not in allowed.values() for g in goals)
         or len(goals)!=len(set(goals))): raise ValueError('Invalid milestone goal')
+    if data['milestone_schema'] == 2:
+        targets = {'geezah': (1,4100), 'millewind': (2,4101), 'yarden_mountain': (3,4102),
+                   'yarden_ruin': (4,4103), 'owatatsu': (4,4104), 'brigandine': (5,4105)}
+        target, dungeon = targets.get(data.get('ending_region'), (None,None))
+        if (not integer(data.get('era_target'),1,5) or data['era_target'] != target or goals != [dungeon]
+                or data.get('goal_policy') != 'regional_era_and_dungeon'
+                or any(k.startswith('milestone:age:') for k in allowed)):
+            raise ValueError('Invalid randomized era goal')
     return allowed
 
 def resolve_milestone(slot_data,family,source_id,stage):
     if family not in RANGES or not integer(source_id,-2147483648,2147483647) or not integer(stage,0,99): return None
-    if not isinstance(slot_data,dict) or slot_data.get('milestone_catalog') not in SUPPORTED_CATALOGS or type(slot_data.get('milestone_schema')) is not int or slot_data['milestone_schema']!=1: return None
+    if not isinstance(slot_data,dict) or slot_data.get('milestone_catalog') not in SUPPORTED_CATALOGS or not valid_schema(slot_data): return None
     allowed=slot_data.get('milestone_locations')
     if not isinstance(allowed,dict): return None
     loc=allowed.get(key(family,source_id,stage))

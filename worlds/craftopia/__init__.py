@@ -18,7 +18,7 @@ from Options import OptionError
 from BaseClasses import Tutorial, CollectionState
 from worlds.AutoWorld import World, WebWorld
 
-from .Data import build_item_table, build_location_table, load_mission_data
+from .Data import SUPPLIES, build_item_table, build_location_table, load_mission_data
 from .Items import CraftopiaItem, CraftopiaLocation, ITEM_CLASSIFICATION
 from .Options import CraftopiaOptions
 from .Progression import ProgressionModel, load_reviewed_profile
@@ -110,14 +110,18 @@ class CraftopiaWorld(World):
         return _validate_orbs(_load_orbs())
 
     def generate_early(self):
+        if self.options.randomize_eras.value and self.options.logic_mode.value != 5:
+            raise OptionError('Randomized eras require regional logic')
         if self.options.logic_mode.value in (4, 5):
             if (self.options.multiplayer_mode.value != 0 or
                     self.options.mission_catalog_version.value != 1 or not self.options.enable_mission_checks.value or
-                    not self.options.enable_age_checks.value or not self.options.enable_boss_checks.value):
+                    (not self.options.enable_age_checks.value and not self.options.randomize_eras.value) or
+                    not self.options.enable_boss_checks.value):
                 raise OptionError('Regional runs require separate slots, instance missions, age and dungeon checks')
             if self.options.logic_mode.value == 5:
                 from .RegionalRuns import build_run_profile
-                self.regional_profile = build_run_profile(self.options.ending_region.current_key, self.item_table)
+                self.regional_profile = build_run_profile(self.options.ending_region.current_key, self.item_table,
+                                                          self.options.randomize_eras.value)
                 if self.options.enable_challenge_checks.value:
                     from .Challenges import extend_profile
                     extend_profile(self.regional_profile)
@@ -296,11 +300,21 @@ class CraftopiaWorld(World):
             currency += ['Slate of Growth'] * sum(bool(getattr(l,'challenge_id',None)) for l in overworld.locations)
             if len(pool)+len(currency) > len(locations): raise OptionError('Opening pool exceeds location count')
             skill_points = 0
-            for index, name in enumerate(pool + currency + ['Skill Point'] * (len(locations) - len(pool) - len(currency))):
+            remaining = len(locations) - len(pool) - len(currency)
+            supplies = []
+            if self.options.logic_mode.value == 5 and self.options.material_filler.value:
+                rank = self.regional_profile['combat_tiers'][self.regional_profile['region']] - 1
+                eligible = SUPPLIES[:rank] + SUPPLIES[5:]
+                supplies = list(eligible[:max(0, remaining - 4)])
+            for index, name in enumerate(pool + currency + supplies + ['Skill Point'] * (remaining - len(supplies))):
                 item = self.create_item(name)
                 deadlines = self.opening_profile.get('pool_deadlines', [])
                 if index < len(deadlines):
                     item.craftopia_deadline = deadlines[index]
+                # Place the Geezah-limited auxiliary unlock during restrictive fill.
+                if (self.opening_profile.get('era_target') and self.opening_profile.get('region') == 'brigandine'
+                        and name == 'Progressive Equipment: AssistEquip'):
+                    item.classification = ITEM_CLASSIFICATION['progression']
                 if self.options.logic_mode.value == 5 and name == 'Skill Point':
                     skill_points += 1
                     # Tamer needs three points and the added Heal route needs one. Surplus still
@@ -477,7 +491,9 @@ class CraftopiaWorld(World):
         game_id_map = {key: name for key, name in game_id_map.items() if name in active_names}
         return {
             **({'slate_protocol': 1} if is_regional_run and any(r['family']=='challenge' for r in self.regional_profile['milestones']) else {}),
-            **({'milestone_schema':1,'milestone_catalog':self.regional_profile.get('milestone_catalog','milestones_20261016_r1'),
+            **({'era_protocol': 1, 'era_target': self.regional_profile['era_target']}
+               if is_regional and 'era_target' in self.regional_profile else {}),
+            **({'milestone_schema':2 if 'era_target' in self.regional_profile else 1,'milestone_catalog':self.regional_profile.get('milestone_catalog','milestones_20261016_r1'),
                 'milestone_locations':{_milestone_key(r['family'],r['source_id'],r['stage']):r['ap_location_id']
                                        for r in self.regional_profile['milestones']},
                 'goal_location_ids':self.regional_profile['goal_location_ids'],
@@ -522,10 +538,11 @@ class CraftopiaWorld(World):
             "goal_objective_count": self.options.goal_objective_count.value,
             # Starting
             "starting_combat": self.options.starting_combat.value,
+            **({'material_protocol': 1} if is_regional_run and self.options.material_filler.value else {}),
             "starter_kit_protocol": 1 if self.options.logic_mode.value == 5 else 0,
             # Check categories
             "enable_mission_checks": self.options.enable_mission_checks.value,
-            "enable_age_checks": self.options.enable_age_checks.value,
+            "enable_age_checks": 0 if self.options.randomize_eras.value else self.options.enable_age_checks.value,
             "enable_soul_orb_checks": self.options.enable_soul_orb_checks.value,
             "enable_chest_checks": self.options.enable_chest_checks.value,
             "enable_challenge_checks": self.options.enable_challenge_checks.value,

@@ -18,7 +18,7 @@ SUPPORTED_ENDINGS = ('geezah', 'millewind', 'yarden_mountain', 'yarden_ruin', 'o
 YARDEN_CATALOG = 'milestones_20261022_r3'
 
 
-def build_run_profile(ending_region, item_table):
+def build_run_profile(ending_region, item_table, randomize_eras=False):
     if ending_region not in SUPPORTED_ENDINGS:
         raise ValueError(f'Ending region {ending_region!r} is not ready: dungeon identity, '
                          'regional check selection and material/survival rules are required')
@@ -143,6 +143,8 @@ def build_run_profile(ending_region, item_table):
         if ending_region == 'yarden_ruin' or is_valley:
             selected.update((3030, 3031, 3032, 4103))
     milestone_catalog = YARDEN_CATALOG if is_yarden else MILESTONE_CATALOG_ID
+    if ending_region == 'yarden_ruin' or is_valley:
+        _extend_gold_age(nodes, raw_sources, ages, stations)
     if is_valley:
         _extend_valley(nodes, raw_sources, ages, stations, ending_region)
         selected.update((3040, 3041, 3042, 4003, 4104))
@@ -208,6 +210,22 @@ def build_run_profile(ending_region, item_table):
         pool=pool, equipment_tier_steps=build_profile(item_table)['equipment_tier_steps'])
     from .RegionalBalance import apply_balance
     apply_balance(profile)
+    if randomize_eras:
+        # One upgrade per actual world-level transition, including shared ages.
+        ages = [row for row in milestones if row['family'] == 'age']
+        for row in ages:
+            del rules[str(row['ap_location_id'])]
+        for region, tier in profile['combat_tiers'].items():
+            stage = tier - 1
+            if stage <= profile['pool'].count('Progressive Era'):
+                continue
+            nodes[f'age_{stage}'] = [[item('Progressive Era', stage)]]
+            profile['pool'].append('Progressive Era')
+            profile['pool_deadlines'].append(region)
+        profile['milestones'] = [row for row in milestones if row['family'] != 'age']
+        profile['era_target'] = profile['pool'].count('Progressive Era')
+        profile['goal_location_ids'] = profile['goal_location_ids'][1:]
+        profile['goal_policy'] = 'regional_era_and_dungeon'
     model = ProgressionModel(profile, item_table, allow_experimental=True)
     if not all(model.can_complete(mid, lambda _: 0) for mid in opening):
         raise ValueError('Opening production destinations require randomized permissions')
@@ -288,10 +306,18 @@ def _extend_yarden(nodes, sources, ages, stations, ending):
     nodes['dungeon_yarden'] = [[node('yarden_field'), node('silver_sword')]]
 
 
+def _extend_gold_age(nodes, sources, ages, stations):
+    ages[4] = 'age_4'
+    _, materials = age_cost(3)
+    sources.update({iid: [[{'node':'yarden_field'}, {'node':'stone_tools'}]] for iid in materials})
+    nodes.update(material_nodes(set(materials), sources=sources, ages=ages, stations=stations))
+    nodes['age_4'] = evolution_node(3, tower_node='tower_3', currency_node='market_gold')
+    nodes['age_4'][0].append({'node':'age_3'})
+
+
 def _extend_valley(nodes, sources, ages, stations, ending):
     """Captured recipes and explicit user-confirmed regional gathering routes."""
     def node(name): return {'node': name}
-    ages[4] = 'age_4'
     stations.update({20013: 'machine_factory', 20020: 'furniture_workbench'})
     nodes.update({
         'owatatsu_field': [[node('field')]],
@@ -305,16 +331,20 @@ def _extend_valley(nodes, sources, ages, stations, ending):
     })
     sources.update({702: [[node('owatatsu_gold')]],
                     723: [[node('regional_herbs')]], 735: [[node('regional_herbs')]]})
-    _, materials = age_cost(3)
-    sources.update({iid: [[node('yarden_field'), node('stone_tools')]] for iid in materials})
-    nodes['age_4'] = evolution_node(3, tower_node='tower_3', currency_node='market_gold')
-    nodes['age_4'][0].append(node('age_3'))
-    nodes.update(material_nodes(set(materials) | {209, 206, 714},
+    nodes.update(material_nodes({209, 206, 714},
         sources=sources, ages=ages, stations=stations))
     nodes['machine_factory'] = [[node('material_209')]]
     nodes['furniture_workbench'] = [[node('material_206')]]
     nodes.update(repair_nodes(3810, sources=sources, ages=ages, stations=stations))
     if ending == 'brigandine':
+        ages[5] = 'age_5'
+        _, materials = age_cost(4)
+        for iid in materials:
+            field = 'owatatsu_field' if iid in (6590, 6591, 6592, 6593) else 'brigandine_field'
+            sources[iid] = [[node(field), node('stone_tools')]]
+        nodes.update(material_nodes(set(materials), sources=sources, ages=ages, stations=stations))
+        nodes['age_5'] = evolution_node(4, tower_node='tower_3', currency_node='market_gold')
+        nodes['age_5'][0].append(node('age_4'))
         nodes.update(repair_nodes(3811, sources=sources, ages=ages, stations=stations))
     # Captured item48; combat sufficiency is an explicit playtest assumption.
     nodes['gold_sword'] = [[node('age_4'), node('blacksmith'), node('material_714'),
